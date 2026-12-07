@@ -32,7 +32,7 @@
   /* 分類色：12 種讓使用者挑，都是低彩度的顏色（色相避開綠／琥珀／紅，那三色留給充裕、偏緊、超支）；salary 只給收入用，rest 是圓環上「沒放首頁的分類」 */
   --c-blue:#5B7DB1; --c-cyan:#3F8FA6; --c-teal:#4E8C8A; --c-denim:#7A8FB8; --c-navy:#3E5A88; --c-slate:#6B7A8F;
   --c-pink:#B76E86; --c-magenta:#8E6A9E; --c-brown:#A0785A; --c-cocoa:#7D6352; --c-olive:#7A8450; --c-stone:#8C857E;
-  --c-salary:#475569; --c-rest:#CBD5E1; --on-cat:#FFFFFF; --tint:16%; --tintf:34%;
+  --c-salary:#475569; --c-rest:#CBD5E1; --on-cat:#FFFFFF; --tint:16%; --tintf:34%; --hint:#97A3B6; --ink-soft:#3B4759;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -43,7 +43,7 @@
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
-  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%;
+  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
@@ -53,7 +53,7 @@
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
-  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%;
+  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
   color-scheme:dark}
 
 /* ===== 基本 ===== */
@@ -188,7 +188,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .cpreview span span{display:block;font-size:12.5px;color:var(--muted)}
 .flabel{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px}
 .tinput{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:16px;color:var(--text);width:100%}
-.tinput::placeholder{color:var(--muted)}
+.tinput::placeholder{color:var(--hint)}
 .swatches{display:grid;grid-template-columns:repeat(6,1fr);row-gap:4px;justify-items:center}
 /* 顏色圓點：按得到的範圍 44px，看到的圓 32px */
 .swc{position:relative;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-content:center;color:var(--on-cat)}
@@ -247,7 +247,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .cathead .dot .ico{width:16px;height:16px}
 .amt{display:flex;align-items:center;gap:8px}
 .amt .note{flex:1;min-width:0;border:0;background:var(--surface-2);border-radius:10px;padding:9px 10px;font-size:16px}
-.amt .note::placeholder{color:var(--muted)}
+.amt .note::placeholder{color:var(--hint)}
 .amt .val{font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .amt .val.zero{color:var(--muted)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
@@ -289,7 +289,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted)}
 .search input{flex:1;min-width:0;border:0;background:none;font-size:16px;color:var(--text);min-height:42px}
 .search input:focus{outline:none}
-.search input::placeholder{color:var(--muted)}
+.search input::placeholder{color:var(--hint)}
 .summary{display:flex;gap:16px;font-size:13px;color:var(--muted);padding:2px 0 4px}
 .summary b{color:var(--text);font-variant-numeric:tabular-nums}
 .day{display:grid}
@@ -380,6 +380,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .toast button{border:0;background:none;color:var(--toast-link);font-weight:600;min-height:40px;padding:0 6px}
 
 /* ===== 咚咚豬：可愛風（圓角、分類淡色圖示、小豬）===== */
+/* 輸入框：提示字和打進去的字都淡一點 */
+input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
+.field input,.field select,.tinput,.search input,.chip.newitem input,.amt .note{color:var(--ink-soft)}
 .mascot{position:absolute;right:14px;top:10px;width:44px;height:40px;pointer-events:none}
 .slot,.cardp,.acct,.cpreview{border-radius:22px}
 .eboard{border-radius:26px}
