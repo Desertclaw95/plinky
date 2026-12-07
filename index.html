@@ -379,6 +379,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 
 .toast{visibility:hidden;position:absolute;left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--toast-bg);color:var(--toast-fg);border-radius:14px;padding:10px 12px 10px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:30}
 .toast.show{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.toast.top{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px));transform:translateY(-8px)}
+.toast.top.show{transform:none}
 .toast button{border:0;background:none;color:var(--toast-link);font-weight:600;min-height:40px;padding:0 6px}
 
 /* ===== 咚咚豬：可愛風（圓角、分類淡色圖示、小豬）===== */
@@ -395,6 +397,38 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 .full .dot[style*="--cc"],.full .cic[style*="--cc"]{background:color-mix(in srgb,var(--cc) var(--tint),var(--bg))}
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.iconbtn:disabled{opacity:.35;cursor:default}
+/* 這個月總覽 */
+.ovnav{display:flex;align-items:center;gap:2px}
+.ovnav h3{margin:0 4px;font-size:17px}
+.ovbig{font-size:13px;color:var(--muted)}
+.ovbig b{display:block;font-size:30px;color:var(--text);margin-top:2px}
+.ovbig small{font-size:14px;color:var(--muted);font-weight:400;margin-left:6px}
+.ovbar{height:12px;border-radius:9px;background:var(--surface-2);display:flex;overflow:hidden}
+.ovbar i{display:block;height:100%}
+.ovlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:-4px}
+.ovlegend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--k);vertical-align:-1px}
+.ovstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ovstat{background:var(--surface-2);border-radius:16px;padding:9px 12px}
+.ovstat span{display:block;font-size:12px;color:var(--muted)}
+.ovstat b{font-size:17px}
+.ovstat.good b{color:var(--ok)}
+.ovstat.bad b{color:var(--bad)}
+.ovsec{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ovlist{display:grid;gap:10px}
+.ovli{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.ovli > b{font-size:15px;min-width:56px;text-align:right}
+.ovnm{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.ovnm em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.ovtrack{height:7px;border-radius:9px;background:var(--surface-2);margin-top:5px;overflow:hidden}
+.ovtrack i{display:block;height:100%;border-radius:9px;background:var(--cc)}
+.ovfixed{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface-2);border-radius:16px;padding:11px 14px;font-size:14px}
+.ovfixed span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ovtip{display:flex;gap:10px;align-items:flex-start;background:var(--ok-soft);color:var(--text);border-radius:16px;padding:11px 14px;font-size:13px;line-height:1.55}
+.ovtip.bad{background:var(--bad-soft)}
+.ovtip img{flex:none}
+.ovmore{min-height:48px;border:0;border-radius:16px;background:var(--primary-soft);color:var(--primary-ink);font-size:15px}
 </style>
 </head>
 <body>
@@ -627,6 +661,7 @@ const sheet = $('sheet'), scrim = $('scrim'), full = $('full');
 let returnFocus = null;
 function openSheet(html, focusFirst = true){
   returnFocus = document.activeElement;
+  sheet.removeAttribute('aria-labelledby');
   sheet.innerHTML = `<div class="grab"></div>${html}`; sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false');
   if (focusFirst) setTimeout(() => { const f = sheet.querySelector('input,select,button'); f && f.focus({preventScroll:true}); }, 60);
 }
@@ -651,9 +686,11 @@ let toastTimer, toastAct = null;
 function toast(msg, act, label = '復原', ms = 4500){
   $('toast-msg').textContent = msg;
   $('toast-act').hidden = !act; toastAct = act || null; $('toast-act').textContent = label;
+  $('toast').classList.toggle('top', sheet.classList.contains('on'));   // 面板開著時改到畫面上方，不擋鍵盤和按鈕
   $('toast').classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), ms);
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms);
 }
+function hideToast(){ clearTimeout(toastTimer); $('toast').classList.remove('show'); toastAct = null; }
 const head = t => `<div class="sheet-head"><h3>${t}</h3><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>`;
 
 /* ===== 共用：一筆紀錄 ===== */
@@ -754,7 +791,7 @@ function todayHTML(){
   ${SY.uid && !navigator.onLine ? '<p class="offbar">沒有網路，記的帳先存在手機，連上網會自動同步</p>' : ''}
   ${hero}
   <div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button></div>
-  <div class="ringwrap">${cats}<div class="center" data-act="all-cats" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看全部分類">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
+  <div class="ringwrap">${cats}<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
@@ -782,16 +819,13 @@ function entrySheetHTML(){
 /* 「算今天／分攤到這個月」：記一筆和修改紀錄共用。attr 是按鈕的 data 名稱 */
 function spreadRowHTML(on, amount, attr){
   const k = calc(), days = k ? k.daysLeft : 0;
-  const hint = !on ? '從今天的額度扣'
+  const big = attr === 'spread' && k && k.daily > 0 && amount > k.daily;
+  const hint = !on ? (big ? '比今天的額度多，可以選分攤' : '從今天的額度扣')
     : amount > 0 && days > 1 ? `分到剩下 ${days} 天，每天少 ${fmt(Math.ceil(amount / days))}`
     : '平均分到這個月剩下的天數';
   return `<div class="spreadrow"><div class="seg" role="group" aria-label="這筆怎麼算"><button type="button" data-${attr}="0" aria-pressed="${!on}">算今天</button><button type="button" data-${attr}="1" aria-pressed="${!!on}">分攤到這個月</button></div><span class="spreadhint">${hint}</span></div>`;
 }
-/* 還沒手動選過時，金額超過今天額度就自動切到「分攤到這個月」 */
-function autoSpread(){
-  const E = S.entry; if (!E || E.type !== 'out' || E.spreadManual) return;
-  const k = calc(); E.spread = !!(k && k.daily > 0 && +E.amount > k.daily);
-}
+/* 「算今天／分攤」由使用者自己選（不再自動切換）；金額超過今天額度時，旁邊的說明會提醒可以分攤 */
 function renderEntry(focusNote){
   sheet.innerHTML = `<div class="grab"></div>${entrySheetHTML()}`;
   if (focusNote) { const el = $('note'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
@@ -801,6 +835,7 @@ function renderEntry(focusNote){
   if (on) { const x = on.offsetLeft - row.offsetLeft; if (x + on.offsetWidth > row.scrollLeft + row.clientWidth || x < row.scrollLeft) row.scrollLeft = x - 8; }
 }
 function openEntry(type, cat){
+  hideToast();   // 上一筆的「已記下｜復原」會壓在數字鍵上，容易誤按復原
   S.entry = {type, cat, item:null, amount:'', note:'', spread:false, spreadManual:false, adding:false};
   openSheet(entrySheetHTML(), false); dimRing(type === 'out' ? cat : null);
   setTimeout(() => { const k = sheet.querySelector('.keys button'); k && k.focus({preventScroll:true}); }, 80);
@@ -809,7 +844,16 @@ function pressKey(x){
   const E = S.entry; if (!E) return;
   if (x === 'del') E.amount = E.amount.slice(0, -1);
   else { const v = (E.amount + x).replace(/^0+/, ''); if (v.length <= 7) E.amount = v; }
-  autoSpread(); renderEntry();
+  updateAmount();
+}
+// 不重畫整個面板：只換金額、記一筆按鈕和分攤說明，按鍵的焦點和讀屏念的金額才不會跑掉
+function updateAmount(){
+  const E = S.entry, ok = +E.amount > 0, val = sheet.querySelector('.amt .val'), btn = sheet.querySelector('.save');
+  if (!val || !btn) return renderEntry();
+  val.textContent = `NT$ ${ok ? fmt(+E.amount) : '0'}`; val.classList.toggle('zero', !ok);
+  btn.disabled = !ok; btn.textContent = ok ? '記一筆' : '輸入金額';
+  const hint = sheet.querySelector('.spreadrow .spreadhint');
+  if (hint && E.type === 'out') { const t = document.createElement('div'); t.innerHTML = spreadRowHTML(E.spread, +E.amount, 'spread'); hint.textContent = t.querySelector('.spreadhint').textContent; }
 }
 /* 記帳時直接新增常用項目：分類就用正在記的分類 */
 function addItemInline(){
@@ -886,6 +930,56 @@ function editSheet(id){
     ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread') : ''}
     ${e.fixedId ? '<p class="note-p">這筆是固定收支自動記的。改金額只改這一期；刪掉就是跳過這一期，不會再自動補記。</p>' : ''}
     <div class="acts"><button type="button" class="btn" data-act="edit-save">儲存</button><button type="button" class="btn danger" data-act="edit-del">刪除這筆</button></div>`);
+}
+
+/* ===== 這個月總覽（點首頁圓環中間）=====
+   預算分成 固定／日常／還剩 一條長條，三格數字，日常花費的分類排行，固定支出收成一列。
+   這個月的數字跟首頁同一套算法（calc）；以前的月份用當時的帳和現在的預算估。 */
+function overviewSheet(){
+  const y = S.ovY, m = S.ovM, mk = monthKey(y, m), n = new Date(), isNow = y === n.getFullYear() && m === n.getMonth();
+  const all = D.entries.filter(e => e.date.startsWith(mk)), outs = all.filter(e => e.type === 'out');
+  const fixed = sum(outs.filter(e => e.fixedId)), daily = sum(outs.filter(e => !e.fixedId)), total = fixed + daily, inc = sum(all.filter(e => e.type === 'in'));
+  const budget = D.budget, k = isNow ? calc() : null;
+  // 最早可以往前看到哪個月：開始使用的那個月或最早一筆帳
+  const first = [D.startDate, ...D.entries.map(e => e.date)].filter(Boolean).sort()[0] || todayStr();
+  const canPrev = mk > first.slice(0, 7);
+  const days = daysIn(y, m), passed = isNow ? n.getDate() : days;
+  const left = budget == null ? null : isNow && k ? k.monthLeft : budget - total;
+  const cell = (label, v, cls = '') => `<div class="ovstat ${cls}"><span>${label}</span><b class="num">${v}</b></div>`;
+  const stats = isNow
+    ? cell(left != null && left < 0 ? '已經超出' : '還可以花', left == null ? '—' : fmt(Math.abs(left)), left == null ? '' : left < 0 ? 'bad' : 'good') + cell('平均每天', fmt(Math.round(daily / passed))) + cell('還有', `${k ? k.daysLeft : days - n.getDate() + 1} 天`)
+    : cell(left != null && left < 0 ? '超出預算' : '剩下', left == null ? '—' : fmt(Math.abs(left)), left == null ? '' : left < 0 ? 'bad' : 'good') + cell('平均每天', fmt(Math.round(daily / days))) + cell('收入', fmt(inc));
+  // 長條：以預算為滿格；花超過預算就以總支出為滿格
+  const full = Math.max(budget || 0, total) || 1, pf = fixed / full * 100, pd = daily / full * 100;
+  const bar = `<div class="ovbar" aria-hidden="true"><i style="width:${pf.toFixed(1)}%;background:var(--c-rest)"></i><i style="width:${pd.toFixed(1)}%;background:var(--primary)"></i></div>
+    <div class="ovlegend"><span style="--k:var(--c-rest)">固定 ${fmt(fixed)}</span><span style="--k:var(--primary)">日常 ${fmt(daily)}</span>${budget != null && budget > total ? `<span style="--k:var(--surface-2)">還剩 ${fmt(budget - total)}</span>` : ''}</div>`;
+  // 日常花費的分類排行
+  const by = {}; outs.filter(e => !e.fixedId).forEach(e => { const b = by[e.c] || (by[e.c] = {a:0, n:0}); b.a += e.a; b.n++; });
+  const rows = Object.entries(by).sort((a, b) => b[1].a - a[1].a).map(([id, b]) => { const c = catOf(id), pc = Math.round(b.a / daily * 100);
+    return `<div class="ovli" style="--cc:${COL(id)}">${dotHTML(c)}<div class="ovmid"><div class="ovnm"><span>${esc(c.n)}</span><em>${b.n} 筆 · ${pc}%</em></div><div class="ovtrack"><i style="width:${Math.max(pc, 2)}%"></i></div></div><b class="num">${fmt(b.a)}</b></div>`; }).join('');
+  // 固定支出：同名的加在一起
+  const fx = {}; outs.filter(e => e.fixedId).forEach(e => fx[e.n] = (fx[e.n] || 0) + e.a);
+  const fxTxt = Object.entries(fx).sort((a, b) => b[1] - a[1]).map(([nm, a]) => `${esc(nm)} ${fmt(a)}`).join(' · ');
+  // 小豬的一句話：照現在每天平均的速度，到月底會剩多少（只有這個月）
+  let tip = '';
+  if (isNow && k && budget != null) {
+    const spent = k.before + k.today, el = passed - (k.prorated ? parseYmd(D.startDate).getDate() - 1 : 0);
+    const proj = Math.round(k.plan - spent / Math.max(el, 1) * (el + k.daysLeft - 1));
+    tip = daily === 0 ? '這個月還沒有日常花費，記下第一筆就幫你算月底會剩多少。'
+      : proj >= 0 ? `照現在的速度，月底大約會剩 NT$ ${fmt(proj)}，可以放進存錢筒。`
+      : `照現在的速度，月底會超出大約 NT$ ${fmt(-proj)}。${k.monthLeft > 0 ? `之後每天花 NT$ ${fmt(Math.floor(k.monthLeft / k.daysLeft))} 以內就能打平。` : ''}`;
+  }
+  const html = `<div class="sheet-head"><div class="monthnav ovnav"><button type="button" class="iconbtn" data-act="ov-prev" aria-label="上個月" ${canPrev ? '' : 'disabled'}>${ico('back')}</button><h3 id="ovttl">${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月總覽</h3><button type="button" class="iconbtn" data-act="ov-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
+    <div class="ovbig">${isNow ? '這個月花了' : '那個月花了'}<b class="num">NT$ ${fmt(total)}${budget != null ? `<small>／預算 ${fmt(budget)}</small>` : ''}</b></div>
+    ${total || budget != null ? bar : ''}
+    <div class="ovstats">${stats}</div>
+    ${rows ? `<div class="ovsec"><span>日常花在哪</span><span>共 ${fmt(daily)}</span></div><div class="ovlist">${rows}</div>` : `<div class="empty">${isNow ? '這個月還沒有日常花費' : '那個月沒有日常花費'}</div>`}
+    ${fixed ? `<div class="ovfixed"><div>固定支出<span>${fxTxt}</span></div><b class="num">${fmt(fixed)}</b></div>` : ''}
+    ${isNow && inc ? `<div class="ovfixed"><div>收入</div><b class="num">${fmt(inc)}</b></div>` : ''}
+    ${tip ? `<div class="ovtip ${tip.includes('超出') ? 'bad' : ''}"><img src="icons/mascot.svg" alt="" width="30" height="27">${tip}</div>` : ''}
+    <button type="button" class="ovmore" data-act="ov-list">看${isNow ? '這個月' : '那個月'}的明細</button>`;
+  if (sheet.classList.contains('on')) sheet.innerHTML = `<div class="grab"></div>${html}`; else openSheet(html, false);
+  sheet.setAttribute('aria-labelledby', 'ovttl');
 }
 
 /* ===== 分類：全部分類、放分類、編輯首頁、新增／修改 ===== */
@@ -1492,6 +1586,10 @@ app.addEventListener('click', ev => {
       closeFull(); return render();
     }
     case 'all-cats': return allCatsSheet(false);
+    case 'overview': { const n = new Date(); S.ovY = n.getFullYear(); S.ovM = n.getMonth(); return overviewSheet(); }
+    case 'ov-prev': if (S.ovM-- === 0) { S.ovM = 11; S.ovY--; } return overviewSheet();
+    case 'ov-next': if (S.ovM++ === 11) { S.ovM = 0; S.ovY++; } return overviewSheet();
+    case 'ov-list': S.listY = S.ovY; S.listM = S.ovM; S.listF = 'all'; S.listQ = ''; S.tab = 'list'; closeSheet(); return render({resetScroll:true});
     case 'intro-ok': D.catsIntro = false; save(); render(); return;
     case 'intro-edit': D.catsIntro = false; save(); render(); S.fromSettings = false; S.homeSel = null; S.homeEditShown = false; return homeEdit();
     case 'sug-yes': { const id = d.sid, i = +d.sslot, was = catOf(D.home[i]); D.home[i] = id; D.sugNo.push(id); save(); render();
