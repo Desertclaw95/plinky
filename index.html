@@ -188,7 +188,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .cpreview span span{display:block;font-size:12.5px;color:var(--muted)}
 .flabel{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px}
 .tinput{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:16px;color:var(--text);width:100%}
-.tinput::placeholder{color:var(--hint)}
+.tinput::placeholder{color:var(--muted);font-style:italic}
 .swatches{display:grid;grid-template-columns:repeat(6,1fr);row-gap:4px;justify-items:center}
 /* 顏色圓點：按得到的範圍 44px，看到的圓 32px */
 .swc{position:relative;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-content:center;color:var(--on-cat)}
@@ -247,7 +247,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .cathead .dot .ico{width:16px;height:16px}
 .amt{display:flex;align-items:center;gap:8px}
 .amt .note{flex:1;width:0;min-width:0;border:0;background:var(--surface-2);border-radius:10px;padding:9px 10px;font-size:16px}
-.amt .note::placeholder{color:var(--hint)}
+.amt .note::placeholder{color:var(--muted);font-style:italic}
 .amt .val{font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .amt .val.zero{color:var(--muted)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
@@ -291,7 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted)}
 .search input{flex:1;min-width:0;border:0;background:none;font-size:16px;color:var(--text);min-height:42px}
 .search input:focus{outline:none}
-.search input::placeholder{color:var(--hint)}
+.search input::placeholder{color:var(--muted);font-style:italic}
 .summary{display:flex;gap:16px;font-size:13px;color:var(--muted);padding:2px 0 4px}
 .summary b{color:var(--text);font-variant-numeric:tabular-nums}
 .day{display:grid}
@@ -299,7 +299,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
 
 /* ===== 分頁列 ===== */
-.tabs{display:grid;grid-template-columns:repeat(2,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 0 max(10px,env(safe-area-inset-bottom,0px))}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 0 max(10px,env(safe-area-inset-bottom,0px))}
 .tabs button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--muted);border:0;background:none;min-height:48px}
 .tabs button[aria-current="page"]{color:var(--primary-ink);font-weight:600}
 .tabs button[aria-current="page"] .ico{color:var(--primary)}
@@ -385,8 +385,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 
 /* ===== 咚咚豬：可愛風（圓角、分類淡色圖示、小豬）===== */
 /* 輸入框：提示字和打進去的字都淡一點 */
-input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
-.field input,.field select,.tinput,.search input,.chip.newitem input,.amt .note{color:var(--ink-soft)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style:italic}
+.field input,.field select,.tinput,.search input,.chip.newitem input,.amt .note{color:var(--text)}
 .slot,.cardp,.acct,.cpreview{border-radius:22px}
 .eboard{border-radius:26px}
 .sheet{border-radius:28px 28px 0 0}
@@ -396,6 +396,28 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 .full .dot[style*="--cc"],.full .cic[style*="--cc"]{background:color-mix(in srgb,var(--cc) var(--tint),var(--bg))}
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* 圖示與按鈕的互動狀態：按下要有回饋、狀態切換要平順、停用要看得出來、懸停只給有滑鼠的裝置用（手機上懸停會黏住） */
+.iconbtn,.chip,.tabs button,.swc::before,.ib,.seg button,.pchip,.keys button,.tabs .ico{transition:background-color .15s ease,color .15s ease,transform .15s var(--ease),box-shadow .15s ease}
+.iconbtn:active,.chip:active,.pchip:active,.ib:active,.seg button:active{transform:scale(.94)}
+.tabs button:active{background:var(--surface-2)}
+.tabs button:active .ico{transform:scale(.9)}
+.swc:active::before{transform:scale(.9)}
+.iconbtn:disabled,.iconbtn[aria-disabled="true"]{opacity:.4;cursor:default}
+.iconbtn:disabled:active{transform:none;background:var(--surface-2)}
+.chip:disabled,.seg button:disabled{opacity:.45;cursor:default}
+.tabs button:focus-visible{outline-offset:-3px;border-radius:12px}
+@media (hover:hover) and (pointer:fine){
+  .iconbtn:not(:disabled):hover{background:color-mix(in srgb,var(--surface-2) 82%,var(--text))}
+  .chip:not([aria-pressed="true"]):not(:disabled):hover{background:color-mix(in srgb,var(--surface-2) 82%,var(--text))}
+  .chip.item:not([aria-pressed="true"]):hover{background:var(--surface-2);border-color:transparent}
+  .ib:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--surface-2) 82%,var(--text))}
+  .seg button:not([aria-pressed="true"]):hover{color:var(--text)}
+  .tabs button:not([aria-current="page"]):hover{color:var(--text)}
+  .swc:hover::before{transform:scale(1.08)}
+  .rcat:hover .dot,.tile:hover .dot{transform:scale(1.05)}
+  .rcat .dot,.tile .dot{transition:transform .2s var(--ease)}
+}
 
 .iconbtn:disabled{opacity:.35;cursor:default}
 /* 這個月總覽 */
@@ -451,7 +473,7 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 .pig .pg-legs{transform-origin:250px 352px;transition:transform .45s var(--ease)}
 .pig .pg-torso{transition:transform .45s var(--ease)}
 .pig .pg-leg{transform-box:fill-box;transform-origin:50% 10%}
-.pig .pg-ear{transform-origin:318px 210px;transition:transform .4s}
+.pig .pg-ear{transform-origin:318px 210px;transition:transform .4s var(--ease)}
 .pig .pg-tail{transform-origin:96px 288px}
 .pig .pg-e-open{transform-origin:324px 268px;animation:pgBlink 3.4s infinite}
 .pig .pg-sweat,.pig .pg-tear{animation:pgDrip 1.8s ease-in infinite}
@@ -513,15 +535,44 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 @keyframes pgBump2{0%{transform:none}35%{transform:scale(1.08,.9)}70%{transform:translateY(-40px)}100%{transform:none}}
 @keyframes pgJump{0%{transform:none}12%{transform:scale(1.1,.88)}45%{transform:translateY(-230px) scale(.96,1.04)}82%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
 @keyframes pgHit{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+/* 減少動態效果：小豬與金幣不再跑任何循環動畫（原本靠 .01ms 硬壓，無限循環仍會每幀重算樣式），只保留靜態姿勢與表情 */
+@media (prefers-reduced-motion: reduce){
+  .pig svg *, .pg-coin, .pg-coin *, .pg-say, .pg-hit{animation:none!important;transition:none!important}
+  .pig svg .pg-drop,.pig svg .pg-wave,.pig svg .pg-spark,.pig svg .pg-dong{opacity:0}
+  .pg-hit{display:none}
+}
+/* 只給螢幕閱讀器看的文字（畫面上看不到，但會被念出來） */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 存錢分頁 */
+.savepage{padding-top:8px}
+.potbox{padding:8px 0 16px;border-bottom:1px solid var(--line)}
+.potbig{font:800 40px/1.1 var(--font);font-variant-numeric:tabular-nums;color:var(--text);margin:4px 0 8px}
+.potbig small{font-size:17px;font-weight:600;color:var(--muted);margin-right:4px}
+.sect{font-size:14px;font-weight:600;color:var(--muted);margin:18px 0 6px}
+.acts-row{margin:10px 0 4px}
+.potbox .btn{margin-top:10px}
+.goal{display:grid;gap:6px;width:100%;border:0;background:none;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
+.goal .goalt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.goal .goalt b{font-size:15px;font-weight:600}
+.goal span{font-size:12.5px;color:var(--muted)}
+.gbar{display:block;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .4s var(--ease)}
+.logrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.logrow span{display:block;font-size:12.5px;color:var(--muted)}
+.logrow b{font-variant-numeric:tabular-nums;color:var(--text)}
+.logrow b.neg{color:var(--bad)}
 </style>
 </head>
 <body>
 <div class="app" id="app">
+  <h1 class="sr-only">咚咚豬</h1>
   <main class="view" id="v-today" aria-label="今天"></main>
   <main class="view" id="v-list" aria-label="明細" hidden></main>
+  <main class="view" id="v-save" aria-label="存錢" hidden></main>
   <nav class="tabs" aria-label="分頁">
     <button type="button" data-tab="today" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11" cy="13.2" rx="7.6" ry="5.9"/><path d="M18.4 11.5h2v3.4h-2M8.2 7.8l1.4-3 2.1 2.5M7.8 18.6v2M14.2 18.6v2M9.2 9.6h3.6M14.9 12.3h.01"/></svg>今天</button>
     <button type="button" data-tab="list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>明細</button>
+    <button type="button" data-tab="save"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8h3.8a1.4 1.4 0 0 1 0 2.8h-2.6a1.4 1.4 0 0 0 0 2.8h3.9"/></svg>存錢</button>
   </nav>
   <div class="scrim" id="scrim"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></div>
@@ -716,7 +767,9 @@ function calc(){
   const start = D.startDate ? parseYmd(D.startDate) : n;
   const firstDay = (start.getFullYear() === y && start.getMonth() === m) ? start.getDate() : 1;
   const fixedOut = monthFixedOut(y, m);
-  const plan = Math.round((D.budget - fixedOut) * (days - firstDay + 1) / days);
+  // 上個月超支、存錢筒不夠扣的，從這個月預算扣（只在那個月生效）
+  const carryNow = D.carry && D.carry.m === monthKey(y, m) ? D.carry.a : 0;
+  const plan = Math.round((D.budget - fixedOut) * (days - firstDay + 1) / days) - carryNow;
   const outs = D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date.startsWith(monthKey(y, m)));
   const spreadToday = sum(outs.filter(e => e.date === t && e.spread));
   const before = sum(outs.filter(e => e.date < t)) + spreadToday, today = sum(outs.filter(e => e.date === t && !e.spread));
@@ -747,6 +800,9 @@ function openSheet(html, focusFirst = true){
   returnFocus = document.activeElement; PIG.hold(true);
   sheet.removeAttribute('aria-labelledby');
   sheet.innerHTML = `<div class="grab"></div>${html}`; sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false');
+  // 面板要有名字：用標題（或分類名稱）當對話框的名稱，螢幕閱讀器打開時才念得出是哪一個
+  const ttl = sheet.querySelector('h3, .cathead');
+  if (ttl) { ttl.id = 'sheet-title'; sheet.setAttribute('aria-labelledby', 'sheet-title'); }
   if (focusFirst) setTimeout(() => { const f = sheet.querySelector('input,select,button'); f && f.focus({preventScroll:true}); }, 60);
 }
 function closeSheet(){
@@ -859,7 +915,7 @@ function todayHTML(){
       <div class="big">${big}</div>
       <div class="quota num">${quota}</div>
       <div class="yard"><div class="bar" role="img" aria-label="今天的額度已用 ${pct}%"><i style="width:${pct}%"></i></div></div>
-      <div class="sub num">這個月還可以花 NT$ ${fmt(Math.max(k.monthLeft, 0))} · 還有 ${k.daysLeft} 天</div>
+      <div class="sub num">這個月還可以花 NT$ ${fmt(Math.max(k.monthLeft, 0))} · 還有 ${k.daysLeft} 天${(D.pot || []).length ? ` · 存錢筒 NT$ ${fmt(potBalance())}` : ''}</div>
       ${over ? `<div class="recover">${over}</div>` : ''}
     </div>`;
   }
@@ -867,7 +923,7 @@ function todayHTML(){
   const cats = D.home.map((id, i) => { const [cx, cy] = POS[i];
     if (!id) return `<button type="button" class="rcat empty" data-slot="${i}" style="grid-column:${cx};grid-row:${cy}" aria-label="空的格子，放一個分類"><span class="dot">${ico('plus')}</span>放分類</button>`;
     const c = catOf(id), a = fmt(R.tot[id] || 0), f = R.fx[id] || 0;
-    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="記一筆${esc(c.n)}，這個月 ${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
+    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="${esc(c.n)} ${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}，記一筆">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
   const todays = D.entries.filter(e => e.date === t).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
@@ -875,7 +931,7 @@ function todayHTML(){
   ${SY.uid && !navigator.onLine ? '<p class="offbar">沒有網路，記的帳先存在手機，連上網會自動同步</p>' : ''}
   ${hero}
   <div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button></div>
-  <div class="ringwrap">${cats}<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
+  <div class="ringwrap">${cats}<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)}${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
@@ -1365,6 +1421,88 @@ function exportCSV(){
 }
 function applyTheme(){ const r = document.documentElement; if (D.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', D.theme); }
 
+/* ===== 存錢筒與存錢目標（第二版）=====
+   每個月初結算上一個月：本月可花 − 實際花掉。省下的存進存錢筒；超支先從存錢筒扣，不夠的從下個月預算扣。
+   開始使用的那個月只用了一部分，不結算，從下個月起算。 */
+const nextKey = k => { const [y, m] = k.split('-').map(Number); return m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`; };
+const curKey = () => { const n = new Date(); return monthKey(n.getFullYear(), n.getMonth()); };
+const potBalance = () => sum(D.pot || []);
+const monthBudget = k => (D.budgetLog && D.budgetLog[k] != null) ? D.budgetLog[k] : D.budget;
+const monthSpent = k => sum(D.entries.filter(e => e.type === 'out' && e.date.startsWith(k)));
+function settleMonth(k){
+  if (D.carry && D.carry.m <= k) D.carry = null;   // 上個月留下的扣款，已經在那個月的預算扣過了
+  const left = Math.round(monthBudget(k) - monthSpent(k)), r = {k, left, used:0, carry:0};
+  D.pot = D.pot || [];
+  const mo = +k.slice(5);
+  if (left > 0) D.pot.push({id:'settle-' + k, date:todayStr(), a:left, kind:'settle', note:`${mo} 月省下`});
+  else if (left < 0) {
+    const deficit = -left, use = Math.min(Math.max(potBalance(), 0), deficit);
+    if (use > 0) D.pot.push({id:'settle-' + k, date:todayStr(), a:-use, kind:'settle', note:`${mo} 月超支，從存錢筒扣`});
+    r.used = use; r.carry = deficit - use;
+    if (r.carry > 0) D.carry = {m:nextKey(k), a:r.carry};
+  }
+  return r;
+}
+// 補上還沒結算的月份（好幾個月沒開也會一次補完）
+function settlePending(){
+  const cur = curKey(), out = [];
+  if (!D.startMonth) D.startMonth = cur;
+  for (let m = nextKey(D.settled || D.startMonth); m < cur; m = nextKey(m)) {
+    if (monthBudget(m) != null) out.push(settleMonth(m));
+    D.settled = m;
+  }
+  return out;
+}
+const settleLine = r => {
+  const mo = `${+r.k.slice(5)} 月`;
+  if (r.left > 0) return `${mo}省下 NT$ ${fmt(r.left)}，已存進存錢筒`;
+  if (r.left === 0) return `${mo}剛好花完`;
+  if (r.used >= -r.left) return `${mo}超支 NT$ ${fmt(-r.left)}，已從存錢筒扣`;
+  return `${mo}超支 NT$ ${fmt(-r.left)}，存錢筒不夠，剩下 NT$ ${fmt(r.carry)} 從下個月預算扣`;
+};
+// 平均每個月存下多少（最近 3 個結算的月份）
+const avgSaved = () => { const s = (D.pot || []).filter(p => p.kind === 'settle').slice(-3); return s.length ? sum(s) / s.length : null; };
+// 目標依建立順序吃存錢筒：前面的目標先滿，剩下的給後面的
+const goalRows = () => { let rem = potBalance(); return (D.goals || []).map(g => { const got = Math.max(0, Math.min(g.target, rem)); rem -= got; return {...g, got}; }); };
+function goalETA(g){
+  const need = g.target - g.got, avg = avgSaved();
+  if (need <= 0) return '已達成';
+  if (!(avg > 0)) return '還沒有足夠的紀錄，估不出時間';
+  const n = new Date(), d = new Date(n.getFullYear(), n.getMonth() + Math.ceil(need / avg), 1);
+  return `照最近的存法，約 ${d.getFullYear()} 年 ${d.getMonth() + 1} 月達成`;
+}
+function saveHTML(){
+  const bal = potBalance();
+  const goals = goalRows().map(g => { const p = Math.min(100, Math.round(g.got / g.target * 100));
+    return `<button type="button" class="goal" data-goal="${g.id}"><span class="goalt"><b>${esc(g.name)}</b><span>${fmt(g.got)} ／ ${fmt(g.target)}</span></span><span class="gbar" role="img" aria-label="${esc(g.name)}完成 ${p}%"><i style="width:${p}%"></i></span><span>${goalETA(g)}</span></button>`; }).join('')
+    || '<p class="note-p">還沒有目標。例如「日本旅行 30,000」，首頁和這裡都會看到進度。</p>';
+  const log = [...(D.pot || [])].reverse().map(p => `<div class="logrow"><div>${esc(p.note)}${p.date ? `<span>${md(p.date)}</span>` : ''}</div><b class="${p.a < 0 ? 'neg' : ''}">${p.a < 0 ? '−' : '+'} ${fmt(Math.abs(p.a))}</b></div>`).join('')
+    || '<p class="note-p">還沒有紀錄。每個月初會自動結算上個月。</p>';
+  return `<div class="pad savepage">
+    <div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
+      <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
+      <button type="button" class="btn ghost" data-act="pot-out">拿出來用</button></div>
+    <h3 class="sect">存錢目標</h3><div class="panel">${goals}</div>
+    <div class="acts-row"><button type="button" class="btn ghost" data-act="goal-new">新增目標</button></div>
+    <h3 class="sect">存錢紀錄</h3><div class="panel">${log}</div>
+  </div>`;
+}
+function potSheet(){
+  openSheet(`${head('拿出來用')}
+    <p class="note-p">從存錢筒拿出來的錢不會算進這個月的預算。目前存錢筒 NT$ ${fmt(potBalance())}。</p>
+    <label class="field">金額<input id="pt-a" type="number" inputmode="numeric" min="1"></label>
+    <label class="field">用途（可以不填）<input id="pt-n" type="text" maxlength="12" placeholder="例如 旅行"></label>
+    <button type="button" class="btn" data-act="pot-out-save">拿出來</button>`);
+}
+function goalSheet(id){
+  const g = id ? (D.goals || []).find(x => x.id === id) : null; S.goalId = g ? g.id : null;
+  openSheet(`${head(g ? '修改目標' : '新增目標')}
+    <label class="field">目標名稱<input id="gl-n" type="text" maxlength="10" placeholder="例如 日本旅行" value="${esc(g ? g.name : '')}"></label>
+    <label class="field">目標金額<input id="gl-a" type="number" inputmode="numeric" min="1" value="${g ? g.target : ''}"></label>
+    <button type="button" class="btn" data-act="goal-save">儲存</button>
+    ${g ? '<button type="button" class="btn danger" data-act="goal-del">刪除這個目標</button>' : ''}`);
+}
+
 /* ===== 第一次使用（三步）===== */
 function obCapture(){
   const o = S.ob;
@@ -1396,7 +1534,8 @@ function onboard(){
 function finishSetup(budget){
   D.setupDone = true; D.startDate = todayStr();
   D.fixed.forEach(f => { if (!f.since || f.since > D.startDate) f.since = D.startDate; });
-  if (budget != null) D.budget = budget;
+  D.startMonth = D.startMonth || curKey();
+  if (budget != null) { D.budget = budget; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: budget}; }
   S.ob = null; save(); closeFull();
   const added = runFixed(); render();
   return added;
@@ -1421,7 +1560,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -1604,11 +1743,12 @@ window.addEventListener('online', () => { if (SY.uid && !SC.auth) fbInit().catch
 window.addEventListener('offline', syncUI);
 
 /* ===== 繪製 ===== */
-const views = {today:$('v-today'), list:$('v-list')};
+const views = {today:$('v-today'), list:$('v-list'), save:$('v-save')};
 function render(opts = {}){
   const v = views[S.tab], sc = v.scrollTop;
   if (S.tab === 'today') v.innerHTML = todayHTML();
   if (S.tab === 'list') v.innerHTML = listHTML();
+  if (S.tab === 'save') v.innerHTML = saveHTML();
   Object.entries(views).forEach(([k, el]) => el.hidden = k !== S.tab);
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   v.scrollTop = opts.resetScroll ? 0 : sc;
@@ -1876,6 +2016,7 @@ app.addEventListener('click', ev => {
   if (t.closest('.eslot.filled') && !t.classList.contains('x')) return;
   const d = t.dataset;
   if (d.tab) { S.tab = d.tab; closeFull(); return render({resetScroll:true}); }
+  if (d.goal) return goalSheet(d.goal);
   if (d.key) return pressKey(d.key);
   if (d.pick) return openEntry('out', d.pick);
   if (d.incat) { S.entry.cat = d.incat; renderEntry(); if (S.entry.type === 'out') dimRing(S.entry.cat); return; }
@@ -1962,11 +2103,36 @@ app.addEventListener('click', ev => {
       return toast(`已刪除「${removed.n}」`, () => { D.entries.splice(ix, 0, removed); save(); render(); });
     }
     case 'budget': return budgetSheet();
+    case 'pot-out': return potSheet();
+    case 'pot-out-save': {
+      const v = Math.round(+$('pt-a').value), note = $('pt-n').value.trim();
+      if (!(v > 0)) return toast('請輸入金額');
+      if (v > potBalance()) return toast(`存錢筒只有 NT$ ${fmt(potBalance())}`);
+      D.pot = D.pot || []; D.pot.push({id:uid(), date:todayStr(), a:-v, kind:'withdraw', note:`拿出來${note ? '：' + note : ''}`});
+      save(); closeSheet(); render(); return toast(`從存錢筒拿出 NT$ ${fmt(v)}`);
+    }
+    case 'goal-new': return goalSheet(null);
+    case 'goal-save': {
+      const name = $('gl-n').value.trim(), target = Math.round(+$('gl-a').value);
+      if (!name) return toast('請輸入目標名稱');
+      if (!(target > 0)) return toast('請輸入目標金額');
+      D.goals = D.goals || [];
+      const g = S.goalId ? D.goals.find(x => x.id === S.goalId) : null;
+      if (g) Object.assign(g, {name, target}); else D.goals.push({id:uid(), name, target});
+      S.goalId = null; save(); closeSheet(); render(); return toast(`目標「${name}」已儲存`);
+    }
+    case 'goal-del': {
+      const ix = (D.goals || []).findIndex(x => x.id === S.goalId); S.goalId = null;
+      if (ix < 0) return closeSheet();
+      const removed = D.goals.splice(ix, 1)[0]; save(); closeSheet(); render();
+      return toast(`已刪除「${removed.name}」`, () => { D.goals.splice(ix, 0, removed); save(); render(); });
+    }
     case 'budget-save': {
       const v = Math.round(+$('bd-a').value), fm = monthlyFixedOut();
       if (!(v > 0)) return toast('請輸入預算金額');
       if (v <= fm) return toast(`月預算要比每月固定支出 NT$ ${fmt(fm)} 多，才有錢可以花`);
-      D.budget = v; if (!D.setupDone) { D.setupDone = true; D.startDate = todayStr(); }
+      D.budget = v; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: v};
+      if (!D.setupDone) { D.setupDone = true; D.startDate = todayStr(); D.startMonth = D.startMonth || curKey(); }
       save(); closeSheet(); render(); refreshSettings();
       return toast(`月預算改成 NT$ ${fmt(v)}`);
     }
@@ -2012,7 +2178,7 @@ app.addEventListener('click', ev => {
       S.ob.step++; return onboard();
     }
     case 'ob-back': obCapture(); S.ob.step--; return onboard();
-    case 'ob-skip': { S.ob = null; D.setupDone = true; D.startDate = todayStr(); save(); closeFull(); render(); return toast('之後可以在右上角的設定裡設預算'); }
+    case 'ob-skip': { S.ob = null; D.setupDone = true; D.startDate = todayStr(); D.startMonth = D.startMonth || curKey(); save(); closeFull(); render(); return toast('之後可以在右上角的設定裡設預算'); }
     case 'ob-finish': {
       obCapture(); const fm = monthlyFixedOut();
       if (!(S.ob.budget > fm)) return toast(`月預算要比每月固定支出 NT$ ${fmt(fm)} 多，才有錢可以花`);
@@ -2069,8 +2235,13 @@ document.addEventListener('visibilitychange', () => {
 /* ===== 啟動 ===== */
 load(); loadSync(); applyTheme();
 const added0 = runFixed();
+// 每個月的預算先記下來，之後結算上個月才用得到當時的預算
+if (D.budget != null) D.budgetLog = {...(D.budgetLog || {}), [curKey()]: (D.budgetLog || {})[curKey()] ?? D.budget};
+const settled0 = D.setupDone ? settlePending() : [];
+if (settled0.length) save();
 render();
 if (!D.setupDone) { S.ob = {step:1, salary:0, payday:5, savings:0, budget:0}; onboard(); }
+else if (settled0.length) toast(settleLine(settled0[settled0.length - 1]));
 else if (added0.length) toast(`已自動記下「${added0[0].n}」NT$ ${fmt(added0[0].a)}${added0.length > 1 ? ` 等 ${added0.length} 筆` : ''}`);
 // 登入過就連上雲端（沒網路也沒關係，連上網會再試）
 if (SY.uid) fbInit().catch(() => {});
