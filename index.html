@@ -430,13 +430,13 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 .ovmore{min-height:48px;border:0;border-radius:16px;background:var(--primary-soft);color:var(--primary-ink);font-size:15px}
 
 /* 小豬：住在首頁卡片進度條上的院子 */
-.yard{position:relative;height:74px;margin-top:2px}
+.yard{position:relative;height:46px;margin-top:-2px}
 .yard .bar{position:absolute;left:0;right:0;bottom:0;margin:0}
-.yard.noline{height:68px}
-.pig{position:absolute;left:0;bottom:1px;width:72px;height:72px;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;z-index:1}
+.yard.noline{height:50px}
+.pig{position:absolute;left:0;bottom:1px;width:44px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;z-index:1}
 .pig:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:12px}
 .pig svg{width:100%;height:100%;overflow:visible;display:block}
-.pg-bub{position:absolute;left:50%;top:-14px;font:700 22px var(--font);color:#D2557A;pointer-events:none;white-space:nowrap}
+.pg-bub{position:absolute;left:50%;top:-12px;font:700 18px var(--font);color:#D2557A;pointer-events:none;white-space:nowrap}
 .pg-bub span{position:absolute;left:0;opacity:0;animation:pgFloat 1.8s ease-out forwards}
 @keyframes pgFloat{0%{opacity:0;transform:translate(0,8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-34px) scale(1.1)}}
 .pg-coin{position:absolute;left:0;top:0;width:18px;height:18px;display:none;pointer-events:none;will-change:transform;z-index:2}
@@ -457,7 +457,7 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 .pig .pg-sweat,.pig .pg-tear{animation:pgDrip 1.8s ease-in infinite}
 .pig .pg-drop,.pig .pg-wave,.pig .pg-spark,.pig .pg-dong{opacity:0}
 .pig .pg-wave,.pig .pg-spark{transform-box:fill-box;transform-origin:center}
-.pig .pg-dong{font:800 190px var(--font);fill:#C9687F;transform-box:fill-box;transform-origin:center}
+.pig .pg-dong{font:800 290px var(--font);fill:#C9687F;transform-box:fill-box;transform-origin:center}
 .pig svg[data-mode="stand"] .pg-bob{animation:pgBreathe 2.6s ease-in-out infinite}
 .pig svg[data-mode="walk"] .pg-lf,.pig svg[data-mode="walk"] .pg-lb2{animation:pgLegA .42s ease-in-out infinite}
 .pig svg[data-mode="walk"] .pg-lb,.pig svg[data-mode="walk"] .pg-lf2{animation:pgLegB .42s ease-in-out infinite}
@@ -490,6 +490,29 @@ input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
 @keyframes pgDong{0%{opacity:0;transform:translate(40px,30px) scale(.3) rotate(-12deg)}25%{opacity:1;transform:translate(40px,-10px) scale(1.15) rotate(6deg)}45%{transform:translate(40px,-20px) scale(1)}100%{opacity:0;transform:translate(40px,-70px)}}
 @keyframes pgWave{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 @keyframes pgSpark{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(80deg)}}
+
+/* 小豬說話泡泡（卡片右上角） */
+.pg-say{position:absolute;top:10px;right:14px;z-index:2;background:#FFF1F4;border:1.5px solid #F6C6D2;color:#7A3B4E;font:600 13px/1.3 var(--font);padding:6px 10px;border-radius:14px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(6px) scale(.9);transform-origin:calc(100% - var(--tail,30px)) 120%;transition:opacity .2s,transform .3s var(--ease)}
+.pg-say.on{opacity:1;transform:none}
+.pg-say.side{top:auto;right:auto;transform-origin:100% 50%}
+.pg-say.side::after{bottom:auto;top:50%;margin-top:-7px;right:-7px;border:7px solid transparent;border-left-color:#F6C6D2;border-right:0}
+.pg-say.side.r{transform-origin:0 50%}
+.pg-say.side.r::after{right:auto;left:-7px;border:7px solid transparent;border-right-color:#F6C6D2;border-left:0}
+:root[data-theme="dark"] .pg-say.side::after{border-color:transparent;border-left-color:#7A4A5C}
+:root[data-theme="dark"] .pg-say.side.r::after{border-color:transparent;border-right-color:#7A4A5C}
+.pg-say::after{content:"";position:absolute;right:var(--tail,30px);bottom:-7px;border:7px solid transparent;border-top-color:#F6C6D2;border-bottom:0}
+:root[data-theme="dark"] .pg-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}
+:root[data-theme="dark"] .pg-say::after{border-top-color:#7A4A5C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pg-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root:not([data-theme="light"]) .pg-say::after{border-top-color:#7A4A5C}}
+.pg-hit{position:absolute;bottom:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2.5px solid #F2B544;pointer-events:none;animation:pgHit .45s ease-out forwards}
+.pig svg[data-mode="bump"] .pg-bob{animation:pgBump .3s var(--ease)}
+.pig svg[data-mode="bump2"] .pg-bob{animation:pgBump2 .3s var(--ease)}
+.pig svg[data-mode="jump"] .pg-bob{animation:pgJump .62s ease-out}
+.pig svg[data-mode="jump"] .pg-legs{transform:scaleY(.75)}
+@keyframes pgBump{0%{transform:none}35%{transform:scale(1.08,.9)}70%{transform:translateY(-40px)}100%{transform:none}}
+@keyframes pgBump2{0%{transform:none}35%{transform:scale(1.08,.9)}70%{transform:translateY(-40px)}100%{transform:none}}
+@keyframes pgJump{0%{transform:none}12%{transform:scale(1.1,.88)}45%{transform:translateY(-230px) scale(.96,1.04)}82%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+@keyframes pgHit{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
 </style>
 </head>
 <body>
@@ -1589,7 +1612,7 @@ function render(opts = {}){
   Object.entries(views).forEach(([k, el]) => el.hidden = k !== S.tab);
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   v.scrollTop = opts.resetScroll ? 0 : sc;
-  if (S.tab === 'today') { const k = calc(); if (k) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k ? k.st : 'ok'); }
+  if (S.tab === 'today') { const k = calc(); if (k) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k ? k.st : 'ok', D.entries.filter(e => e.date === todayStr() && e.type === 'out').length); }
   if (opts.focus) { const el = $(opts.focus); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
 
@@ -1599,7 +1622,7 @@ function render(opts = {}){
    表情跟著今天的狀態（充裕／偏緊／超支）。手機設了「減少動態效果」就只趴著眨眼。
    首頁重畫時小豬不重建，只是搬到新的院子裡，所以位置和正在做的事不會中斷。 */
 const PIG = (() => {
-  const RM = matchMedia('(prefers-reduced-motion: reduce)'), SIZE = 72, SOUND_KEY = 'plinky.sound';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)'), SIZE = 44, SOUND_KEY = 'plinky.sound';
   const P = {x:null, dir:-1, mode:'stand', st:'ok', token:0, held:false, coinOn:false, cx:0, cy:0, cvx:0, cvy:0, started:false};
   const el = document.createElement('div');
   el.className = 'pig'; el.dataset.act = 'pig'; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', '小豬，點一下摸摸牠');
@@ -1627,7 +1650,7 @@ const PIG = (() => {
   <circle class="pg-wave" cx="246" cy="200" r="120" fill="none" stroke="#F2B544" stroke-width="12"/>
   <path class="pg-spark" d="M70 120 l10 28 l28 10 l-28 10 l-10 28 l-10 -28 l-28 -10 l28 -10z" fill="#F2B544"/>
   <path class="pg-spark pg-spark2" d="M440 90 l8 22 l22 8 l-22 8 l-8 22 l-8 -22 l-22 -8 l22 -8z" fill="#F2B544"/>
-  <text class="pg-dong" x="300" y="110">咚</text></svg><div class="pg-bub" aria-hidden="true"></div>`;
+  <text class="pg-dong" x="270" y="80">咚</text></svg><div class="pg-bub" aria-hidden="true"></div>`;
   const svg = el.querySelector('svg'), flip = el.querySelector('.pg-flip'), bub = el.querySelector('.pg-bub');
   const coin = document.createElement('div'); coin.className = 'pg-coin'; coin.setAttribute('aria-hidden', 'true');
   coin.innerHTML = '<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="46" fill="#F2B544"/><circle cx="46" cy="46" r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M22 29 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></svg>';
@@ -1637,8 +1660,14 @@ const PIG = (() => {
   const baseEye = () => P.st === 'over' ? 'down' : 'open';
   function set(mode, eye){ P.mode = mode; svg.dataset.mode = mode; svg.dataset.eye = eye === 'base' || !eye ? baseEye() : eye; }
   const W = () => yard ? yard.clientWidth : 300, H = () => yard ? yard.clientHeight : 64;
-  const minX = 0, maxX = () => Math.max(0, W() - SIZE);
-  function place(){ el.style.transform = `translateX(${P.x}px)`; if (P.dir < 0) flip.setAttribute('transform', 'translate(520 0) scale(-1 1)'); else flip.removeAttribute('transform'); }
+  let lo = 0;
+  const maxX = () => Math.max(0, W() - SIZE), minX = () => Math.min(lo, maxX());
+  function measure(){   // 量出大數字、「今天額度」那行字的右邊在哪，小豬只在它們右邊活動
+    lo = 0; if (!yard) return; const h = yard.closest('.hero'); if (!h) return;
+    const yr = yard.getBoundingClientRect(), top = yr.bottom - 1 - SIZE * .92, r = document.createRange();   // 小豬頭頂的高度
+    for (const sel of ['.big', '.quota']) { const e = h.querySelector(sel); if (!e) continue; r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.bottom > top) lo = Math.max(lo, b.right - yr.left + 4); }   // 只避開頭會碰到的字
+  }
+  function place(){ el.style.transform = `translateX(${P.x}px)`; if (bubble.classList.contains('on')) placeBubble(); if (P.dir < 0) flip.setAttribute('transform', 'translate(520 0) scale(-1 1)'); else flip.removeAttribute('transform'); }
   function say(txt, n = 1){ for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.textContent = txt; s.style.animationDelay = i * .5 + 's'; s.style.left = i * 6 + 'px'; bub.appendChild(s); setTimeout(() => s.remove(), 2400 + i * 500); } }
 
   // ---- 時間：每一步都可以被新的動作打斷 ----
@@ -1647,7 +1676,7 @@ const PIG = (() => {
   const frame = () => new Promise(r => visible() ? requestAnimationFrame(() => r()) : setTimeout(r, 400));
   async function wait(ms, tk){ const end = performance.now() + ms; while (performance.now() < end) { if (tk !== P.token) throw new Stop(); await frame(); } }
   async function walkTo(x, tk, speed = .045){
-    x = Math.max(minX, Math.min(maxX(), x)); if (Math.abs(x - P.x) < 2) return;
+    x = Math.max(minX(), Math.min(maxX(), x)); if (Math.abs(x - P.x) < 2) return;
     P.dir = x < P.x ? -1 : 1; set('walk', 'base'); place();
     let last = performance.now();
     while (Math.abs(P.x - x) > 1) { if (tk !== P.token) throw new Stop(); await frame(); const t = performance.now(), dt = Math.min(t - last, 50); last = t; P.x += P.dir * Math.min(dt * speed, Math.abs(x - P.x)); place(); }
@@ -1655,8 +1684,9 @@ const PIG = (() => {
   }
 
   // ---- 金幣：彈出來、滾、飛回去 ----
-  const ground = () => H() - 6;
-  const coinPos = () => { coin.style.transform = `translate(${P.cx - 9}px, ${P.cy - 18}px) rotate(${Math.round(P.cx * 7)}deg)`; };
+  const ground = () => H() - Math.max(4, Math.round(6 * SIZE / 72));
+  const CR = Math.max(6, Math.round(9 * SIZE / 72)); coin.style.width = coin.style.height = CR * 2 + 'px';
+  const coinPos = () => { coin.style.transform = `translate(${P.cx - CR}px, ${P.cy - CR * 2}px) rotate(${Math.round(P.cx * 7)}deg)`; };
   const slot = () => ({x: P.x + (P.dir < 0 ? 1 - .468 : .468) * SIZE, y: H() - 1 - SIZE * .6});
   const hideCoin = () => { coin.style.display = 'none'; P.coinOn = false; };
   async function coinFly(tk){
@@ -1680,39 +1710,121 @@ const PIG = (() => {
     hideCoin();
   }
 
+  // ---- 說話：卡片右上角冒一個泡泡，尖角指向小豬 ----
+  const bubble = document.createElement('div'); bubble.className = 'pg-say'; bubble.setAttribute('aria-hidden', 'true');
+  const LINES = {ok:['還能吃頓好的！', '今天很穩喔', '錢錢存起來', '今天也加油！'], tight:['省一點點就好', '今天快用完囉', '晚餐簡單吃？'], over:['明天省一點就好', '沒關係啦', '慢慢補回來']};
+  const any = a => a[Math.random() * a.length | 0];
+  const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : any(LINES[P.st] || LINES.ok);
+  const roam = () => maxX() - minX() > 140;   // 小豬夠小、可以走整條進度條
+  function placeBubble(){   // 跟在小豬旁邊：小豬在左半邊就放右邊，反之放左邊
+    if (!bubble.classList.contains('side')) return;
+    const w = bubble.offsetWidth, right = W() - (P.x + SIZE), onRight = right >= w + 10 || right >= P.x;
+    bubble.classList.toggle('r', onRight); bubble.style.left = (onRight ? P.x + SIZE + 8 : P.x - w - 8) + 'px';
+  }
+  function talk(txt, ms = 2800){
+    const h = yard && yard.closest('.hero'); if (!h) return;
+    const side = roam();
+    bubble.classList.toggle('side', side); bubble.style.left = '';
+    if (side) { if (bubble.parentNode !== yard) yard.appendChild(bubble); bubble.style.bottom = Math.round(SIZE * .18) + 'px'; bubble.textContent = txt; placeBubble(); bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on'); clearTimeout(talk.t); talk.t = setTimeout(() => bubble.classList.remove('on'), ms); return; }
+    bubble.style.bottom = '';
+    if (bubble.parentNode !== h) h.appendChild(bubble);
+    bubble.textContent = txt; bubble.classList.remove('on');
+    const hr = h.getBoundingClientRect(), pr = el.getBoundingClientRect(), head = pr.left + pr.width * (P.dir < 0 ? .3 : .7);
+    bubble.style.setProperty('--tail', Math.max(12, Math.min(hr.right - 14 - head - 7, bubble.offsetWidth - 26)) + 'px');
+    void bubble.offsetWidth; bubble.classList.add('on');
+    clearTimeout(talk.t); talk.t = setTimeout(() => bubble.classList.remove('on'), ms);
+  }
+  const hush = () => { clearTimeout(talk.t); bubble.classList.remove('on'); };
+
+  // ---- 金幣小道具 ----
+  const snout = () => P.x + (P.dir < 0 ? .1 : .9) * SIZE;
+  function hit(x){ const d = document.createElement('i'); d.className = 'pg-hit'; d.style.left = x + 'px'; yard.appendChild(d); setTimeout(() => d.remove(), 500); }
+  async function coinArc(x, y, ms, lift, tk){   // 從現在位置畫弧線飛到 (x, y)
+    const sx = P.cx, sy = P.cy, t0 = performance.now();
+    for (;;) { if (tk !== P.token) throw new Stop(); await frame(); const p = Math.min((performance.now() - t0) / ms, 1);
+      P.cx = sx + (x - sx) * p; P.cy = sy + (y - sy) * p - Math.sin(p * Math.PI) * lift * SIZE / 72; coinPos(); if (p >= 1) break; }
+  }
+  async function coinLine(x, v, tk, onStep){   // 沿進度條直直滾到 x（v：每毫秒幾像素）
+    let last = performance.now();
+    while (Math.abs(P.cx - x) > .5) { if (tk !== P.token) throw new Stop(); await frame(); const t = performance.now(), dt = Math.min(t - last, 40); last = t;
+      P.cx += Math.sign(x - P.cx) * Math.min(v * dt, Math.abs(x - P.cx)); coinPos(); if (onStep) onStep(); }
+  }
+  const popCoin = () => { const s0 = slot(); P.cx = s0.x; P.cy = s0.y; coin.style.display = 'block'; P.coinOn = true; coinPos(); };
+  const front = () => snout() + (P.dir < 0 ? -CR : CR);
+  async function wall2(tk){   // 左右開弓：往一邊推→撞牆→彈回來時跳過去→撞另一邊→轉身用鼻子接住；再換邊
+    await walkTo((minX() + maxX()) / 2, tk); P.dir = -1; place(); set('stand', 'surprise'); popCoin();
+    await coinArc(front(), ground(), 420, 24, tk); set('stand', 'happy'); await wait(300, tk);
+    for (const side of [-1, 1]) {
+      P.dir = side; place(); set('push', 'happy'); await wait(140, tk);
+      const v = .24, to = side < 0 ? W() - 9 : 9; let jumped = false;
+      await coinLine(side < 0 ? 9 : W() - 9, v, tk); hit(side < 0 ? 2 : W() - 2);
+      await coinLine(to, v * .9, tk, () => { const d = to > P.cx ? P.x + 4 - P.cx : P.cx - (P.x + SIZE - 4); if (!jumped && d < 40 && d > -SIZE) { jumped = true; set('jump', 'happy'); } });
+      hit(side < 0 ? W() - 2 : 2); set('stand', 'surprise'); P.dir = -side; place(); await wait(150, tk);
+      await coinLine(front(), v * .8, tk); set('stand', 'happy'); await wait(300, tk);
+    }
+    set('happy', 'happy'); await coinArc(slot().x, slot().y + 8, 480, 30, tk); hideCoin(); say('叮'); await wait(700, tk); set('stand', 'base');
+  }
+  let bumpN = 0; const bump = () => set(++bumpN % 2 ? 'bump' : 'bump2', 'happy');
+
   // ---- 各種行為 ----
   const ACT = {
-    async walk(tk){ for (let i = 0, n = 2 + Math.random() * 2; i < n; i++) { await walkTo(Math.random() * maxX(), tk); set('stand', 'base'); await wait(600 + Math.random() * 1200, tk); } },
-    async rest(tk){ set('rest', 'sleepy'); await wait(5000 + Math.random() * 4000, tk); set('stand', 'base'); await wait(500, tk); },
-    async look(tk){ P.dir = 1; place(); set('stand', 'base'); await wait(1000, tk); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(1300, tk); set('stand', 'base'); await wait(700, tk); },
-    async play(tk){
-      set('happy', 'surprise'); await coinFly(tk); set('stand', 'happy'); await wait(400, tk);
-      for (let i = 0; i < 3; i++) {
-        const side = P.cx > P.x + SIZE / 2 ? 1 : -1;
-        await walkTo(P.cx - (side > 0 ? SIZE - 4 : 4), tk, .07); P.dir = side; place(); set('push', 'happy'); await wait(150, tk);
-        await coinRoll((P.cx < 40 ? 1 : P.cx > W() - 40 ? -1 : side) * (.18 + Math.random() * .1), tk); await wait(250, tk);
-      }
-      await walkTo(P.cx - SIZE / 2, tk, .07); set('happy', 'happy'); await coinHome(tk); say('叮'); await wait(700, tk); set('stand', 'base');
+    async walk(tk){
+      if (maxX() - minX() < 12) { for (let i = 0; i < 2; i++) { P.dir = -P.dir; place(); set('stand', 'base'); await wait(900 + Math.random() * 900, tk); } return; }
+      for (let i = 0, n = 2 + Math.random() * 2; i < n; i++) { await walkTo(minX() + Math.random() * (maxX() - minX()), tk); set('stand', 'base'); await wait(600 + Math.random() * 1200, tk); }
     },
-    async sleep(tk){ set('rest', 'sleepy'); await wait(700, tk); set('sleep', 'closed'); for (let i = 0; i < 5; i++) { say('Z', 3); await wait(2400, tk); } set('rest', 'sleepy'); await wait(900, tk); set('stand', 'base'); },
+    async talk(tk){ P.dir = -1; place(); set('stand', P.st === 'over' ? 'base' : 'happy'); talk(line()); await wait(2800, tk); set('stand', 'base'); await wait(400, tk); },
+    async juggle(tk){   // 頂金幣：金幣在背上彈好幾下，最後掉進撲滿
+      set('stand', 'surprise'); popCoin(); await wait(250, tk);
+      for (let i = 0, n = 4 + (Math.random() * 3 | 0); i < n; i++) {
+        const s = slot(), h = 34 + Math.random() * 30;
+        await coinArc(s.x, s.y, 380 + h * 5, h, tk); bump();
+      }
+      const s = slot(); await coinArc(s.x, s.y + 10, 260, 22, tk); hideCoin(); say('叮'); set('happy', 'happy'); await wait(700, tk); set('stand', 'base');
+    },
+    async wall(tk){   // 彈牆壁：小豬把金幣推過整條進度條，撞到牆壁彈回來，再推
+      if (roam()) return wall2(tk);
+      await walkTo(maxX(), tk); P.dir = -1; place(); set('stand', 'surprise'); popCoin();
+      await coinArc(snout() - CR, ground(), 420, 26, tk); set('stand', 'happy'); await wait(300, tk);
+      for (let i = 0; i < 3; i++) {
+        set('push', 'happy'); await wait(120, tk);
+        const v = .2 + i * .07; await coinLine(9, v, tk); hit(2); await coinLine(snout() - 9, v * .75, tk);
+        set('stand', i < 2 ? 'happy' : 'surprise'); await wait(i < 2 ? 260 : 400, tk);
+      }
+      set('happy', 'happy'); await coinArc(slot().x, slot().y + 10, 520, 40, tk); hideCoin(); say('叮'); await wait(700, tk); set('stand', 'base');
+    },
+    async hop(tk){   // 跳金幣：金幣來回滾，經過腳下時小豬跳過去
+      await walkTo((minX() + maxX()) / 2, tk); P.dir = -1; place(); set('stand', 'surprise'); popCoin();
+      await coinArc(Math.max(12, P.x - 46), ground(), 520, 36, tk); set('stand', 'happy'); await wait(250, tk);
+      for (const [to, wallX] of [[W() - 9, W() - 2], [9, 2]]) {
+        let jumped = false;
+        await coinLine(to, .24, tk, () => { const d = to > P.cx ? P.x + 6 - P.cx : P.cx - (P.x + SIZE - 6); if (!jumped && d < 30 && d > -SIZE) { jumped = true; set('jump', 'happy'); } });
+        hit(wallX); set('stand', 'happy'); P.dir = to > P.x ? 1 : -1; place(); await wait(150, tk);
+      }
+      await coinLine(snout() - CR, .2, tk); set('push', 'happy'); await wait(200, tk);
+      set('happy', 'happy'); await coinArc(slot().x, slot().y + 10, 480, 34, tk); hideCoin(); say('叮'); await wait(700, tk); set('stand', 'base');
+    },
+    async rest(tk){ set('rest', 'sleepy'); await wait(5000 + Math.random() * 4000, tk); set('stand', 'base'); await wait(500, tk); },
+    async look(tk){ P.dir = -1; place(); set('stand', 'base'); await wait(1000, tk); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(1300, tk); set('stand', 'base'); await wait(700, tk); },
+    async sleep(tk){ const h = new Date().getHours(); if (h >= 22 || h < 7) talk('晚安～'); set('rest', 'sleepy'); await wait(700, tk); set('sleep', 'closed'); for (let i = 0; i < 5; i++) { say('Z', 3); await wait(2400, tk); } set('rest', 'sleepy'); await wait(900, tk); set('stand', 'base'); },
     async pet(tk){
-      if (P.mode === 'sleep' || P.mode === 'rest') { set('stand', 'surprise'); say('！'); await wait(800, tk); }
-      P.dir = 1; place(); set('happy', 'happy'); say('♥', 3); await wait(600, tk); set('stand', 'happy'); await wait(350, tk); set('happy', 'happy'); await wait(600, tk); set('stand', 'base'); await wait(800, tk);
+      if (P.mode === 'sleep' || P.mode === 'rest') { const z = P.mode === 'sleep'; set('stand', 'surprise'); say('！'); if (z) talk('還想睡…', 1600); await wait(800, tk); }
+      P.dir = -1; place(); set('happy', 'happy'); say('♥', 3); if (Math.random() < .6) talk(any(['好舒服～', '嘿嘿', '再摸一下'])); await wait(600, tk); set('stand', 'happy'); await wait(350, tk); set('happy', 'happy'); await wait(600, tk); set('stand', 'base'); await wait(800, tk);
     },
     async dong(tk){
-      P.dir = 1; place(); set('drop', 'base'); playDong(.6);
-      await wait(1450, tk); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(900, tk); set('stand', 'base');
+      P.dir = -1; place(); set('drop', 'base'); playDong(.6);
+      await wait(1300, tk); talk(any(['咚！收到了', '吃飽飽', '記好囉！']), 2200); await wait(150, tk); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(900, tk); set('stand', 'base');
     }
   };
   function pick(){
     const h = new Date().getHours(), night = h >= 23 || h < 7;
-    const w = night ? {walk:1, rest:3, look:1, play:.3, sleep:7}
-      : P.st === 'over' ? {walk:2, rest:3, look:1.5, play:.6, sleep:1} : {walk:4, rest:2, look:2, play:2, sleep:1};
+    const w = night ? {walk:1, rest:3, look:1, talk:.5, juggle:.1, wall:.1, hop:.1, sleep:7}
+      : P.st === 'over' ? {walk:2, rest:3, look:1.5, talk:1.5, juggle:.3, wall:.3, hop:.2, sleep:1}
+      : {walk:3, rest:2, look:1.5, talk:1.5, juggle:.8, wall:.8, hop:.8, sleep:1};
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b, 0);
     for (const k in w) { if ((r -= w[k]) < 0) return k; } return 'walk';
   }
   async function run(name){
-    const tk = ++P.token; hideCoin();
+    const tk = ++P.token; hideCoin(); measure();
     if (RM.matches) { set('rest', name === 'pet' ? 'happy' : 'base'); if (name === 'pet') setTimeout(() => tk === P.token && set('rest', 'base'), 1200); return; }
     try { await ACT[name](tk); } catch (e) { if (e instanceof Stop) return; throw e; }
     if (tk === P.token && !P.held) run(pick());
@@ -1737,17 +1849,18 @@ const PIG = (() => {
   }
 
   return {
-    mount(y, st){
-      if (!y) return; yard = y; P.st = st || 'ok'; svg.dataset.st = P.st;
+    mount(y, st, today){
+      if (!y) return; yard = y; P.st = st || 'ok'; P.today = today ?? 1; svg.dataset.st = P.st;
+      if (bubble.classList.contains('on')) { const h = y.closest('.hero'); if (bubble.classList.contains('side')) y.appendChild(bubble); else if (h) h.appendChild(bubble); }
       y.appendChild(coin); y.appendChild(el);
-      if (P.x == null) P.x = maxX(); P.x = Math.max(minX, Math.min(maxX(), P.x)); place();
+      measure(); if (P.x == null) P.x = maxX(); P.x = Math.max(minX(), Math.min(maxX(), P.x)); place();
       if (P.coinOn) coinPos();
       if (!svg.dataset.mode) set('stand', 'base'); else if (svg.dataset.eye === 'open' || svg.dataset.eye === 'down') svg.dataset.eye = baseEye();
       if (!P.started) { P.started = true; run(RM.matches ? 'rest' : 'walk'); }
     },
     hold(on){   // 面板打開：停下來看著你；關上：一會兒後繼續
       P.held = on;
-      if (on) { P.token++; hideCoin(); P.dir = 1; place(); set(RM.matches ? 'rest' : 'stand', 'base'); }
+      if (on) { P.token++; hideCoin(); hush(); P.dir = -1; place(); set(RM.matches ? 'rest' : 'stand', 'base'); }
       else { const tk = ++P.token; setTimeout(() => { if (tk === P.token && !P.held) run(pick()); }, 700); }
     },
     tap(){ P.held = false; run('pet'); },
