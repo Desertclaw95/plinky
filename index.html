@@ -346,6 +346,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .acct div{display:grid;gap:2px}
 .acct div span{font-size:12.5px;color:var(--muted)}
 .acct-st{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.acct{flex-direction:column;align-items:stretch}
+.acct .acct-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acct .acct-top b{overflow-wrap:anywhere}
+.acct-st.synced{background:var(--primary-soft);color:var(--primary-ink)}
+.acct-st.error{background:var(--bad-soft);color:var(--bad)}
+.offbar{margin:4px 18px 0;padding:7px 12px;border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:12.5px}
 /* 常用項目頁 */
 .igroup{display:grid;gap:8px;margin-top:10px}
 .ighead{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
@@ -391,8 +397,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 'use strict';
 /* =========================================================
    小銅板 第一版
-   第 1 步：資料只存在這台裝置（localStorage），還沒接 Firebase。
-   資料結構照之後要放進 Firestore 的樣子設計：每筆紀錄一個物件、各有 id。
+   資料先存在這台裝置（localStorage）；用 Google 帳號登入後，同步到 Firebase（見「登入與同步」）。
+   每筆紀錄一個物件、各有 id，雲端也是一筆一份文件。
    ========================================================= */
 
 /* ===== 圖示 ===== */
@@ -514,6 +520,7 @@ let saveWarned = false;
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(D)); }
   catch (err) { if (!saveWarned) { saveWarned = true; toast('這台裝置沒辦法存資料，關掉 App 後會不見'); } }
+  schedulePush();
 }
 
 /* ===== 固定收支：時間到自動記一筆 =====
@@ -544,7 +551,9 @@ function runFixed(){
       const key = f.id + '@' + ds;
       if (D.fixedDone[key]) return;
       D.fixedDone[key] = true;
-      const e = {id:uid(), date:ds, time:'09:00', type:f.type, c:f.c, n:f.n, note:'', a:f.a, fixedId:f.id, createdAt:Date.now()};
+      // 編號用「哪個固定收支＋哪一天」，兩台手機各自補記也是同一筆，不會重複
+      const id = `fx_${f.id}_${ds}`; if (D.entries.some(x => x.id === id)) return;
+      const e = {id, date:ds, time:'09:00', type:f.type, c:f.c, n:f.n, note:'', a:f.a, fixedId:f.id, createdAt:parseYmd(ds).getTime() + 9 * 36e5};
       D.entries.push(e); added.push(e);
     });
   });
@@ -721,6 +730,7 @@ function todayHTML(){
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
   <div class="topbar"><span class="date">${n.getMonth() + 1}月${n.getDate()}日 週${WD[n.getDay()]}</span><button type="button" class="iconbtn" data-act="settings" aria-label="設定">${ico('gear')}</button></div>
+  ${SY.uid && !navigator.onLine ? '<p class="offbar">沒有網路，記的帳先存在手機，連上網會自動同步</p>' : ''}
   ${hero}
   <div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button></div>
   <div class="ringwrap">${cats}<div class="center" data-act="all-cats" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看全部分類">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
@@ -1037,7 +1047,7 @@ function settings(){
   S.sub = null;
   const fm = monthlyFixedOut(), off = D.cats.filter(c => c.off);
   openFull('設定', `<div class="pad setpage">
-    <div class="acct"><div><b>帳號與同步</b><span>還沒登入，資料只存在這台手機。之後接上 Google 登入就能同步。</span></div><b class="acct-st">未連線</b></div>
+    ${acctHTML()}
     <div class="h3">錢</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="budget"><div>月預算</div><b>${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b>${chev()}</button>
@@ -1055,7 +1065,7 @@ function settings(){
       <button type="button" class="setrow" data-act="theme"><div>外觀</div><b>${{system:'跟著系統', light:'淺色', dark:'深色'}[D.theme]}</b></button>
       <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算</div>${chev()}</button>
       <button type="button" class="setrow" data-act="export"><div>匯出 CSV</div>${chev()}</button>
-      <button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>
+      ${SY.uid ? '' : '<button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>'}
     </div>
   </div>`);
 }
@@ -1181,7 +1191,7 @@ function onboard(){
   const back = o.step > 1 ? '<button type="button" class="btn ghost" data-act="ob-back">上一步</button>' : '';
   const next = o.step < 3 ? '<button type="button" class="btn" data-act="ob-next">下一步</button>' : '<button type="button" class="btn" data-act="ob-finish">開始使用</button>';
   openFull('歡迎使用小銅板', `<div class="doc"><div class="steps">${[1,2,3].map(i => `<i class="${i <= o.step ? 'on' : ''}"></i>`).join('')}</div><div class="stepbody">${body}</div>
-    <div class="acts">${back}${next}</div>${o.step === 1 ? '<button type="button" class="linkbtn" data-act="ob-skip">先跳過，之後再設定</button>' : ''}</div>`, false, false);
+    <div class="acts">${back}${next}</div>${o.step === 1 ? '<button type="button" class="linkbtn" data-act="ob-skip">先跳過，之後再設定</button>' : ''}${o.step === 1 && !SY.uid ? '<button type="button" class="linkbtn" data-act="login">已經在別的手機用過？用 Google 帳號登入</button>' : ''}</div>`, false, false);
 }
 function finishSetup(budget){
   D.setupDone = true; D.startDate = todayStr();
@@ -1191,6 +1201,207 @@ function finishSetup(budget){
   const added = runFixed(); render();
   return added;
 }
+
+/* ===== 登入與同步（Firebase）=====
+   用 Google 帳號登入後，帳存到 Firestore：每筆帳一份文件（users/{uid}/entries/{id}），
+   預算、固定收支、分類、常用項目這些設定合成一份（users/{uid}/meta/main）。外觀不同步，每台手機自己選。
+   做法：手機上記住「上次跟雲端對好的樣子」（SY.base），存檔時跟現在比，不一樣的才傳上去。
+   - 沒網路照樣記；連上網、先收到雲端最新的資料，再把這段時間改的傳上去。傳成功才算數，中途關掉 App 下次會再傳。
+   - 刪掉的帳不直接抹掉，留一個「已刪除」記號（del），其他手機看到也跟著刪。
+   - 同一筆兩邊都改：還沒傳上去的這邊算新的。設定比誰最後改，固定收支的「記過了」記號兩邊合起來。
+   - 第一次登入：雲端已經有設定就用雲端的；手機上的帳全部搬上去。
+   - 登出：先把還沒傳的傳完，再清掉這台手機上的帳；雲端的帳還在。 */
+const FB_CONFIG = {
+  apiKey: 'AIzaSyADF7aBz0w-XsuxwmaHuQACkqJM_v9dMSQ',
+  authDomain: 'coinlet-608c6.firebaseapp.com',
+  projectId: 'coinlet-608c6',
+  storageBucket: 'coinlet-608c6.firebasestorage.app',
+  messagingSenderId: '873622364965',
+  appId: '1:873622364965:web:1d7079864fdf4257c7f0cc'
+};
+const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
+const SYNC_KEY = 'coinlet.sync';
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo'];
+let SY = {uid:null, base:{}, meta:null, metaAt:0};
+const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
+
+// 把資料轉成固定順序的字串，用來比較「有沒有變」（雲端傳回來的欄位順序不一定一樣）
+const stable = v => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']'
+  : v && typeof v === 'object' ? '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}'
+  : JSON.stringify(v ?? null);
+const clean = o => JSON.parse(JSON.stringify(o));   // 拿掉 undefined，Firestore 不收
+const strip = r => { const o = {...r}; delete o.u; delete o.del; return o; };
+const metaOf = () => clean(Object.fromEntries(META_KEYS.map(k => [k, D[k] ?? null])));
+function loadSync(){ try { Object.assign(SY, JSON.parse(localStorage.getItem(SYNC_KEY) || '{}')); } catch (err) {} if (!SY.base) SY.base = {}; }
+function saveSync(){ try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (err) {} }
+function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (err) {} }
+
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+function fbInit(){
+  if (SC.loading) return SC.loading;
+  SC.loading = loadScript(FB_SDK + 'firebase-app-compat.js')
+    .then(() => Promise.all([loadScript(FB_SDK + 'firebase-auth-compat.js'), loadScript(FB_SDK + 'firebase-firestore-compat.js')]))
+    .then(() => {
+      if (!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+      SC.auth = firebase.auth(); SC.db = firebase.firestore();
+      return new Promise(ok => { let first = true; SC.auth.onAuthStateChanged(u => { onUser(u); if (first) { first = false; ok(); } }); });
+    })
+    .catch(err => { SC.loading = null; syncUI(); throw err; });
+  return SC.loading;
+}
+function syncState(){
+  if (SC.signing) return 'loading';
+  if (!SY.uid || (SC.authKnown && !SC.user)) return 'off';
+  if (!navigator.onLine) return 'offline';
+  if (!SC.user || !SC.ready) return 'loading';
+  if (SC.err) return 'error';
+  return SC.busy ? 'syncing' : 'synced';
+}
+function onUser(u){
+  SC.authKnown = true;
+  SC.unsub.forEach(f => f()); SC.unsub = []; SC.ready = SC.gotE = SC.gotM = false;
+  SC.user = u;
+  if (u) {
+    if (SY.uid !== u.uid) { SY = {uid:u.uid, base:{}, meta:null, metaAt:0}; saveSync(); }
+    SC.fresh = !Object.keys(SY.base).length && SY.meta == null; SC.pulled = 0;
+    const ref = SC.db.collection('users').doc(u.uid);
+    SC.unsub.push(ref.collection('entries').onSnapshot(onEntries, onSyncErr));
+    SC.unsub.push(ref.collection('meta').doc('main').onSnapshot(onMeta, onSyncErr));
+  }
+  refreshSettings(); syncUI(); if (S.tab === 'today' && !S.entry) render();
+}
+function onSyncErr(err){ console.warn('小銅板 同步', err); SC.err = true; syncUI(); }
+function onEntries(snap){
+  if (snap.metadata.fromCache && !SC.gotE) return;   // 還沒收到雲端真正的資料前不算數
+  const docs = SC.gotE ? snap.docChanges().filter(c => c.type !== 'removed').map(c => c.doc) : snap.docs;
+  let changed = false;
+  docs.forEach(d => { if (!d.metadata.hasPendingWrites && applyEntry(d.id, d.data())) changed = true; });
+  SC.gotE = true; afterRemote(changed);
+}
+function applyEntry(id, r){
+  const rs = r.del ? 'DEL' : stable(strip(r));
+  const ix = D.entries.findIndex(e => e.id === id), b = SY.base[id];
+  const ls = ix >= 0 ? stable(D.entries[ix]) : (b === undefined ? 'NONE' : 'DEL');
+  if (rs === ls) { SY.base[id] = rs; return false; }
+  // 這邊改過還沒傳上去：這邊的算新的，等一下傳。例外：雲端已經刪掉、這邊是自己又補記的固定收支，照雲端刪掉
+  if (ls !== 'NONE' && ls !== b && !(b === undefined && rs === 'DEL')) return false;
+  SY.base[id] = rs;
+  if (rs === 'DEL') { if (ix < 0) return false; D.entries.splice(ix, 1); }
+  else if (ix >= 0) D.entries[ix] = strip(r);
+  else { D.entries.push(strip(r)); SC.pulled++; }
+  return true;
+}
+function onMeta(doc){
+  if ((doc.metadata.fromCache && !SC.gotM) || doc.metadata.hasPendingWrites) return;
+  SC.gotM = true;
+  let changed = false;
+  if (doc.exists) {
+    const raw = doc.data(), r = strip(raw), rs = stable(r), ls = stable(metaOf());
+    if (rs === ls) SY.meta = rs;
+    else if (ls === SY.meta || SY.meta == null || !D.setupDone || (raw.u || 0) > SY.metaAt) { takeMeta(r, SY.meta == null); SY.meta = rs; changed = true; }
+  }
+  afterRemote(changed);
+}
+function takeMeta(r, first){
+  const fd = {...(D.fixedDone || {}), ...(r.fixedDone || {})};
+  // 第一次登入用雲端的分類；手機上自己加、而且有帳用到的分類留下來，舊帳才找得到名字
+  const keep = first ? D.cats.filter(c => !(r.cats || []).some(x => x.id === c.id) && D.entries.some(e => e.c === c.id)) : [];
+  META_KEYS.forEach(k => { if (r[k] !== undefined && r[k] !== null) D[k] = r[k]; else if (k === 'budget' || k === 'startDate') D[k] = null; });
+  D.fixedDone = fd;
+  keep.forEach(c => D.cats.push({...c, off:c.off || activeCats().length >= MAX_CATS}));
+  if (!Array.isArray(D.sugNo)) D.sugNo = [];
+  if (!Array.isArray(D.home)) D.home = [...DEFAULT_HOME];
+  D.home = Array.from({length:MAX_HOME}, (_, i) => { const id = D.home[i]; return id && D.cats.some(c => c.id === id && !c.off) ? id : null; });
+}
+function afterRemote(changed){
+  saveSync();
+  if (changed) {
+    saveLocal();
+    if (S.ob && D.setupDone) { S.ob = null; closeFull(); }
+    if (!S.entry) render();
+    refreshSettings();
+  }
+  if (!SC.ready && SC.gotE && SC.gotM) { SC.ready = true; runFixed(); pushNow(true); }
+  syncUI();
+}
+function schedulePush(){ if (!SC.ready) return; clearTimeout(SC.timer); SC.timer = setTimeout(pushNow, 400); }
+function pushNow(first){
+  if (!SC.ready || !SC.user) return;
+  const ref = SC.db.collection('users').doc(SC.user.uid), now = Date.now(), ops = [], ids = new Set();
+  D.entries.forEach(e => { ids.add(e.id); const s = stable(e); if (s !== SY.base[e.id] && !SC.fly.has(e.id)) ops.push({id:e.id, data:{...clean(e), u:now}, s, isNew:SY.base[e.id] === undefined}); });
+  Object.keys(SY.base).forEach(id => { if (SY.base[id] !== 'DEL' && !ids.has(id) && !SC.fly.has(id)) ops.push({id, data:{del:true, u:now}, s:'DEL'}); });
+  const ms = stable(metaOf()), metaOp = ms !== SY.meta && !SC.fly.has('#meta');
+  if (first === true && SC.fresh) {
+    SC.fresh = false;
+    const moved = ops.filter(o => o.isNew).length;
+    toast(moved ? `已把這台手機的 ${moved} 筆帳存到你的帳號` : SC.pulled ? `已從你的帳號載入 ${SC.pulled} 筆帳` : '已登入，之後記的帳會自動存到雲端');
+  }
+  if (!ops.length && !metaOp) return syncUI();
+  const chunks = []; for (let i = 0; i < ops.length; i += 400) chunks.push(ops.slice(i, i + 400));   // 一次最多 500 筆
+  if (!chunks.length) chunks.push([]);
+  chunks.forEach((ch, ci) => {
+    const b = SC.db.batch(), withMeta = metaOp && ci === 0;
+    ch.forEach(o => { b.set(ref.collection('entries').doc(o.id), o.data); SC.fly.add(o.id); });
+    if (withMeta) { b.set(ref.collection('meta').doc('main'), {...metaOf(), u:now}); SC.fly.add('#meta'); }
+    SC.busy++; SC.err = false;
+    b.commit().then(() => {
+      ch.forEach(o => { SY.base[o.id] = o.s; });
+      if (withMeta) { SY.meta = ms; SY.metaAt = now; }
+      saveSync();
+    }).catch(err => {
+      console.warn('小銅板 同步', err); SC.err = true;
+      clearTimeout(SC.retry); SC.retry = setTimeout(() => { SC.err = false; schedulePush(); }, 30000);
+    }).finally(() => {
+      ch.forEach(o => SC.fly.delete(o.id)); if (withMeta) SC.fly.delete('#meta');
+      SC.busy--; syncUI(); if (!SC.busy && !SC.err) schedulePush();
+    });
+  });
+  syncUI();
+}
+function hasPending(){
+  const ids = new Set(D.entries.map(e => e.id));
+  return D.entries.some(e => stable(e) !== SY.base[e.id]) || Object.keys(SY.base).some(id => SY.base[id] !== 'DEL' && !ids.has(id)) || stable(metaOf()) !== SY.meta;
+}
+function signIn(){
+  if (!navigator.onLine) return toast('現在沒有網路，連上網再登入');
+  SC.signing = true; syncUI();
+  fbInit().then(() => {
+    const p = new firebase.auth.GoogleAuthProvider();
+    p.setCustomParameters({prompt:'select_account'});
+    return SC.auth.signInWithPopup(p).catch(err => {
+      if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') return SC.auth.signInWithRedirect(p);
+      throw err;
+    });
+  }).catch(err => {
+    console.warn('小銅板 登入', err);
+    if (err && (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')) return;
+    toast('Google 登入沒有成功，請再試一次');
+  }).finally(() => { SC.signing = false; syncUI(); });
+}
+async function signOut(){
+  const b = sheet.querySelector('[data-act="logout-ok"]'); if (b) { b.disabled = true; b.textContent = '整理中…'; }
+  if (SC.ready) pushNow();
+  const t0 = Date.now();
+  while (SC.ready && (SC.busy || hasPending()) && Date.now() - t0 < 8000) await new Promise(r => setTimeout(r, 200));
+  if (SC.busy || hasPending()) { closeSheet(); return toast(navigator.onLine ? '還有帳沒傳上去，等一下再登出' : '還有帳沒傳上去，連上網路再登出'); }
+  try { await fbInit(); await SC.auth.signOut(); } catch (err) { closeSheet(); return toast('登出沒有成功，請再試一次'); }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(SYNC_KEY); } catch (err) {}
+  location.reload();
+}
+function acctHTML(){
+  const st = syncState(), u = SC.user;
+  if (st === 'off') return `<div class="acct" id="acct"><div class="acct-top"><div><b>帳號與同步</b><span>登入後，帳會存到你的 Google 帳號，換手機也找得回來。</span></div></div><button type="button" class="btn" data-act="login">用 Google 帳號登入</button></div>`;
+  const label = {loading:'連線中', offline:'離線', syncing:'同步中', synced:'已同步', error:'暫停'}[st];
+  const desc = {loading:'正在連上雲端…', offline:'沒有網路，記的帳先存在手機，連上網會自動同步', syncing:'正在把帳存到雲端', synced:'記的帳會自動存到雲端', error:'暫時傳不上去，等一下會再試'}[st];
+  return `<div class="acct" id="acct"><div class="acct-top"><div><b>${esc(u ? (u.email || u.displayName || '帳號與同步') : '帳號與同步')}</b><span>${desc}</span></div><b class="acct-st ${st}">${label}</b></div>${u ? '<button type="button" class="btn ghost" data-act="logout">登出</button>' : ''}</div>`;
+}
+function syncUI(){
+  const a = $('acct'); if (a) a.outerHTML = acctHTML();
+  const bar = document.querySelector('.offbar'), want = !!SY.uid && !navigator.onLine;
+  if (!!bar !== want && S.tab === 'today' && !S.entry) render();
+}
+window.addEventListener('online', () => { if (SY.uid && !SC.auth) fbInit().catch(() => {}); SC.err = false; schedulePush(); syncUI(); });
+window.addEventListener('offline', syncUI);
 
 /* ===== 繪製 ===== */
 const views = {today:$('v-today'), list:$('v-list')};
@@ -1327,6 +1538,10 @@ app.addEventListener('click', ev => {
     case 'wipe': return openSheet(`${head('清除所有資料？')}<p class="note-p">這台裝置上的全部紀錄、固定收支和設定都會刪掉，沒辦法復原。要留存的話，先到設定匯出 CSV。</p>
       <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">取消</button><button type="button" class="btn danger" data-act="wipe-ok">全部清除</button></div>`);
     case 'wipe-ok': try { localStorage.removeItem(KEY); } catch (err) {} location.reload(); return;
+    case 'login': return signIn();
+    case 'logout': return openSheet(`${head('要登出嗎？')}<p class="note-p">登出後，這台手機上的帳會清掉，雲端的帳還在，下次登入就回來了。</p>
+      <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">取消</button><button type="button" class="btn danger" data-act="logout-ok">登出</button></div>`);
+    case 'logout-ok': signOut(); return;
     case 'ob-next': {
       obCapture();
       if (S.ob.step === 1) {
@@ -1392,11 +1607,13 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ===== 啟動 ===== */
-load(); applyTheme();
+load(); loadSync(); applyTheme();
 const added0 = runFixed();
 render();
 if (!D.setupDone) { S.ob = {step:1, salary:0, payday:5, savings:0, budget:0}; onboard(); }
 else if (added0.length) toast(`已自動記下「${added0[0].n}」NT$ ${fmt(added0[0].a)}${added0.length > 1 ? ` 等 ${added0.length} 筆` : ''}`);
+// 登入過就連上雲端（沒網路也沒關係，連上網會再試）
+if (SY.uid) fbInit().catch(() => {});
 // 新版下載好了就提示，不用等下次打開（第一次安裝不提示）
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').then(reg => {
