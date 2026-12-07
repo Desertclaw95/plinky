@@ -564,7 +564,8 @@ function runFixed(){
   if (!D.setupDone) return [];
   const t = todayStr(), added = [];
   D.fixed.forEach(f => {
-    const from = f.since > D.startDate ? f.since : D.startDate;
+    // 從新增（或開始使用）那個月的 1 號算起：這個月的扣款日已經過了也補記，首頁分類和預算才對得起來
+    const start = f.since > D.startDate ? f.since : D.startDate, from = start.slice(0, 8) + '01';
     dueDates(f, from, t).forEach(ds => {
       const key = f.id + '@' + ds;
       if (D.fixedDone[key]) return;
@@ -1149,7 +1150,7 @@ function fixedSave(){
   save(); closeSheet();
   const added = runFixed();
   afterFixedChange();
-  toast(added.length ? `已儲存，今天到期的「${added[0].n}」已自動記下` : `已儲存「${n}」`);
+  toast(added.length ? `已儲存，這個月的「${added[0].n}」已記進首頁` : `已儲存「${n}」`);
 }
 function afterFixedChange(){ if (S.ob) onboard(); else { render(); refreshSettings(); } }
 function itemSheet(i, cat){
