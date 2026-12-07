@@ -1,16 +1,16 @@
 {
-  "name": "小銅板",
-  "short_name": "小銅板",
+  "name": "咚咚豬",
+  "short_name": "咚咚豬",
   "description": "每天告訴你今天還能花多少的記帳 App",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F7FB",
+  "background_color": "#DCE6FA",
   "theme_color": "#2F5FD0",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
