@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小銅板</title>
 <meta name="description" content="每天告訴你今天還能花多少的記帳 App">
-<meta name="theme-color" content="#FAF6FE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14101B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1520" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,39 +17,39 @@
 <style>
 /* ===== 色彩（照 DESIGN.md；深色只換色值）===== */
 :root{
-  --page:#F3EEF9; --bg:#FAF6FE; --surface:#FFFFFF; --surface-2:#F2EBFA; --text:#17121F; --muted:#5D566B; --line:#ECE4F5; --track:#E9E0F4;
-  --primary:#7C3AED; --primary-press:#6D28D9; --on-primary:#FFFFFF; --primary-soft:#EDE4FD; --primary-ink:#5B21B6;
+  --page:#EEF2F7; --bg:#F5F7FB; --surface:#FFFFFF; --surface-2:#EDF1F7; --text:#0F172A; --muted:#556173; --line:#E2E8F0; --track:#E6EBF2;
+  --primary:#2F5FD0; --primary-press:#2550B8; --on-primary:#FFFFFF; --primary-soft:#E7EEFC; --primary-ink:#2449A8;
   --ok:#047857; --ok-soft:#D7F5E7; --warn:#B45309; --warn-soft:#FDF0D2; --bad:#C2261D; --bad-soft:#FDE3E1;
   --amber:#B45309; --amber-soft:#FDF0D2; --amber-ink:#7A4210;
-  --toast-bg:#211A2C; --toast-fg:#F4EFFA; --toast-link:#C4B5FD; --scrim:rgba(23,18,31,.38);
-  --sheet-shadow:0 -8px 30px rgba(40,10,80,.16);
+  --toast-bg:#1E2533; --toast-fg:#F1F5F9; --toast-link:#93B4FF; --scrim:rgba(15,23,42,.38);
+  --sheet-shadow:0 -8px 30px rgba(15,23,42,.14);
   --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
-  /* 分類色：12 種讓使用者挑（色相避開紫色和綠／琥珀／紅）；salary 只給收入用，rest 是圓環上「沒放首頁的分類」 */
-  --c-blue:#2563EB; --c-cyan:#0E7490; --c-teal:#2C7A78; --c-denim:#3F6E8C; --c-navy:#1E3A8A; --c-slate:#475569;
-  --c-pink:#BE185D; --c-magenta:#A21CAF; --c-brown:#8B5E3C; --c-cocoa:#6B4F3A; --c-olive:#65701F; --c-stone:#78716C;
-  --c-salary:#334155; --c-rest:#C9C0D4; --on-cat:#FFFFFF;
+  /* 分類色：12 種讓使用者挑，都是低彩度的顏色（色相避開綠／琥珀／紅，那三色留給充裕、偏緊、超支）；salary 只給收入用，rest 是圓環上「沒放首頁的分類」 */
+  --c-blue:#5B7DB1; --c-cyan:#3F8FA6; --c-teal:#4E8C8A; --c-denim:#7A8FB8; --c-navy:#3E5A88; --c-slate:#6B7A8F;
+  --c-pink:#B76E86; --c-magenta:#8E6A9E; --c-brown:#A0785A; --c-cocoa:#7D6352; --c-olive:#7A8450; --c-stone:#8C857E;
+  --c-salary:#475569; --c-rest:#CBD5E1; --on-cat:#FFFFFF;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --page:#0E0B13; --bg:#14101B; --surface:#1E1828; --surface-2:#282133; --text:#F3EEFA; --muted:#A9A1B7; --line:#2F283B; --track:#342C40;
-  --primary:#A78BFA; --primary-press:#B9A2FB; --on-primary:#1B1030; --primary-soft:#2E2347; --primary-ink:#C4B5FD;
+  --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
+  --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B;
-  --toast-bg:#F3EEFA; --toast-fg:#15111C; --toast-link:#6D28D9; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
-  --c-blue:#3B72D9; --c-cyan:#1A86A3; --c-teal:#378A87; --c-denim:#5A8BAA; --c-navy:#4A69C4; --c-slate:#66758C;
-  --c-pink:#C43F78; --c-magenta:#A646B8; --c-brown:#A06C42; --c-cocoa:#8E6E55; --c-olive:#7F8A33; --c-stone:#857E78;
-  --c-salary:#66758C; --c-rest:#4A4157; --on-cat:#14101B;
+  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
+  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
+  --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
+  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --page:#0E0B13; --bg:#14101B; --surface:#1E1828; --surface-2:#282133; --text:#F3EEFA; --muted:#A9A1B7; --line:#2F283B; --track:#342C40;
-  --primary:#A78BFA; --primary-press:#B9A2FB; --on-primary:#1B1030; --primary-soft:#2E2347; --primary-ink:#C4B5FD;
+  --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
+  --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B;
-  --toast-bg:#F3EEFA; --toast-fg:#15111C; --toast-link:#6D28D9; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
-  --c-blue:#3B72D9; --c-cyan:#1A86A3; --c-teal:#378A87; --c-denim:#5A8BAA; --c-navy:#4A69C4; --c-slate:#66758C;
-  --c-pink:#C43F78; --c-magenta:#A646B8; --c-brown:#A06C42; --c-cocoa:#8E6E55; --c-olive:#7F8A33; --c-stone:#857E78;
-  --c-salary:#66758C; --c-rest:#4A4157; --on-cat:#14101B;
+  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
+  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
+  --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
+  --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520;
   color-scheme:dark}
 
 /* ===== 基本 ===== */
@@ -79,9 +79,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .linkbtn{border:0;background:none;padding:8px 2px;color:var(--primary-ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 
 /* ===== 今天 ===== */
-.hero{padding:6px 18px 12px;display:grid;gap:2px}
+.hero{margin:4px 14px 10px;padding:14px 16px 14px;display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.herotop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lbl{font-size:13px;color:var(--muted)}
-.bigrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quota{font-size:13.5px;color:var(--text)}
+.fxtag{font-size:10px;margin-left:4px;padding:0 5px;border-radius:4px;background:var(--surface-2);color:var(--muted);vertical-align:1px}
 .big{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.12;color:var(--st);font-variant-numeric:tabular-nums}
 .big small{font-size:17px;font-weight:600;margin-right:3px;letter-spacing:0}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--st-soft);color:var(--st);white-space:nowrap}
@@ -165,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .eslot.filled.sel .dot{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--primary)}
 .eslot.over .dot{box-shadow:0 0 0 3px var(--primary)}
 .eslot.dragging{opacity:.35}
-.dragghost{position:absolute;z-index:40;pointer-events:none;width:88px;display:grid;justify-items:center;gap:2px;font-size:12.5px;color:var(--text);transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 8px 14px rgba(40,10,80,.25))}
+.dragghost{position:absolute;z-index:40;pointer-events:none;width:88px;display:grid;justify-items:center;gap:2px;font-size:12.5px;color:var(--text);transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 8px 14px rgba(15,23,42,.25))}
 .dragghost .dot{width:42px;height:42px;border-radius:50%;display:grid;place-content:center;color:var(--on-cat)}
 .pool{display:flex;flex-wrap:wrap;gap:6px}
 .pchip{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 13px 0 5px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;color:var(--text)}
@@ -183,13 +185,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .flabel{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px}
 .tinput{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:16px;color:var(--text);width:100%}
 .tinput::placeholder{color:var(--muted)}
-.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.swc{aspect-ratio:1;border-radius:50%;border:0;display:grid;place-content:center;color:var(--on-cat)}
-.swc .ico{width:16px;height:16px;stroke-width:2.6;opacity:0}
-.swc[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);row-gap:4px;justify-items:center}
+/* 顏色圓點：按得到的範圍 44px，看到的圓 32px */
+.swc{position:relative;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-content:center;color:var(--on-cat)}
+.swc::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sw)}
+.swc .ico{position:relative;width:16px;height:16px;stroke-width:2.6;opacity:0}
+.swc[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sw)}
 .swc[aria-pressed="true"] .ico{opacity:1}
-.swc{position:relative}
-.swc .used{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--bg)}
+.swc .used{position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--bg)}
 .swc .used::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--muted)}
 .swnote{margin:-2px 0 0;font-size:12.5px;color:var(--muted)}
 .picked{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--surface-2)}
@@ -200,8 +203,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .selbar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:14px;background:var(--primary-soft);color:var(--primary-ink);font-size:13.5px}
 .selbar span{flex:1}
 .selbar .btn{min-height:38px;padding:0 14px;font-size:14px}
-.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.ib{aspect-ratio:1;border-radius:12px;border:0;background:var(--surface-2);display:grid;place-content:center;color:var(--text)}
+.icons{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ib{height:44px;border-radius:12px;border:0;background:var(--surface-2);display:grid;place-content:center;color:var(--text)}
 .ib[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-ink);box-shadow:inset 0 0 0 2px var(--primary)}
 .kopt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;color:var(--text);width:100%}
 .kopt[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
@@ -216,6 +219,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .tgrow[aria-pressed="true"] .tg{background:var(--primary)}
 .tgrow[aria-pressed="true"] .tg::after{transform:translateX(18px)}
 .tgrow:disabled{opacity:.5;cursor:default}
+.cform{gap:16px;padding-top:6px}
+.cfname{display:flex;align-items:center;gap:14px}
+.cfdot{flex:none;width:60px;height:60px;border-radius:50%;border:0;display:grid;place-content:center;color:var(--on-cat)}
+.cfdot .ico{width:28px;height:28px}
+.cfname-in{flex:1;min-width:0;display:grid;gap:4px}
+.cfname-in .flabel{margin:0;font-weight:500;font-size:12.5px}
+.cfsec{display:grid;gap:8px}
+.cfsec .flabel{margin:0}
+.flnote{font-weight:400;font-size:12px;margin-left:8px}
+.flrow{display:flex;justify-content:space-between;align-items:center}
+.flrow .textbtn{font-size:13px;min-height:36px;padding:0}
+.cfpre{margin:0 -18px;padding:0 18px}
+.cfpre .pchip{flex:none}
+.pchip[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
 .stickybar{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:14px 0 6px;display:grid;gap:4px}
 .btn.quiet{background:none;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 
@@ -235,6 +252,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .chip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);font-weight:600}
 .chip.item{background:none;border:1px solid var(--line);font-size:13px}
 .chip.item[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent}
+.chip.additem{background:none;border:1px dashed var(--muted);color:var(--text);padding:0 12px 0 9px}
+.chip.additem .ico{width:15px;height:15px}
+.chip.newitem{background:var(--surface);border:1.5px solid var(--primary);padding:0 3px 0 12px}
+.chip.newitem input{width:86px;border:0;background:none;font-size:16px;color:var(--text);outline:none;min-height:32px}
+.chip.newitem button{width:30px;height:30px;border:0;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-content:center;padding:0}
+.chip.newitem button .ico{width:15px;height:15px;stroke-width:2.6}
+.spreadrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spreadrow .seg button{padding:0 12px;min-height:34px;font-size:13px}
+.spreadhint{font-size:12px;color:var(--muted);text-align:right}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .keys button{min-height:46px;border:0;border-radius:12px;background:var(--surface-2);font-size:19px;font-variant-numeric:tabular-nums;display:grid;place-content:center}
 .keys button:active{background:var(--primary-soft)}
@@ -306,6 +332,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .setrow span{color:var(--muted);font-size:13px}
 .setrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .note-p{margin:0;font-size:13px;color:var(--muted)}
+/* 設定：每組一張白卡片，一行一個設定 */
+.setpage{gap:8px;padding-top:4px}
+.setpage .h3{margin:12px 0 0 4px}
+.cardp{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 10px 0 16px}
+.cardp .setrow{min-height:50px;padding:8px 0;gap:8px}
+.cardp .setrow:last-child{border-bottom:0}
+.cardp .setrow > div:first-child{flex:1;min-width:0}
+.cardp .setrow b{font-weight:400;font-size:13.5px;color:var(--muted)}
+.chv{display:grid;color:var(--muted)}
+.chv .ico{width:16px;height:16px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.acct div{display:grid;gap:2px}
+.acct div span{font-size:12.5px;color:var(--muted)}
+.acct-st{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+/* 常用項目頁 */
+.igroup{display:grid;gap:8px;margin-top:10px}
+.ighead{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.igdot{width:10px;height:10px;border-radius:50%}
+.ichip{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--text)}
+.ichip.iadd{border-style:dashed;border-color:var(--muted);color:var(--muted);padding:0 12px}
+.ichip.iadd .ico{width:16px;height:16px}
+.wdot{width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .doc{display:grid;gap:18px;padding:4px 18px 28px}
 .doc section{display:grid;gap:6px}
 .doc h3{margin:0;font-size:16px}
@@ -392,7 +440,7 @@ const ico = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON
    首頁圓環旁 8 格放哪些分類也存在 D.home（8 格，空的是 null），從 12 點鐘順時針。
    w = 想花才花（晚上回顧會抽問值不值得）；false = 必要的，不抽。 */
 const MAX_CATS = 24, MAX_HOME = 8;
-const COLORS = [['blue','藍'],['cyan','青'],['teal','藍綠'],['denim','灰藍'],['navy','深藍'],['slate','石板灰'],['pink','桃紅'],['magenta','洋紅'],['brown','棕'],['cocoa','可可'],['olive','橄欖'],['stone','暖灰']];
+const COLORS = [['blue','藍'],['cyan','湖水藍'],['teal','藍綠'],['denim','淡藍紫'],['navy','深藍'],['slate','石板灰'],['pink','玫瑰'],['magenta','梅紫'],['brown','焦糖'],['cocoa','可可'],['olive','橄欖'],['stone','暖灰']];
 const ICON_NAME = {food:'餐具',drink:'飲料杯',snack:'餅乾',transit:'公車',car:'汽車',shop:'購物袋',clothes:'衣服',fun:'遊戲機',social:'乾杯',life:'燈泡',home:'房子',bill:'帳單',sport:'啞鈴',med:'醫藥',insure:'盾牌',pet:'腳印',kid:'小孩',heart:'愛心',study:'書',travel:'紙飛機',beauty:'閃亮',gift:'禮物',tech:'手機',sub:'循環',other:'三個點'};
 const ICON_PICK = ['food','drink','snack','transit','car','shop','clothes','fun','social','life','home','bill','sport','med','insure','pet','kid','heart','study','travel','beauty','gift','tech','sub','other'];
 const PRESETS = [
@@ -511,7 +559,9 @@ const monthlyFixedOut = () => D.fixed.filter(f => f.type === 'out' && f.freq !==
 
 /* ===== 今天還能花 =====
    這個月可以花 = 月預算 − 這個月的固定支出（月中才開始用的話，只算剩下的天數）
-   今天還能花 = （這個月可以花 − 今天以前已花）÷ 剩下的天數 − 今天已花 */
+   今天額度 = （這個月可以花 − 今天以前已花 − 今天分攤的）÷ 剩下的天數
+   今天還能花 = 今天額度 − 今天已花（不含分攤的）
+   「分攤到這個月」的那筆（spread）不壓在今天，等於平均分到剩下每一天；月底總帳一樣。 */
 function calc(){
   if (D.budget == null) return null;
   const n = new Date(), y = n.getFullYear(), m = n.getMonth(), days = daysIn(y, m), t = ymd(n);
@@ -520,13 +570,15 @@ function calc(){
   const fixedOut = monthFixedOut(y, m);
   const plan = Math.round((D.budget - fixedOut) * (days - firstDay + 1) / days);
   const outs = D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date.startsWith(monthKey(y, m)));
-  const before = sum(outs.filter(e => e.date < t)), today = sum(outs.filter(e => e.date === t));
+  const spreadToday = sum(outs.filter(e => e.date === t && e.spread));
+  const before = sum(outs.filter(e => e.date < t)) + spreadToday, today = sum(outs.filter(e => e.date === t && !e.spread));
   const daysLeft = days - n.getDate() + 1;
   const daily = Math.floor((plan - before) / daysLeft);
   const left = daily - today, monthLeft = plan - before - today;
   const st = left < 0 ? 'over' : (left < daily * 0.3 ? 'tight' : 'ok');
-  const recover = left < 0 && daysLeft > 1 ? Math.ceil(-left / (daysLeft - 1)) : 0;
-  return {plan, fixedOut, prorated:firstDay > 1, before, today, daysLeft, daily, left, monthLeft, st, recover};
+  // 今天超支：明天起每天可以花多少（剩下的錢平均分到明天以後）
+  const tomorrow = left < 0 && daysLeft > 1 && monthLeft > 0 ? Math.floor(monthLeft / (daysLeft - 1)) : null;
+  return {plan, fixedOut, prorated:firstDay > 1, before, today, spreadToday, daysLeft, daily, left, monthLeft, st, tomorrow};
 }
 // 常用項目依最近 90 天記的次數排序
 function sortedItems(){
@@ -564,7 +616,7 @@ full.addEventListener('transitionend', e => {
   if (e.target !== full || !full.classList.contains('on')) return;
   full.style.display = 'none'; void full.offsetHeight; full.style.display = '';
 });
-function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; }
+function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; S.sub = null; }
 let toastTimer, toastAct = null;
 function toast(msg, act, label = '復原', ms = 4500){
   $('toast-msg').textContent = msg;
@@ -577,7 +629,7 @@ const head = t => `<div class="sheet-head"><h3>${t}</h3><button type="button" cl
 /* ===== 共用：一筆紀錄 ===== */
 function rowHTML(e, button){
   const c = catOf(e.c);
-  const tag = e.fixedId ? '<span class="tag">固定</span>' : '';
+  const tag = e.fixedId ? '<span class="tag">固定</span>' : e.spread ? '<span class="tag">分攤</span>' : '';
   const sub = [c.n, e.note, e.time].filter(Boolean).map(esc).join(' · ');
   const inner = `<span class="cic" style="background:${COL(e.c)}">${ico(catIco(e.c))}</span>
     <span class="n"><b>${esc(e.n)}${tag}</b><span>${sub}</span></span>
@@ -613,45 +665,65 @@ function slotHTML(k){
   if (y) return `<div class="slot"><span class="badge">${ico('calendar')}</span><span class="t"><b>提醒</b><span>${y}</span></span></div>`;
   return '';
 }
+/* 圓環和分類旁的金額都包含固定支出（房租等）。固定的部分畫成同色的淡色段，跟每天花的錢分得出來。
+   「今天還能花」不受影響：固定支出月初就先扣了。 */
 function ringData(){
-  const n = new Date(), mk = monthKey(n.getFullYear(), n.getMonth()), tot = {};
-  D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date.startsWith(mk)).forEach(e => { tot[e.c] = (tot[e.c] || 0) + e.a; });
-  const total = Object.values(tot).reduce((a, b) => a + b, 0), r = 52, C = 2 * Math.PI * r; let off = 0;
-  // 首頁上的分類各畫一段（照格子順序），其餘的錢併成一段灰色
-  const parts = D.home.filter(id => id && tot[id]).map(id => ({k:id, a:tot[id], col:COL(id)}));
-  const rest = total - parts.reduce((t, p) => t + p.a, 0);
-  if (rest > 0) parts.push({k:'_rest', a:rest, col:'var(--c-rest)'});
+  const n = new Date(), mk = monthKey(n.getFullYear(), n.getMonth()), tot = {}, fx = {};
+  D.entries.filter(e => e.type === 'out' && e.date.startsWith(mk)).forEach(e => {
+    tot[e.c] = (tot[e.c] || 0) + e.a; if (e.fixedId) fx[e.c] = (fx[e.c] || 0) + e.a; });
+  const total = Object.values(tot).reduce((a, b) => a + b, 0), fixed = Object.values(fx).reduce((a, b) => a + b, 0);
+  const r = 52, C = 2 * Math.PI * r; let off = 0;
+  // 首頁上的分類各畫一段（照格子順序；固定的部分接在後面、淡色），其餘的錢併成一段灰色
+  const parts = [];
+  D.home.filter(id => id && tot[id]).forEach(id => {
+    if (tot[id] - (fx[id] || 0) > 0) parts.push({k:id, a:tot[id] - (fx[id] || 0), col:COL(id)});
+    if (fx[id]) parts.push({k:id, a:fx[id], col:COL(id), fixed:true});
+  });
+  const restTot = total - D.home.filter(Boolean).reduce((t, id) => t + (tot[id] || 0), 0);
+  const restFx = fixed - D.home.filter(Boolean).reduce((t, id) => t + (fx[id] || 0), 0);
+  if (restTot - restFx > 0) parts.push({k:'_rest', a:restTot - restFx, col:'var(--c-rest)'});
+  if (restFx > 0) parts.push({k:'_rest', a:restFx, col:'var(--c-rest)', fixed:true});
   const segs = total ? parts.map(p => { const len = p.a / total * C;
-    const s = `<circle data-c="${p.k}" cx="68" cy="68" r="${r}" fill="none" stroke-width="15" style="stroke:${p.col};stroke-dasharray:${Math.max(len - 1.5, 0).toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`; off += len; return s; }).join('') : '';
-  return {tot, total, rest, svg:`<svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--track)" stroke-width="15"/>${segs}</svg>`};
+    const s = `<circle data-c="${p.k}" cx="68" cy="68" r="${r}" fill="none" stroke-width="15" style="stroke:${p.col};${p.fixed ? 'stroke-opacity:.38;' : ''}stroke-dasharray:${Math.max(len - 1.5, 0).toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`; off += len; return s; }).join('') : '';
+  return {tot, fx, total, fixed, rest:restTot, svg:`<svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--track)" stroke-width="15"/>${segs}</svg>`};
 }
 function todayHTML(){
   const k = calc(), n = new Date();
   let hero;
-  if (!k) hero = `<div class="hero st-none"><div class="lbl">今天還能花</div><div class="bigrow"><div class="big"><small>NT$</small>—</div></div><div class="sub">還沒設定月預算</div></div>`;
+  if (!k) hero = `<div class="hero st-none"><div class="herotop"><span class="lbl">今天還能花</span></div><div class="big"><small>NT$</small>—</div><div class="sub">還沒設定月預算</div></div>`;
   else {
     const big = k.left < 0 ? `<small>超支 NT$</small><span data-big>${fmt(-k.left)}</span>` : `<small>NT$</small><span data-big>${fmt(k.left)}</span>`;
     const pct = Math.max(0, Math.min(100, Math.round(k.today / Math.max(k.daily, 1) * 100)));
+    // 今天額度那一行；這個月的錢已經花完就直接講
+    const quota = k.daily > 0 ? `今天額度 NT$ ${fmt(k.daily)} · 已花 ${fmt(k.today)}${k.spreadToday ? ` · 另有分攤 ${fmt(k.spreadToday)}` : ''}` : '這個月可以花的錢已經用完了';
+    // 超支時直接講明天起每天可以花多少；最後一天、整個月都花完各有說法
+    let over = '';
+    if (k.st === 'over') {
+      if (k.tomorrow != null) over = `明天起每天可以花 NT$ ${fmt(k.tomorrow)}（原本 ${fmt(Math.max(k.daily, 0))}）`;
+      else if (k.daysLeft === 1) over = `今天是這個月最後一天，這個月超過 NT$ ${fmt(-k.left)}`;
+      else over = `這個月已經超過 NT$ ${fmt(-k.monthLeft)}，接下來幾天盡量不花`;
+    }
     hero = `<div class="hero st-${k.st}">
-      <div class="lbl">今天還能花</div>
-      <div class="bigrow"><div class="big">${big}</div><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span></div>
-      <div class="sub num">這個月還可以花 NT$ ${fmt(Math.max(k.monthLeft, 0))} · 還有 ${k.daysLeft} 天</div>
+      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span></div>
+      <div class="big">${big}</div>
+      <div class="quota num">${quota}</div>
       <div class="bar" role="img" aria-label="今天的額度已用 ${pct}%"><i style="width:${pct}%"></i></div>
-      ${k.st === 'over' && k.recover ? `<div class="recover">接下來每天少花 NT$ ${fmt(k.recover)}，月底就打平。</div>` : ''}
+      <div class="sub num">這個月還可以花 NT$ ${fmt(Math.max(k.monthLeft, 0))} · 還有 ${k.daysLeft} 天</div>
+      ${over ? `<div class="recover">${over}</div>` : ''}
     </div>`;
   }
   const R = ringData(), t = todayStr();
   const cats = D.home.map((id, i) => { const [cx, cy] = POS[i];
     if (!id) return `<button type="button" class="rcat empty" data-slot="${i}" style="grid-column:${cx};grid-row:${cy}" aria-label="空的格子，放一個分類"><span class="dot">${ico('plus')}</span>放分類</button>`;
-    const c = catOf(id), a = fmt(R.tot[id] || 0);
-    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="記一筆${esc(c.n)}，這個月 ${a} 元">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${a}</span></button>`; }).join('');
+    const c = catOf(id), a = fmt(R.tot[id] || 0), f = R.fx[id] || 0;
+    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="記一筆${esc(c.n)}，這個月 ${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
   const todays = D.entries.filter(e => e.date === t).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
   <div class="topbar"><span class="date">${n.getMonth() + 1}月${n.getDate()}日 週${WD[n.getDay()]}</span><button type="button" class="iconbtn" data-act="settings" aria-label="設定">${ico('gear')}</button></div>
   ${hero}
   <div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button></div>
-  <div class="ringwrap">${cats}<div class="center" data-act="all-cats" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看全部分類">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.rest ? '灰色＝其餘分類' : '不含固定'}</span></div></div></div>
+  <div class="ringwrap">${cats}<div class="center" data-act="all-cats" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)} 元，看全部分類">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
@@ -668,17 +740,37 @@ function entrySheetHTML(){
     <div class="sheet-head"><span class="cathead">${dotHTML(c)}${E.type === 'in' ? '收入・' : ''}${esc(c.n)}</span><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
     ${E.type === 'in' ? `<div class="chips" role="group" aria-label="收入分類">${INCATS.map(x => `<button type="button" class="chip" data-incat="${x.id}" aria-pressed="${E.cat === x.id}">${x.n}</button>`).join('')}</div>` : ''}
     <div class="amt"><input class="note" id="note" type="text" autocomplete="off" placeholder="備註，例如 ${E.type === 'in' ? '獎金 3000' : '午餐 120'}" value="${esc(E.note)}" aria-label="備註"><span class="val ${ok ? '' : 'zero'}" aria-live="polite">NT$ ${ok ? fmt(+E.amount) : '0'}</span></div>
-    ${items.length ? `<div class="chips" role="group" aria-label="常用項目">${items.map(i => `<button type="button" class="chip item" data-item="${esc(i.n)}" aria-pressed="${E.item === i.n}">${esc(i.n)}</button>`).join('')}</div>` : ''}
+    ${E.type === 'out' ? `<div class="chips" role="group" aria-label="常用項目">${E.adding
+      ? `<span class="chip newitem"><input id="newitem" type="text" maxlength="8" autocomplete="off" placeholder="項目名稱" aria-label="新的常用項目名稱"><button type="button" data-act="item-add-ok" aria-label="加入">${ico('check')}</button></span>`
+      : `<button type="button" class="chip additem" data-act="item-add">${ico('plus')}新增</button>`}${items.map(i => `<button type="button" class="chip item" data-item="${esc(i.n)}" aria-pressed="${E.item === i.n}">${esc(i.n)}</button>`).join('')}</div>` : ''}
+    ${E.type === 'out' ? spreadRowHTML(E.spread, +E.amount, 'spread') : ''}
     <div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','del'].map(x => `<button type="button" data-key="${x}" aria-label="${x === 'del' ? '刪除一位' : x}">${x === 'del' ? ico('del') : x}</button>`).join('')}</div>
     <button type="button" class="save" data-act="save" ${ok ? '' : 'disabled'}>${ok ? '記一筆' : '輸入金額'}</button>
   </div>`;
 }
+/* 「算今天／分攤到這個月」：記一筆和修改紀錄共用。attr 是按鈕的 data 名稱 */
+function spreadRowHTML(on, amount, attr){
+  const k = calc(), days = k ? k.daysLeft : 0;
+  const hint = !on ? '從今天的額度扣'
+    : amount > 0 && days > 1 ? `分到剩下 ${days} 天，每天少 ${fmt(Math.ceil(amount / days))}`
+    : '平均分到這個月剩下的天數';
+  return `<div class="spreadrow"><div class="seg" role="group" aria-label="這筆怎麼算"><button type="button" data-${attr}="0" aria-pressed="${!on}">算今天</button><button type="button" data-${attr}="1" aria-pressed="${!!on}">分攤到這個月</button></div><span class="spreadhint">${hint}</span></div>`;
+}
+/* 還沒手動選過時，金額超過今天額度就自動切到「分攤到這個月」 */
+function autoSpread(){
+  const E = S.entry; if (!E || E.type !== 'out' || E.spreadManual) return;
+  const k = calc(); E.spread = !!(k && k.daily > 0 && +E.amount > k.daily);
+}
 function renderEntry(focusNote){
   sheet.innerHTML = `<div class="grab"></div>${entrySheetHTML()}`;
   if (focusNote) { const el = $('note'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  if (S.entry && S.entry.adding) { const el = $('newitem'); if (el) el.focus({preventScroll:true}); }
+  // 選起來的項目在一排的後面時，捲到看得到（例如剛新增的項目）
+  const on = sheet.querySelector('.chip.item[aria-pressed="true"]'), row = on && on.parentElement;
+  if (on) { const x = on.offsetLeft - row.offsetLeft; if (x + on.offsetWidth > row.scrollLeft + row.clientWidth || x < row.scrollLeft) row.scrollLeft = x - 8; }
 }
 function openEntry(type, cat){
-  S.entry = {type, cat, item:null, amount:'', note:''};
+  S.entry = {type, cat, item:null, amount:'', note:'', spread:false, spreadManual:false, adding:false};
   openSheet(entrySheetHTML(), false); dimRing(type === 'out' ? cat : null);
   setTimeout(() => { const k = sheet.querySelector('.keys button'); k && k.focus({preventScroll:true}); }, 80);
 }
@@ -686,7 +778,17 @@ function pressKey(x){
   const E = S.entry; if (!E) return;
   if (x === 'del') E.amount = E.amount.slice(0, -1);
   else { const v = (E.amount + x).replace(/^0+/, ''); if (v.length <= 7) E.amount = v; }
-  renderEntry();
+  autoSpread(); renderEntry();
+}
+/* 記帳時直接新增常用項目：分類就用正在記的分類 */
+function addItemInline(){
+  const E = S.entry, el = $('newitem'); if (!E || !el) return;
+  const n = el.value.trim(); E.adding = false;
+  if (!n) return renderEntry();
+  const same = D.items.find(x => x.n === n);
+  if (same && same.c !== E.cat) { renderEntry(); return toast(`「${n}」已經在「${catOf(same.c).n}」的常用項目裡了`); }
+  if (!same) { D.items.push({n, c:E.cat, watch:false}); save(); toast(`已把「${n}」加進${catOf(E.cat).n}的常用項目`, null, '', 2600); }
+  E.item = n; renderEntry();
 }
 function dimRing(id){
   const ring = document.querySelector('#v-today .ring'); if (!ring) return;
@@ -700,6 +802,9 @@ function saveEntry(){
   const word = E.note.replace(/\s*\d{1,7}$/, '').trim();
   const note = E.item ? word.replace(E.item, '').trim() : '';
   const e = {id:uid(), date:todayStr(), time:nowTime(), type:E.type, c:E.cat, n:E.item || word || catOf(E.cat).n, note, a:+E.amount, createdAt:Date.now()};
+  if (E.type === 'out' && E.spread) e.spread = true;
+  // 常用項目記住手動選過的「算今天／分攤」，下次點這個項目就照這樣
+  if (E.item && E.spreadManual) { const it = D.items.find(x => x.n === E.item); if (it) it.spread = !!E.spread; }
   D.entries.push(e); save();
   closeSheet(); render({from: from ? from.left : null});
   toast(`已記下「${e.n}」NT$ ${fmt(e.a)}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
@@ -747,6 +852,7 @@ function editSheet(id){
     <label class="field">分類<select id="ed-c">${list.map(c => `<option value="${c.id}" ${c.id === e.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
     <label class="field">備註<input id="ed-note" type="text" value="${esc(e.note)}"></label>
+    ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread') : ''}
     ${e.fixedId ? '<p class="note-p">這筆是固定收支自動記的。改金額只改這一期；刪掉就是跳過這一期，不會再自動補記。</p>' : ''}
     <div class="acts"><button type="button" class="btn" data-act="edit-save">儲存</button><button type="button" class="btn danger" data-act="edit-del">刪除這筆</button></div>`);
 }
@@ -756,7 +862,7 @@ const full2 = $('full2');
 function catTile(c, attr){
   return `<button type="button" class="tile" ${attr}="${c.id}" aria-label="${attr === 'data-catedit' ? '修改' : '記一筆'}${esc(c.n)}">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${fmt(monthOut(c.id))}</span>${attr === 'data-catedit' ? `<span class="pen">${ico('pen')}</span>` : ''}</button>`;
 }
-function monthOut(id){ const n = new Date(), mk = monthKey(n.getFullYear(), n.getMonth()); return sum(D.entries.filter(e => e.c === id && e.type === 'out' && !e.fixedId && e.date.startsWith(mk))); }
+function monthOut(id){ const n = new Date(), mk = monthKey(n.getFullYear(), n.getMonth()); return sum(D.entries.filter(e => e.c === id && e.type === 'out' && e.date.startsWith(mk))); }   // 含固定支出，跟首頁一致
 // 沒放首頁的分類，照最近 30 天記的次數排（一樣多就照新增順序）
 function offHomeByUse(){
   const since = ymd(new Date(Date.now() - 30 * 864e5)), cnt = {};
@@ -818,7 +924,7 @@ function tapSlot(i){
 function afterCatChange(){
   save(); render();
   if (S.homeEdit && full.classList.contains('on')) homeEdit();
-  else if (full.classList.contains('on') && !S.ob) settings();
+  else refreshSettings();
   if (sheet.classList.contains('on') && S.catSheet === 'all') allCatsSheet(S.manage);
 }
 /* 拖曳換位置（編輯首頁） */
@@ -857,45 +963,46 @@ let drag = null;
 }
 function catForm(mode, id, opts = {}){
   if (sheet.classList.contains('on')) closeSheet();
-  if (mode === 'edit') { const c = catOf(id); S.cf = {mode, d:{...c, onHome:D.home.includes(c.id)}}; }
-  else S.cf = {mode, d:{src:'preset', p:null, n:'', i:'other', c:freeColor(), w:true, onHome:!!opts.onHome}, slot:opts.slot ?? null};
+  if (mode === 'edit') { const c = catOf(id); S.cf = {mode, d:{...c, onHome:D.home.includes(c.id)}, more:false}; }
+  else S.cf = {mode, d:{p:null, n:'', i:'other', c:freeColor(), w:true, onHome:!!opts.onHome}, slot:opts.slot ?? null, more:false};
   renderCatForm(); full2.classList.add('on'); full2.setAttribute('aria-hidden', 'false');
 }
 function closeCatForm(){ full2.classList.remove('on'); full2.setAttribute('aria-hidden', 'true'); S.cf = null; }
+/* 新增／修改分類：一頁放得下。預設分類是一排可以左右滑的按鈕（一點就填好），圖案先放 6 個、要更多再展開 */
 function renderCatForm(focus){
-  const {mode, d} = S.cf, isEdit = mode === 'edit';
+  const {mode, d, more} = S.cf, isEdit = mode === 'edit';
   const names = new Set(activeCats().map(c => c.n));
   const presets = PRESETS.filter(p => !names.has(p.n) && !D.cats.some(c => c.id === p.id && !c.off));
-  const showForm = isEdit || d.src === 'custom' || d.p;
   const homeFull = homeCount() >= MAX_HOME && !(isEdit && D.home.includes(d.id));
   const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
+  const icons = more ? ICON_PICK : ICON_PICK.slice(0, 6).includes(d.i) ? ICON_PICK.slice(0, 6) : [...ICON_PICK.slice(0, 5), d.i];
+  const sameColor = activeCats().filter(c => c.c === d.c && c.id !== d.id).map(c => c.n);
   full2.innerHTML = `<div class="backbar"><button type="button" class="iconbtn" data-act="cf-close" aria-label="返回">${ico('back')}</button><h2>${isEdit ? '修改分類' : '新增分類'}</h2>${isEdit ? '' : `<span class="count" style="padding-right:8px">${activeCats().length}/${MAX_CATS}</span>`}</div>
-  <div class="view"><div class="pad" style="gap:10px">
-    ${isEdit ? '' : `<div class="seg wide" role="group" aria-label="怎麼新增"><button type="button" data-cfsrc="preset" aria-pressed="${d.src === 'preset'}">從預設挑</button><button type="button" data-cfsrc="custom" aria-pressed="${d.src === 'custom'}">自己建</button></div>`}
-    ${!isEdit && d.src === 'preset' && !d.p ? `<p class="note-p">挑一個，圖案和顏色已經配好，還可以再改。</p>
-      ${presets.length ? `<div class="grid4">${presets.map(p => `<button type="button" class="tile" data-cfpreset="${p.id}">${dotHTML({...p, c:freeColor(p.c)})}${p.n}</button>`).join('')}</div>` : '<p class="note-p">預設的都加過了，可以自己建。</p>'}` : ''}
-    ${!isEdit && d.src === 'preset' && d.p ? `<div class="picked">${dotHTML(d)}<b>從預設挑了「${PRESETS.find(p => p.id === d.p).n}」</b><button type="button" class="textbtn" data-act="cf-repick">換一個</button></div>` : ''}
-    ${showForm ? `
-    <div class="cpreview">${dotHTML(d)}<span><b id="cf-pv">${esc(n || '分類名稱')}</b><span>${d.w ? '想花才花 · 晚上會抽問' : '必要的 · 不會抽問'}</span></span></div>
-    <label class="flabel" for="cf-n">名字</label>
-    <input class="tinput" id="cf-n" type="text" maxlength="5" autocomplete="off" placeholder="最多 5 個字，例如 寵物" value="${esc(d.n)}" aria-describedby="cf-dup">
-    ${isEdit ? '<p class="note-p">改名字後，以前記的帳也會顯示新名字。</p>' : ''}
+  <div class="view"><div class="pad cform">
+    <div class="cfname">
+      <button type="button" class="cfdot" data-act="cf-icons" style="background:var(--c-${d.c})" aria-label="換圖案">${ico(d.i)}</button>
+      <div class="cfname-in"><label class="flabel" for="cf-n">名字（最多 5 個字）</label>
+        <input class="tinput" id="cf-n" type="text" maxlength="5" autocomplete="off" placeholder="例如 寵物" value="${esc(d.n)}" aria-describedby="cf-dup"></div>
+    </div>
     <p class="note-p" id="cf-dup" role="status" style="color:var(--text);font-weight:600" ${dup ? '' : 'hidden'}>已經有同名的分類了，換個名字。</p>
-    <div class="flabel">顏色</div>
-    <div class="swatches" role="group" aria-label="顏色">${COLORS.map(([k, l]) => { const who = activeCats().filter(c => c.c === k && c.id !== d.id).map(c => c.n);
-      return `<button type="button" class="swc" style="background:var(--c-${k})" data-cfcolor="${k}" aria-pressed="${d.c === k}" aria-label="${l}${who.length ? `，${esc(who.join('、'))}已經在用` : ''}">${ico('check')}${who.length ? '<span class="used"></span>' : ''}</button>`; }).join('')}</div>
-    ${(() => { const who = activeCats().filter(c => c.c === d.c && c.id !== d.id).map(c => c.n); return who.length ? `<p class="swnote">跟「${esc(who.join('、'))}」同色，圓圈上會不好分。有小灰點的顏色已經有人用了。</p>` : '<p class="swnote">有小灰點的顏色已經有人用了。</p>'; })()}
-    <div class="flabel">圖案</div>
-    <div class="icons" role="group" aria-label="圖案">${ICON_PICK.map(k => `<button type="button" class="ib" data-cficon="${k}" aria-pressed="${d.i === k}" aria-label="圖案：${ICON_NAME[k] || k}">${ico(k)}</button>`).join('')}</div>
-    <div class="flabel">這類的錢是</div>
-    <button type="button" class="kopt" data-cfkind="need" aria-pressed="${!d.w}"><span class="rd"></span><span><b>必要的</b><span>例如房租、看醫生。不會被問值不值得。</span></span></button>
-    <button type="button" class="kopt" data-cfkind="want" aria-pressed="${d.w}"><span class="rd"></span><span><b>想花才花</b><span>例如飲料、購物。晚上回顧時會抽幾筆問你值不值得。</span></span></button>
+    ${isEdit ? '<p class="note-p">改名字後，以前記的帳也會顯示新名字。</p>' : ''}
+    ${!isEdit && presets.length ? `<div class="cfsec"><div class="flabel">從預設挑（一點就填好）</div>
+      <div class="chips cfpre" role="group" aria-label="預設分類">${presets.map(p => `<button type="button" class="pchip" data-cfpreset="${p.id}" aria-pressed="${d.p === p.id}">${dotHTML({...p, c:freeColor(p.c)})}${p.n}</button>`).join('')}</div></div>` : ''}
+    <div class="cfsec"><div class="flabel">顏色<span class="flnote">有灰點的已經有分類在用</span></div>
+      <div class="swatches" role="group" aria-label="顏色">${COLORS.map(([k, l]) => { const who = activeCats().filter(c => c.c === k && c.id !== d.id).map(c => c.n);
+        return `<button type="button" class="swc" style="--sw:var(--c-${k})" data-cfcolor="${k}" aria-pressed="${d.c === k}" aria-label="${l}${who.length ? `，${esc(who.join('、'))}已經在用` : ''}">${ico('check')}${who.length ? '<span class="used"></span>' : ''}</button>`; }).join('')}</div>
+      ${sameColor.length ? `<p class="swnote">跟「${esc(sameColor.join('、'))}」同色，圓圈上會不好分。</p>` : ''}</div>
+    <div class="cfsec"><div class="flabel flrow">圖案<button type="button" class="textbtn" data-act="cf-icons">${more ? '收起' : `全部 ${ICON_PICK.length} 個`}</button></div>
+      <div class="icons" role="group" aria-label="圖案">${icons.map(k => `<button type="button" class="ib" data-cficon="${k}" aria-pressed="${d.i === k}" aria-label="圖案：${ICON_NAME[k] || k}">${ico(k)}</button>`).join('')}</div></div>
+    <div class="cfsec"><div class="flabel">這類的錢是</div>
+      <div class="seg wide" role="group" aria-label="這類的錢是"><button type="button" data-cfkind="need" aria-pressed="${!d.w}">必要的</button><button type="button" data-cfkind="want" aria-pressed="${d.w}">想花才花</button></div>
+      <p class="note-p">${d.w ? '晚上回顧時會抽幾筆問你值不值得。' : '例如房租、看醫生，不會被問值不值得。'}</p></div>
     <button type="button" class="tgrow" data-act="cf-home" aria-pressed="${d.onHome}" ${homeFull ? 'disabled' : ''}><span>放到首頁<span>${homeFull ? `首頁已經滿了（${MAX_HOME}/${MAX_HOME}）` : isEdit && D.home.includes(d.id) ? '現在在首頁上' : `首頁還有 ${MAX_HOME - homeCount()} 個空位`}</span></span><span class="tg"></span></button>
     ${homeFull && !S.homeEdit ? '<button type="button" class="linkbtn" data-act="home-edit" style="justify-self:start">到編輯首頁拿下一個</button>' : ''}
     ${isEdit ? `<div class="cfdanger"><button type="button" class="btn ghost" data-act="cf-off">收起這個分類</button><p class="center-note">收起後記帳時看不到，以前記的帳都還在，可以在設定裡找回來。</p></div>` : ''}
     <div class="stickybar">
       <button type="button" class="btn" id="cf-save" data-act="cf-save" ${n && !dup ? '' : 'disabled'}>${isEdit ? '儲存' : '新增'}</button>
-    </div>` : ''}
+    </div>
   </div></div>`;
   if (focus) { const el = $('cf-n'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
@@ -924,33 +1031,57 @@ function saveCatForm(){
 
 /* ===== 設定 ===== */
 function fixedWhen(f){ return f.freq === 'year' ? `每年 ${f.month} 月 ${f.day} 號` : `每月 ${f.day} 號`; }
+/* 設定：一個畫面放得下。固定收支、常用項目各自一頁（S.sub），返回時回到設定 */
+const chev = () => `<span class="chv">${ico('chev')}</span>`;
 function settings(){
-  const fm = monthlyFixedOut();
-  openFull('設定', `<div class="pad">
-    <div class="h3">預算</div>
-    <div class="panel"><button type="button" class="setrow" data-act="budget"><div>月預算<br><span>${D.budget == null ? '還沒設定' : `扣掉每月固定支出 NT$ ${fmt(fm)} 後，可以花 NT$ ${fmt(D.budget - fm)}`}</span></div><b>${D.budget == null ? '設定' : 'NT$ ' + fmt(D.budget)}</b></button></div>
-    <div class="h3">固定收支</div>
-    <div class="panel">${D.fixed.length ? D.fixed.map(f => `<button type="button" class="setrow" data-fixed="${f.id}"><div>${esc(f.n)}<br><span>${fixedWhen(f)} · ${esc(catOf(f.c).n)}</span></div><b>${f.type === 'in' ? '+' : ''}NT$ ${fmt(f.a)}</b></button>`).join('') : '<p class="note-p" style="padding:12px 0">還沒有固定收支，例如房租、手機月租、薪水。</p>'}</div>
-    <div style="padding-top:8px"><button type="button" class="btn ghost" data-act="fixed-new">新增固定收支</button></div>
-    <div class="h3">分類</div>
-    <div class="panel">
-      <button type="button" class="setrow" data-act="all-cats"><div>全部分類<br><span>新增、改名字、換圖案和顏色</span></div><b class="num">${activeCats().length}/${MAX_CATS}</b></button>
-      <button type="button" class="setrow" data-act="home-edit"><div>編輯首頁<br><span>圓圈旁邊 8 格放哪些分類</span></div><b class="num">${homeCount()}/${MAX_HOME}</b></button>
-      ${D.cats.filter(c => c.off).map(c => `<button type="button" class="setrow" data-restore="${c.id}"><div style="display:flex;align-items:center;gap:10px"><span class="cic" style="width:32px;height:32px;border-radius:10px;display:grid;place-content:center;color:var(--on-cat);background:var(--c-${c.c})">${ico(c.i)}</span><div>${esc(c.n)}<br><span>收起來了，以前的帳還在</span></div></div><b style="color:var(--primary-ink)">找回來</b></button>`).join('')}
+  S.sub = null;
+  const fm = monthlyFixedOut(), off = D.cats.filter(c => c.off);
+  openFull('設定', `<div class="pad setpage">
+    <div class="acct"><div><b>帳號與同步</b><span>還沒登入，資料只存在這台手機。之後接上 Google 登入就能同步。</span></div><b class="acct-st">未連線</b></div>
+    <div class="h3">錢</div>
+    <div class="cardp">
+      <button type="button" class="setrow" data-act="budget"><div>月預算</div><b>${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="fixed-page"><div>固定收支</div><b>${D.fixed.length ? `${D.fixed.length} 筆 · 每月 NT$ ${fmt(fm)}` : '還沒有'}</b>${chev()}</button>
     </div>
-    <div class="h3">常用項目</div>
-    <p class="note-p">記帳時，分類下面會出現這些按鈕，一點就帶入項目。會依你最常記的自動排序。</p>
-    <div class="panel">${D.items.map((it, i) => `<button type="button" class="setrow" data-itemedit="${i}"><div>${esc(it.n)}<br><span>${esc(catOf(it.c).n)}</span></div>${ico('chev')}</button>`).join('')}</div>
-    <div style="padding-top:8px"><button type="button" class="btn ghost" data-act="item-new">新增常用項目</button></div>
+    <div class="h3">分類與項目</div>
+    <div class="cardp">
+      <button type="button" class="setrow" data-act="all-cats"><div>全部分類</div><b class="num">${activeCats().length}/${MAX_CATS}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="home-edit"><div>編輯首頁</div><b class="num">${homeCount()}/${MAX_HOME}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="items-page"><div>常用項目</div><b class="num">${D.items.length} 個</b>${chev()}</button>
+      ${off.map(c => `<button type="button" class="setrow" data-restore="${c.id}"><div style="display:flex;align-items:center;gap:10px"><span class="cic" style="width:28px;height:28px;border-radius:9px;display:grid;place-content:center;color:var(--on-cat);background:var(--c-${c.c})">${ico(c.i)}</span><div>${esc(c.n)}<br><span>收起來了，以前的帳還在</span></div></div><b style="color:var(--primary-ink)">找回來</b></button>`).join('')}
+    </div>
     <div class="h3">其他</div>
-    <div class="panel">
-      <button type="button" class="setrow" data-act="theme"><div>外觀<br><span>點一下切換：跟著系統、淺色、深色</span></div><b>${{system:'跟著系統', light:'淺色', dark:'深色'}[D.theme]}</b></button>
-      <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算<br><span>今天還能花、固定收支各怎麼來的</span></div>${ico('chev')}</button>
-      <button type="button" class="setrow" data-act="export"><div>匯出 CSV<br><span>全部紀錄，可以用 Excel 或 Numbers 打開</span></div>${ico('chev')}</button>
-      <div class="setrow"><div>帳號與同步<br><span>目前資料只存在這台裝置；之後接上 Google 登入就能同步</span></div><b>未連線</b></div>
-      <button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料<br><span>刪掉這台裝置上的全部紀錄和設定</span></div></button>
+    <div class="cardp">
+      <button type="button" class="setrow" data-act="theme"><div>外觀</div><b>${{system:'跟著系統', light:'淺色', dark:'深色'}[D.theme]}</b></button>
+      <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算</div>${chev()}</button>
+      <button type="button" class="setrow" data-act="export"><div>匯出 CSV</div>${chev()}</button>
+      <button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>
     </div>
   </div>`);
+}
+function fixedPage(){
+  S.sub = 'fixed';
+  const fm = monthlyFixedOut();
+  openFull('固定收支', `<div class="pad setpage">
+    <p class="note-p">時間到會自動記一筆。每月的固定支出（目前合計 NT$ ${fmt(fm)}）月初就先從可以花的錢裡扣掉。</p>
+    <div class="cardp">${D.fixed.length ? D.fixed.map(f => `<button type="button" class="setrow" data-fixed="${f.id}"><div>${esc(f.n)}<br><span>${fixedWhen(f)} · ${esc(catOf(f.c).n)}</span></div><b>${f.type === 'in' ? '+' : ''}NT$ ${fmt(f.a)}</b></button>`).join('') : '<p class="note-p" style="padding:14px 0">還沒有固定收支，例如房租、手機月租、薪水。</p>'}</div>
+    <div style="padding-top:8px"><button type="button" class="btn ghost" style="width:100%" data-act="fixed-new">新增固定收支</button></div>
+  </div>`);
+}
+/* 常用項目：依分類分組，用小按鈕排在一起；點了可以改名字、分類、要留意 */
+function itemsPage(){
+  S.sub = 'items';
+  const cats = activeCats().concat(D.cats.filter(c => c.off && D.items.some(i => i.c === c.id)));
+  const groups = cats.map(c => ({c, items:D.items.map((it, i) => ({...it, i})).filter(it => it.c === c.id)}));
+  openFull('常用項目', `<div class="pad setpage">
+    <p class="note-p">記帳時分類下面會出現這些按鈕，一點就帶入，也可以在記帳時按「＋ 新增」直接加。有小點的是「要留意」，晚上回顧做好以後會優先抽問。</p>
+    ${groups.map(g => `<div class="igroup"><div class="ighead"><span class="igdot" style="background:var(--c-${g.c.c})"></span>${esc(g.c.n)}${g.c.off ? '（收起來了）' : ''}</div>
+      <div class="pool">${g.items.map(it => `<button type="button" class="ichip" data-itemedit="${it.i}">${esc(it.n)}${it.watch ? '<span class="wdot" aria-label="要留意"></span>' : ''}</button>`).join('')}${g.c.off ? '' : `<button type="button" class="ichip iadd" data-itemnew="${g.c.id}" aria-label="在${esc(g.c.n)}新增常用項目">${ico('plus')}</button>`}</div></div>`).join('')}
+  </div>`, true, true, `<span class="count" style="padding-right:8px">${D.items.length} 個</span>`);
+}
+function refreshSettings(){
+  if (!full.classList.contains('on') || S.ob || S.homeEdit) return;
+  if (S.sub === 'items') itemsPage(); else if (S.sub === 'fixed') fixedPage(); else settings();
 }
 function budgetSheet(){
   const fm = monthlyFixedOut();
@@ -992,28 +1123,30 @@ function fixedSave(){
   afterFixedChange();
   toast(added.length ? `已儲存，今天到期的「${added[0].n}」已自動記下` : `已儲存「${n}」`);
 }
-function afterFixedChange(){ if (S.ob) onboard(); else { render(); settings(); } }
-function itemSheet(i){
-  const it = i == null ? {n:'', c:(activeCats()[0] || FALLBACK).id} : D.items[i];
-  S.itEdit = i;
+function afterFixedChange(){ if (S.ob) onboard(); else { render(); refreshSettings(); } }
+function itemSheet(i, cat){
+  const it = i == null ? {n:'', c:cat || (activeCats()[0] || FALLBACK).id, watch:false} : D.items[i];
+  S.itEdit = i; S.itWatch = !!it.watch;
   openSheet(`${head(i == null ? '新增常用項目' : '修改常用項目')}
-    <label class="field">名稱<input id="it-n" type="text" value="${esc(it.n)}" placeholder="例如 早午餐"></label>
+    <label class="field">名稱<input id="it-n" type="text" maxlength="8" value="${esc(it.n)}" placeholder="例如 早午餐"></label>
     <label class="field">分類<select id="it-c">${activeCats().concat(catOf(it.c).off ? [catOf(it.c)] : []).map(c => `<option value="${c.id}" ${c.id === it.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
+    <button type="button" class="tgrow" data-act="it-watch" aria-pressed="${S.itWatch}"><span>要留意<span>金額再小，晚上回顧也會優先問值不值得</span></span><span class="tg"></span></button>
     <div class="acts"><button type="button" class="btn" data-act="item-save">儲存</button>${i == null ? '' : '<button type="button" class="btn danger" data-act="item-del">刪除</button>'}</div>`);
 }
 function helpPage(){
   openFull('這個 App 怎麼算', `<div class="doc">
-    <section><h3>今天還能花</h3><p>（這個月可以花 − 今天以前已經花的）÷ 這個月剩下的天數，再減掉今天已經花的。綠色是充裕，琥珀色是偏緊，紅色是超支。</p></section>
+    <section><h3>今天還能花</h3><p>今天額度 =（這個月可以花 − 今天以前已經花的）÷ 這個月剩下的天數。今天還能花 = 今天額度 − 今天已經花的。綠色是充裕，琥珀色是偏緊，紅色是超支。</p></section>
+    <section><h3>分攤到這個月</h3><p>高鐵票、運動課這種偶爾的大錢，記的時候可以選「分攤到這個月」：這筆平均分到這個月剩下的每一天，不會讓今天一下子變超支。月底的總帳一樣。金額超過今天額度時會自動幫你選好，不對可以改回「算今天」。</p></section>
     <section><h3>這個月可以花</h3><p>月預算扣掉這個月的固定支出（房租、手機月租等）。每年一次的項目（例如保險）只在扣款那個月扣。月中才開始用的話，第一個月只算剩下的天數。</p></section>
-    <section><h3>超支怎麼辦</h3><p>首頁會寫出接下來每天少花多少，月底就能打平。</p></section>
-    <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
+    <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
+    <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
     <section><h3>收入</h3><p>收入不影響今天還能花，只會出現在明細的合計。</p></section>
   </div>`);
 }
 function exportCSV(){
-  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支']];
+  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支','分攤到整個月']];
   D.entries.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(e =>
-    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '']));
+    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '', e.spread ? '是' : '']));
   const csv = '﻿' + rows.map(r => r.map(v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = `小銅板-${todayStr()}.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -1082,13 +1215,21 @@ app.addEventListener('click', ev => {
   if (d.key) return pressKey(d.key);
   if (d.pick) return openEntry('out', d.pick);
   if (d.incat) { S.entry.cat = d.incat; renderEntry(); if (S.entry.type === 'out') dimRing(S.entry.cat); return; }
-  if (d.item) { S.entry.item = S.entry.item === d.item ? null : d.item; return renderEntry(); }
+  if (d.item) {
+    const E = S.entry; E.item = E.item === d.item ? null : d.item;
+    const it = E.item && D.items.find(x => x.n === E.item);
+    if (it && it.spread !== undefined) { E.spread = it.spread; E.spreadManual = true; }
+    return renderEntry();
+  }
+  if (d.spread !== undefined) { S.entry.spread = d.spread === '1'; S.entry.spreadManual = true; return renderEntry(); }
+  if (d.edspread !== undefined) { S.edSpread = d.edspread === '1'; const r = sheet.querySelector('.spreadrow'); if (r) r.outerHTML = spreadRowHTML(S.edSpread, +$('ed-a').value, 'edspread'); return; }
   if (d.listf) { S.listF = d.listf; return render(); }
   if (d.entry) return editSheet(d.entry);
   if (d.fixed) return fixedSheet(d.fixed);
   if (d.fxtype) return fixedSheetRefresh(d.fxtype, S.fx.freq);
   if (d.fxfreq) return fixedSheetRefresh(S.fx.type, d.fxfreq);
   if (d.itemedit !== undefined) return itemSheet(+d.itemedit);
+  if (d.itemnew) return itemSheet(null, d.itemnew);
   if (d.slot !== undefined) return pickSheet(+d.slot);
   if (d.place) { D.home[S.pendingSlot] = d.place; S.pendingSlot = null; closeSheet(); afterCatChange(); return toast(`「${catOf(d.place).n}」放到首頁了`); }
   if (d.catedit) return catForm('edit', d.catedit);
@@ -1099,20 +1240,22 @@ app.addEventListener('click', ev => {
   if (d.eslot !== undefined && t.classList.contains('empty')) return tapSlot(+d.eslot);
   if (d.unhome !== undefined) { const c = catOf(D.home[+d.unhome]); D.home[+d.unhome] = null; S.homeSel = +d.unhome; afterCatChange(); return toast(`「${c.n}」不放首頁了`, () => { if (!D.home[+d.unhome]) { D.home[+d.unhome] = c.id; S.homeSel = null; afterCatChange(); } }); }
   if (d.pool) { const i = S.homeSel != null && !D.home[S.homeSel] ? S.homeSel : D.home.indexOf(null); if (i < 0) return; D.home[i] = d.pool; S.homeSel = null; return afterCatChange(); }
-  if (d.cfsrc) { S.cf.d = {src:d.cfsrc, p:null, n:'', i:'other', c:freeColor(), w:true, onHome:S.cf.d.onHome}; return renderCatForm(d.cfsrc === 'custom'); }
   if (d.cfpreset) { const p = PRESETS.find(x => x.id === d.cfpreset); Object.assign(S.cf.d, {p:p.id, n:p.n, i:p.i, c:freeColor(p.c), w:p.w}); return renderCatForm(); }
-  if (d.act === 'cf-repick') { S.cf.d.p = null; return renderCatForm(); }
+  if (d.act === 'cf-icons') { S.cf.more = !S.cf.more; return renderCatForm(); }
   if (d.cfcolor) { S.cf.d.c = d.cfcolor; return renderCatForm(); }
   if (d.cficon) { S.cf.d.i = d.cficon; return renderCatForm(); }
   if (d.cfkind) { S.cf.d.w = d.cfkind === 'want'; return renderCatForm(); }
   switch (d.act) {
     case 'save': return saveEntry();
+    case 'item-add': S.entry.adding = true; return renderEntry();
+    case 'item-add-ok': return addItemInline();
     case 'add-income': return openEntry('in', 'salary');
     case 'list-toggle': S.listOpen = !S.listOpen; return render();
     case 'settings': return settings();
     case 'close-sheet': return closeSheet();
     case 'close-full': {
       S.homeEditShown = false;
+      if (S.sub && !S.homeEdit) return settings();   // 固定收支、常用項目頁按返回：回到設定
       if (S.homeEdit && S.fromSettings) { S.fromSettings = false; S.homeEdit = false; render(); return settings(); }   // 從設定進來的，完成後回到設定
       closeFull(); return render();
     }
@@ -1141,6 +1284,7 @@ app.addEventListener('click', ev => {
       if (!(a > 0) || !n) return toast('項目和金額都要填');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayStr()) return toast('日期不能是未來');
       Object.assign(e, {a, n, date, c:$('ed-c').value, note:$('ed-note').value.trim()});
+      if (e.type === 'out' && !e.fixedId) { if (S.edSpread) e.spread = true; else delete e.spread; }
       save(); closeSheet(); render(); return toast(`已修改「${n}」`);
     }
     case 'edit-del': {
@@ -1154,7 +1298,7 @@ app.addEventListener('click', ev => {
       if (!(v > 0)) return toast('請輸入預算金額');
       if (v <= fm) return toast(`月預算要比每月固定支出 NT$ ${fmt(fm)} 多，才有錢可以花`);
       D.budget = v; if (!D.setupDone) { D.setupDone = true; D.startDate = todayStr(); }
-      save(); closeSheet(); render(); if (full.classList.contains('on')) settings();
+      save(); closeSheet(); render(); refreshSettings();
       return toast(`月預算改成 NT$ ${fmt(v)}`);
     }
     case 'fixed-new': return fixedSheet(null);
@@ -1168,11 +1312,16 @@ app.addEventListener('click', ev => {
       const n = $('it-n').value.trim(); if (!n) return toast('請輸入名稱');
       const dup = D.items.findIndex(x => x.n === n); if (dup >= 0 && dup !== S.itEdit) return toast(`已經有「${n}」了`);
       const data = {n, c:$('it-c').value};
-      if (S.itEdit == null) D.items.push({...data, watch:false}); else Object.assign(D.items[S.itEdit], data);
-      save(); closeSheet(); settings(); return toast(`已儲存「${n}」`);
+      data.watch = !!S.itWatch;
+      if (S.itEdit == null) D.items.push(data); else Object.assign(D.items[S.itEdit], data);
+      save(); closeSheet(); refreshSettings(); return toast(`已儲存「${n}」`);
     }
-    case 'item-del': { const it = D.items.splice(S.itEdit, 1)[0]; save(); closeSheet(); settings(); return toast(`已刪除「${it.n}」`); }
-    case 'theme': D.theme = {system:'light', light:'dark', dark:'system'}[D.theme]; save(); applyTheme(); return settings();
+    case 'item-del': { const ix = S.itEdit, it = D.items.splice(ix, 1)[0]; save(); closeSheet(); refreshSettings();
+      return toast(`已刪除「${it.n}」`, () => { D.items.splice(ix, 0, it); save(); refreshSettings(); }); }
+    case 'it-watch': { S.itWatch = !S.itWatch; const b = sheet.querySelector('[data-act="it-watch"]'); if (b) b.setAttribute('aria-pressed', S.itWatch); return; }
+    case 'items-page': return itemsPage();
+    case 'fixed-page': return fixedPage();
+    case 'theme': D.theme = {system:'light', light:'dark', dark:'system'}[D.theme]; save(); applyTheme(); return refreshSettings();
     case 'help': return helpPage();
     case 'export': return exportCSV();
     case 'wipe': return openSheet(`${head('清除所有資料？')}<p class="note-p">這台裝置上的全部紀錄、固定收支和設定都會刪掉，沒辦法復原。要留存的話，先到設定匯出 CSV。</p>
@@ -1206,19 +1355,24 @@ function onInput(e){
   if (e.target.id === 'note' && S.entry) {
     const E = S.entry; E.note = e.target.value;
     const m = E.note.match(/^(.*?)\s*(\d{1,7})$/);
-    if (m && m[1].trim()) { E.amount = m[2].replace(/^0+/, ''); const w = m[1].trim(); const it = D.items.find(i => w.includes(i.n) && i.c === E.cat); if (it) E.item = it.n; }
-    renderEntry(true);
+    if (m && m[1].trim()) { E.amount = m[2].replace(/^0+/, ''); const w = m[1].trim(); const it = D.items.find(i => w.includes(i.n) && i.c === E.cat); if (it) E.item = it.n; autoSpread(); }
+    E.adding = false; renderEntry(true);
   }
   if (e.target.id === 'ob-budget' && $('ob-spend')) $('ob-spend').textContent = fmt(Math.max((Math.round(+e.target.value) || 0) - monthlyFixedOut(), 0));
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
-    $('cf-pv').textContent = n || '分類名稱'; $('cf-dup').hidden = !dup; $('cf-save').disabled = !n || dup;
+    $('cf-dup').hidden = !dup; $('cf-save').disabled = !n || dup;
   }
 }
 app.addEventListener('input', onInput);
 app.addEventListener('compositionend', e => onInput({target:e.target, isComposing:false}));
 document.addEventListener('keydown', e => {
+  // 記帳時新增常用項目的小輸入框：Enter 加入、Esc 取消（不關掉記帳面板）
+  if (e.target.id === 'newitem' && !e.isComposing) {
+    if (e.key === 'Enter') { e.preventDefault(); return addItemInline(); }
+    if (e.key === 'Escape') { e.preventDefault(); S.entry.adding = false; return renderEntry(); }
+  }
   if (e.key === 'Escape') { if (sheet.classList.contains('on')) closeSheet(); else if (full2.classList.contains('on')) closeCatForm(); else if (full.classList.contains('on') && !S.ob) { closeFull(); render(); } return; }
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('.ringwrap .center')) { e.preventDefault(); return allCatsSheet(false); }
   // 編輯首頁：用鍵盤在分類上按 Enter 或空白鍵，跟點一下一樣（選起來／交換）
