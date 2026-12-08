@@ -1304,7 +1304,7 @@ function calHTML(y, m){
   let detail = '';
   if (sel) {
     const d = +sel.slice(8), dd = parseYmd(sel), a = Math.round(spent[d]), s = st(d);
-    const list = es.filter(e => e.date === sel).sort((p, q) => p.time.localeCompare(q.time) || p.createdAt - q.createdAt);
+    const list = es.filter(e => e.date === sel).sort((p, q) => q.time.localeCompare(p.time) || q.createdAt - p.createdAt);
     detail = `<div class="calsel"><b>${dd.getMonth() + 1}/${d}（${WD[dd.getDay()]}）${sel === t ? ' 今天' : ''}</b><em class="${s === 'over' ? 'over' : ''}">花了 ${fmt(a)}${quota != null && d >= fd ? ` ／ 額度 ${fmt(quota)}` : ''}</em></div>
       ${s === 'over' ? `<div class="calover">這天超過 NT$ ${fmt(a - quota)}。${mk === curKey() ? '之後每天的額度會自動調低。' : ''}</div>` : ''}
       <div class="day">${list.length ? list.map(e => rowHTML(e, true)).join('') : '<div class="empty">這天沒有紀錄</div>'}</div>`;
