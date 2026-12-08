@@ -572,11 +572,44 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .potlegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
 .potlegend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--k)}
 .potlegend b{color:var(--text);font-weight:500}
-.planrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:16px;background:var(--surface);color:var(--text);text-align:left;font-size:14.5px;box-shadow:0 0 0 1px var(--line) inset}
-.planrow span{flex:1;display:grid;gap:2px}
-.planrow small{font-size:12px;color:var(--muted)}
-.planrow b{font-size:15.5px}
-.planrow .chv{color:var(--muted)}
+/* 存錢頁主卡片：上半存錢筒＋小豬，下半每月想存（拉銅板調整） */
+.hero2{background:var(--surface);border-radius:28px;padding:16px 16px 14px;margin:4px 0 18px}
+.hero2 .potbox{border:0;padding:2px 0 12px;min-height:104px}
+.hero2 .potbox .note-p{max-width:62%;font-size:12px;margin:0}
+.hero2 .potbox .btn{margin-top:10px;min-height:40px;padding:0 14px;font-size:13.5px}
+.hero2 .potsplit,.hero2 .potlegend{max-width:62%}
+.plan3{border-top:1px dashed var(--line);padding-top:12px}
+.plan3 .row{display:flex;align-items:baseline;justify-content:space-between}
+.plan3 .row span{font-size:14px;font-weight:600}
+.plan3 .row b{font:800 22px/1.2 var(--font);font-variant-numeric:tabular-nums}
+.plan3 .row b small{font-size:13px;color:var(--muted);margin-right:3px;font-weight:600}
+.coinrange{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:6px 0 2px;touch-action:pan-y}
+.coinrange::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--primary) 0 var(--p),var(--track) var(--p) 100%)}
+.coinrange::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--primary) 0 var(--p),var(--track) var(--p) 100%)}
+.coinrange::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFE9A8 0 18%,#F5C24E 19% 58%,#E3A53A 59%);border:3px solid #C98A22;box-shadow:0 2px 6px rgba(150,95,10,.35);cursor:grab}
+.coinrange::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#F5C24E;border:3px solid #C98A22;cursor:grab}
+.coinrange:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:12px}
+.rscale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dayres{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--ok-soft);color:var(--ok)}
+.dayres.tight{background:var(--warn-soft);color:var(--warn)}.dayres.bad,.dayres.no{background:var(--bad-soft);color:var(--bad)}
+.dayres span{font-size:13.5px;font-weight:600}.dayres b{font:800 24px/1 var(--font);font-variant-numeric:tabular-nums}.dayres b small{font-size:13px;margin-right:2px}
+.dayhint{font-size:12.5px;color:var(--muted);margin:6px 2px 0;line-height:1.5}
+.dayhint .linkbtn{display:inline-block;min-height:32px;padding:0 2px;font-size:12.5px}
+.thin{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-top:12px}
+.thin i{display:block;min-width:4px}
+.eq{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.7;font-variant-numeric:tabular-nums}
+.eq b{color:var(--text);font-weight:600}
+.eq .nw{white-space:nowrap}
+.salline{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;min-height:32px;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.salline b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.salline svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan3 .nosal{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.mact{display:flex;gap:12px;align-items:center;margin-top:10px}.mact .btn{flex:1;margin:0}
+/* 存錢筒小豬說話 */
+.sp-say{position:absolute;right:98px;top:-2px;z-index:2;background:#FFF1F4;border:1.5px solid #F6C6D2;color:#7A3B4E;font:600 13px/1.3 var(--font);padding:6px 10px;border-radius:14px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(6px) scale(.9);transform-origin:100% 50%;transition:opacity .2s,transform .3s var(--ease)}
+.sp-say.on{opacity:1;transform:none}
+.sp-say::after{content:"";position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left-color:#F6C6D2;border-right:0}
+:root[data-theme="dark"] .sp-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root[data-theme="dark"] .sp-say::after{border-left-color:#7A4A5C}
 .askcard{background:var(--primary-soft);border-radius:20px;padding:16px;margin:4px 0 8px;display:grid;gap:10px}
 .askcard h3{margin:0;font-size:16px;color:var(--primary-ink)}
 .askcard p{margin:0;font-size:13px;line-height:1.6;color:var(--text)}
@@ -1768,15 +1801,49 @@ function saveHTML(){
     || '<p class="note-p">還沒有紀錄。每個月初會自動結算上個月。</p>';
   return `<div class="pad savepage">
     ${ask}
-    <div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
+    <div class="hero2"><div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
       ${split}
       <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
-      <button type="button" class="btn ghost" data-act="pot-out">拿出來用</button>
-      <button type="button" class="planrow" data-act="saveplan"><span>每月想存<small>每個月結算時先放進存錢筒</small></span><b class="num">${D.savePlan == null ? '還沒設定' : 'NT$ ' + fmt(D.savePlan)}</b>${chev()}</button></div>
+      <button type="button" class="btn ghost" data-act="pot-out">拿出來用</button></div>
+      ${spCardHTML()}</div>
     <h3 class="sect">存錢目標</h3><div class="panel">${goals}</div>
     <div class="acts-row"><button type="button" class="btn ghost" data-act="goal-new">新增目標</button></div>
     <h3 class="sect">存錢紀錄</h3><div class="panel">${log}</div>
   </div>`;
+}
+/* 存錢頁的「每月想存」：拉銅板滑桿先試算（spDraft），按儲存才真的改。
+   拉的時候只換掉卡片裡的數字，不整頁重畫，手指才不會被打斷；小豬的反應在下面全頁動態的 SPFX。 */
+let spDraft = null, SPFX = null;
+const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>';
+function spCardHTML(){
+  const sal = salaryAmt(), sp = spDraft ?? (D.savePlan || 0);
+  if (!(sal > 0)) return `<div class="plan3"><div class="row"><span>每月想存</span><b><small>NT$</small>${fmt(sp)}</b></div>
+    <p class="nosal">填上每月薪水，就可以直接在這裡拉銅板調整想存多少。</p>
+    <button type="button" class="salline" data-act="sp3-sal">填薪水 ${PEN}</button></div>`;
+  const p = spPlan(sp, sal), daily = Math.max(0, p.budget - p.fm), per = Math.max(p.perDay, 0);
+  const max = Math.max(1000, Math.ceil(sp / 500) * 500, Math.floor((sal - p.fm) / 500) * 500), pct = Math.min(100, sp / max * 100);
+  const msg = {no:'日常沒有錢可以花了。',
+    bad: p.perDay < SP_MIN_DAY ? `每天不到 ${SP_MIN_DAY} 元，可能很難做到。` : `比你最近平均每天花的 NT$ ${fmt(p.avg)} 少很多。`,
+    tight:`比你最近平均每天花的 NT$ ${fmt(p.avg)} 少一點，要稍微省。`, ok:'照這樣花，就存得到。'}[p.level] || '';
+  const sug = (p.level === 'bad' || p.level === 'no') && p.sug !== sp ? ` <button type="button" class="linkbtn" data-act="sp3-sug" data-v="${p.sug}">改成建議的 ${fmt(p.sug)}</button>` : '';
+  const dc = p.level === 'ok' ? 'var(--ok)' : p.level === 'tight' ? 'var(--warn)' : 'var(--bad)';
+  const act = spDraft != null && spDraft !== (D.savePlan || 0) ? `<div class="mact"><button type="button" class="btn" data-act="sp3-save">儲存</button><button type="button" class="linkbtn" data-act="sp3-undo">還原</button></div>` : '';
+  return `<div class="plan3"><div class="row"><span>每月想存</span><b><small>NT$</small>${fmt(sp)}</b></div>
+    <input class="coinrange" type="range" min="0" max="${max}" step="500" value="${sp}" style="--p:${pct}%" aria-label="每月想存" aria-valuetext="NT$ ${fmt(sp)}，每天大約可以花 ${fmt(per)}" data-spr>
+    <div class="rscale" aria-hidden="true"><span>0</span><span>${fmt(max)}</span></div>
+    <div class="dayres ${p.level}"><span>每天大約可以花</span><b><small>NT$</small>${fmt(per)}</b></div>
+    <p class="dayhint">${msg}${sug}</p>
+    <div class="thin" aria-hidden="true"><i style="flex:${sp};background:var(--primary)"></i><i style="flex:${p.fm};background:var(--c-rest)"></i><i style="flex:${daily};background:${dc}"></i></div>
+    <p class="eq"><button type="button" class="salline" data-act="sp3-sal" aria-label="改每月薪水，現在 ${fmt(sal)}">薪水 <b>${fmt(sal)}</b>${PEN}</button> <span class="nw">− <span style="color:var(--primary-ink)">想存 <b>${fmt(sp)}</b></span></span> <span class="nw">− 固定 <b>${fmt(p.fm)}</b></span> <span class="nw">＝ <span style="color:${dc}">日常 <b>${fmt(daily)}</b></span></span></p>
+    ${act}</div>`;
+}
+function spSlide(r){   // 拉滑桿：只換掉卡片裡除了滑桿以外的東西
+  spDraft = +r.value; SPFX && SPFX.input(r);
+  const box = r.closest('.plan3'), tmp = document.createElement('div'); tmp.innerHTML = spCardHTML();
+  const kids = [...tmp.firstElementChild.children], old = [...box.children];
+  kids.forEach((c, i) => { if (c.matches('[data-spr]')) { r.setAttribute('aria-valuetext', c.getAttribute('aria-valuetext')); return; } if (old[i]) old[i].replaceWith(c); else box.appendChild(c); });
+  old.slice(kids.length).forEach(o => o.remove());
+  r.style.setProperty('--p', Math.min(100, spDraft / +r.max * 100) + '%');
 }
 /* 每月想存跟月預算：月預算 ＝ 薪水 − 每月想存（薪水是固定收入裡的「薪水」，沒有的話用設定時填的）。
    不知道薪水時，退回「想存多 1,000，月預算就少 1,000」。
@@ -2467,12 +2534,23 @@ app.addEventListener('click', ev => {
     case 'budget-fix': { const v = salaryAmt() - (D.savePlan || 0); if (v <= monthlyFixedOut()) return toast('薪水扣掉想存，不夠付固定支出'); D.budget = v; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: v}; save(); closeSheet(); render(); refreshSettings(); return toast(`月預算改成 NT$ ${fmt(v)}`); }
     case 'pot-out': return potSheet();
     case 'saveplan': return savePlanSheet();
+    case 'sp3-sal': savePlanSheet(spDraft ?? undefined); return setTimeout(() => { const i = $('sp-sal'); i && (i.focus(), i.select()); }, 60);
+    case 'sp3-sug': spDraft = +d.v; return render();
+    case 'sp3-undo': spDraft = null; render(); return SPFX && SPFX.say('好，照原本的');
+    case 'sp3-save': {
+      const v = spDraft; if (v == null) return;
+      if (spPlan(v).level === 'no') return toast('想存太多了，日常會沒有錢可以花');
+      const r = document.querySelector('[data-spr]'), from = r && SPFX ? SPFX.thumb(r) : null;
+      const p = applySavePlan(v); spDraft = null; save(); render(); refreshSettings();
+      toast(`每月想存改成 NT$ ${fmt(v)}，月預算 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}`);
+      return SPFX && SPFX.saved(from, v);
+    }
     case 'saveplan-save': {
       const raw = $('sp-a').value.trim(), v = Math.round(+raw);
       if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就填 0');
       const sal = spInputs()[1];
       if (spPlan(v, sal).level === 'no') return toast('想存太多了，日常會沒有錢可以花');
-      const p = applySavePlan(v, sal); save(); closeSheet(); render(); refreshSettings();
+      const p = applySavePlan(v, sal); spDraft = null; save(); closeSheet(); render(); refreshSettings();
       return toast((v > 0 ? `每月想存改成 NT$ ${fmt(v)}` : '不計畫存了') + (p.budget != null ? `，月預算 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}` : ''));
     }
     case 'ask-sp-save': {
@@ -2584,6 +2662,7 @@ function onInput(e){
   }
   if (e.target.id === 'ob-budget' && $('ob-spend')) $('ob-spend').textContent = fmt(Math.max((Math.round(+e.target.value) || 0) - monthlyFixedOut(), 0));
   if ((e.target.id === 'sp-a' || e.target.id === 'sp-sal') && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(...spInputs());
+  if (e.target.matches && e.target.matches('[data-spr]')) return spSlide(e.target);
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
@@ -2591,6 +2670,7 @@ function onInput(e){
   }
 }
 app.addEventListener('input', onInput);
+app.addEventListener('change', e => { if (e.target.matches('[data-spr]') && SPFX) SPFX.talk(); });
 app.addEventListener('compositionend', e => onInput({target:e.target, isComposing:false}));
 document.addEventListener('keydown', e => {
   // 記帳時新增常用項目的小輸入框：Enter 加入、Esc 取消（不關掉記帳面板）
@@ -2762,7 +2842,7 @@ const fx = document.createElement('div'); fx.id = 'fxlayer';
 fx.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9000;overflow:hidden';
 document.body.appendChild(fx);
 const st = document.createElement('style');
-st.textContent = `.potbox{position:relative}.potpig{position:absolute;right:4px;top:2px;width:84px;height:99px;pointer-events:none}.potpig svg{width:100%;height:100%;overflow:visible}
+st.textContent = `.potbox{position:relative}.potpig{position:absolute;right:4px;top:2px;width:84px;height:99px;cursor:pointer}.potpig svg{width:100%;height:100%;overflow:visible}
 .potpig .pp-body{transform-box:fill-box;transform-origin:50% 100%}.fxstar{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px}
 .gbar{position:relative;overflow:visible}.logrow.flash{animation:fxFlash 1.6s ease-out}@keyframes fxFlash{0%,30%{background:var(--primary-soft)}100%{background:transparent}}`;
 document.head.appendChild(st);
@@ -2936,6 +3016,42 @@ function saveAfter(v, b, tabChanged){
     goalsGrow(v, 0, true);
   }
 }
+// 每月想存的銅板滑桿：每多 1,000 一枚銅板飛進撲滿小豬，少 1,000 飛出來；狀態變了、放開滑桿、點小豬時說一句；儲存時三枚銅板「咚」進去
+const SP_LINES = {ok:['存起來！', '錢錢進來囉', '這樣剛剛好'], tight:['要省一點喔', '有點拚，加油'], bad:['這樣會餓肚子…', '存太多啦'], no:['沒飯吃了啦！']};
+const spPick = a => a[Math.random() * a.length | 0];
+const spPigEl = () => document.querySelector('#v-save .potpig');
+const spLevel = () => spPlan(spDraft ?? (D.savePlan || 0)).level;
+let spLastV = null, spLastLv = null;
+function spSay(txt, ms = 2600){
+  const box = document.querySelector('#v-save .potbox'); if (!box) return;
+  let b = box.querySelector('.sp-say'); if (!b) { b = document.createElement('div'); b.className = 'sp-say'; b.setAttribute('aria-hidden', 'true'); box.appendChild(b); }
+  b.textContent = txt; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(spSay.t); spSay.t = setTimeout(() => b.classList.remove('on'), ms);
+}
+const spThumb = r => { const q = r.getBoundingClientRect(); return {x:q.left + 15 + (q.width - 30) * (+r.value / +r.max), y:q.top + q.height / 2}; };
+const spMouth = pig => { const c = center(pig); return {x:c.x - 4, y:c.y - 26}; };
+SPFX = {
+  thumb:spThumb, say:spSay,
+  input(r){
+    const pig = spPigEl(), v = +r.value; if (spLastV == null) spLastV = D.savePlan || 0;
+    if (pig && !rm()) {
+      if (v - spLastV >= 1000) { spLastV = v; flyCoin(spThumb(r), spMouth(pig), {ms:520, lift:60, size:18}).then(() => squash(pig)); }
+      else if (spLastV - v >= 1000) { spLastV = v; flyCoin(spMouth(pig), spThumb(r), {ms:480, lift:50, size:18}); wobble(pig); }
+    }
+    const lv = spPlan(v).level;
+    if (lv !== spLastLv) { if (spLastLv) spSay(spPick(SP_LINES[lv] || SP_LINES.ok)); if ((lv === 'bad' || lv === 'no') && pig && !rm()) wobble(pig); spLastLv = lv; }
+  },
+  talk(){ spSay(spPick(SP_LINES[spLevel()] || SP_LINES.ok)); },
+  saved(from, v){
+    spLastV = null; const pig = spPigEl();
+    if (!pig || !from || rm()) { if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); return spSay(`收到！每個月存 ${fmtN(v)}`); }
+    [0, 1, 2].forEach(i => flyCoin(from, spMouth(pig), {ms:560, lift:80, size:20, delay:i * 140}).then(() => { squash(pig);
+      if (i === 2) { if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); spSay(`收到！每個月存 ${fmtN(v)}`); } }));
+  }
+};
+document.addEventListener('click', e => {
+  const pig = e.target.closest('#v-save .potpig'); if (!pig) return;
+  if (!rm()) squash(pig); SPFX.talk();
+});
 function goalsGrow(v, delay, fromPrev){
   v.querySelectorAll('.goal .gbar i').forEach((i, n) => {
     const w = parseFloat(i.style.width) || 0;
