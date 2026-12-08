@@ -591,6 +591,10 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .spcalc div{display:flex;justify-content:space-between;gap:10px}
 .spcalc b{font-weight:500}
 .spcalc .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-weight:700}
+.spcalc s{color:var(--muted);font-weight:400}
+.sphint{margin:6px 0 2px;font-size:13px;line-height:1.5;color:var(--muted)}
+.sphint.ok{color:var(--ok)}.sphint.tight{color:var(--warn)}.sphint.bad,.sphint.no{color:var(--bad);font-weight:600}
+.sphint .linkbtn{display:inline-block;min-height:36px;padding:0 2px;font-size:13px}
 /* 明細：清單／月曆 */
 .listseg{display:flex;margin:4px 0 2px}
 .listseg button{flex:1}
@@ -1324,8 +1328,8 @@ function overviewSheet(){
     const spent = k.before + k.today, el = passed - (k.prorated ? parseYmd(D.startDate).getDate() - 1 : 0);
     const proj = Math.round(k.plan - spent / Math.max(el, 1) * (el + k.daysLeft - 1));
     tip = daily === 0 ? '這個月還沒有日常花費，記下第一筆就幫你算月底會剩多少。'
-      : proj >= 0 ? `照現在的速度，月底大約會剩 NT$ ${fmt(proj)}，可以放進存錢筒。`
-      : `照現在的速度，月底會超出大約 NT$ ${fmt(-proj)}。${k.monthLeft > 0 ? `之後每天花 NT$ ${fmt(Math.floor(k.monthLeft / k.daysLeft))} 以內就能打平。` : ''}`;
+      : proj >= 0 ? (D.savePlan > 0 ? `照現在的速度，月底大約會剩 NT$ ${fmt(proj)}，加上想存的 NT$ ${fmt(D.savePlan)}，這個月一共能存 NT$ ${fmt(proj + D.savePlan)}。` : `照現在的速度，月底大約會剩 NT$ ${fmt(proj)}，可以放進存錢筒。`)
+      : `照現在的速度，月底會超出大約 NT$ ${fmt(-proj)}${D.savePlan > 0 ? `，想存的 NT$ ${fmt(D.savePlan)} ${-proj >= D.savePlan ? '會全部被扣掉' : `只剩 NT$ ${fmt(D.savePlan + proj)}`}` : ''}。${k.monthLeft > 0 ? `之後每天花 NT$ ${fmt(Math.floor(k.monthLeft / k.daysLeft))} 以內就能打平。` : ''}`;
   }
   const html = `<div class="sheet-head"><div class="monthnav ovnav"><button type="button" class="iconbtn" data-act="ov-prev" aria-label="上個月" ${canPrev ? '' : 'disabled'}>${ico('back')}</button><h3 id="ovttl">${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月總覽</h3><button type="button" class="iconbtn" data-act="ov-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
     <div class="ovbig">${isNow ? '這個月花了' : '那個月花了'}<b class="num">NT$ ${fmt(total)}${budget != null ? `<small>／預算 ${fmt(budget)}</small>` : ''}</b></div>
@@ -1337,7 +1341,7 @@ function overviewSheet(){
     ${tip ? `<div class="ovtip ${tip.includes('超出') ? 'bad' : ''}"><img src="icons/mascot.svg" alt="" width="30" height="27">${tip}</div>` : ''}
     <button type="button" class="ovmore" data-act="ov-list">看${isNow ? '這個月' : '那個月'}的明細</button>`;
   if (sheet.classList.contains('on')) sheet.innerHTML = `<div class="grab"></div>${html}`; else openSheet(html, false);
-  sheet.setAttribute('aria-labelledby', 'ovttl');
+  sheet.setAttribute('aria-labelledby', sheet.querySelector('.ovnav h3').id);
 }
 
 /* ===== 分類：全部分類、放分類、編輯首頁、新增／修改 ===== */
@@ -1573,7 +1577,7 @@ function refreshSettings(){
 function budgetSheet(){
   const fm = monthlyFixedOut();
   openSheet(`${head('每月預算')}
-    <p class="note-p">一個月的總額。扣掉每月固定支出（目前 NT$ ${fmt(fm)}）以後，剩下的才是可以花的錢。</p>
+    <p class="note-p">一個月的總額。扣掉每月固定支出（目前 NT$ ${fmt(fm)}）以後，剩下的才是可以花的錢。${D.savePlan > 0 ? `月預算是薪水扣掉每月想存（NT$ ${fmt(D.savePlan)}）以後的錢；改每月想存時，這裡會自動跟著調。` : ''}</p>
     <label class="field">金額<input id="bd-a" type="number" inputmode="numeric" min="1" value="${D.budget ?? ''}"></label>
     <button type="button" class="btn" data-act="budget-save">儲存</button>`);
 }
@@ -1624,6 +1628,7 @@ function helpPage(){
   openFull('這個 App 怎麼算', `<div class="doc">
     <section><h3>今天還能花</h3><p>今天額度 =（這個月可以花 − 今天以前已經花的）÷ 這個月剩下的天數。今天還能花 = 今天額度 − 今天已經花的。綠色是充裕，琥珀色是偏緊，紅色是超支。</p></section>
     <section><h3>分攤到這個月</h3><p>高鐵票、運動課這種偶爾的大錢，記的時候可以選「分攤到這個月」：這筆平均分到這個月剩下的每一天，不會讓今天一下子變超支。月底的總帳一樣。金額超過今天額度時會自動幫你選好，不對可以改回「算今天」。</p></section>
+    <section><h3>月預算和每月想存</h3><p>月預算 ＝ 薪水 − 每月想存。改每月想存時，月預算會自動反方向調整（想存多 1,000，月預算就少 1,000），每天可以花的錢也跟著變，照首頁的額度花就存得到。設定想存時會幫你試算每天大約可以花多少：不到 300 元，或比你最近 30 天平均每天花的少很多，會提醒你並給建議金額。</p></section>
     <section><h3>這個月可以花</h3><p>月預算扣掉這個月的固定支出（房租、手機月租等）。每年一次的項目（例如保險）只在扣款那個月扣。月中才開始用的話，第一個月只算剩下的天數。</p></section>
     <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
@@ -1772,14 +1777,43 @@ function saveHTML(){
     <h3 class="sect">存錢紀錄</h3><div class="panel">${log}</div>
   </div>`;
 }
-const spCalcHTML = v => `<div><span>每月想存</span><b class="num">NT$ ${fmt(v)}</b></div>
-  <div><span>月預算（包含固定支出）</span><b class="num">${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b></div>
-  <div class="tot"><span>每月收入至少要有</span><b class="num">NT$ ${fmt(v + (D.budget || 0))}</b></div>`;
-function savePlanSheet(){
+/* 每月想存跟月預算連動：薪水 − 每月想存 ＝ 月預算。改想存時月預算反方向調（想存多 1,000，月預算就少 1,000），
+   每天的額度跟著變。試算時檢查合不合理：每天低於 300 元、或比最近平均每天花的少很多，就警告並給建議金額。 */
+const SP_MIN_DAY = 300;
+function spPlan(v){
+  const old = D.savePlan || 0, fm = monthlyFixedOut(), n = new Date(), days = daysIn(n.getFullYear(), n.getMonth());
+  const budget = D.budget == null ? null : D.budget - (v - old);
+  const perDay = budget == null ? null : Math.floor((budget - fm) / days);
+  // 最近 30 天平均每天的日常花費（不含固定支出；記帳滿 14 天才算，不然資料太少）
+  const used = Math.min(30, Math.floor((Date.now() - parseYmd(D.startDate || todayStr())) / 864e5) + 1), since = ymd(new Date(Date.now() - 29 * 864e5));
+  const avg = used >= 14 ? Math.round(sum(D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date >= since && e.date <= todayStr())) / used) : null;
+  const target = Math.max(SP_MIN_DAY, avg || 0);
+  const sug = budget == null ? null : Math.max(0, Math.floor((old + D.budget - fm - target * days) / 100) * 100);
+  const level = perDay == null ? 'na' : perDay <= 0 ? 'no' : (perDay < SP_MIN_DAY || (avg && perDay < avg * .7)) ? 'bad' : (avg && perDay < avg) ? 'tight' : 'ok';
+  return {fm, budget, perDay, avg, sug, level};
+}
+const spCalcHTML = v => {
+  const p = spPlan(v);
+  if (p.budget == null) return `<div><span>每月想存</span><b class="num">NT$ ${fmt(v)}</b></div><p class="sphint">還沒設定月預算。設好以後，每天的額度會照「月預算 − 固定支出」算。</p>`;
+  const msg = {no:'日常沒有錢可以花了，想存的錢要少一點。',
+    bad: p.perDay < SP_MIN_DAY ? `每天不到 ${SP_MIN_DAY} 元，可能很難做到。` : `比你最近平均每天花的 NT$ ${fmt(p.avg)} 少很多，可能很難做到。`,
+    tight:`比你最近平均每天花的 NT$ ${fmt(p.avg)} 少一點，要稍微省。`, ok:'照這樣花，就存得到。'}[p.level];
+  const sug = (p.level === 'bad' || p.level === 'no') && p.sug !== v ? ` <button type="button" class="linkbtn" data-act="sp-sug" data-v="${p.sug}">改成建議的 NT$ ${fmt(p.sug)}</button>` : '';
+  return `<div><span>月預算（薪水 − 想存）</span><b class="num">${p.budget !== D.budget ? `<s>${fmt(D.budget)}</s> → ` : ''}NT$ ${fmt(p.budget)}</b></div>
+  <div><span>扣掉每月固定支出</span><b class="num">− ${fmt(p.fm)}</b></div>
+  <div class="tot"><span>每天大約可以花</span><b class="num">NT$ ${fmt(Math.max(p.perDay, 0))}</b></div>
+  <p class="sphint ${p.level}">${msg}${sug}</p>`;
+};
+function applySavePlan(v){   // 存想存的錢，月預算跟著調
+  const p = spPlan(v);
+  if (p.budget != null && p.budget !== D.budget) { D.budget = p.budget; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: p.budget}; }
+  setSavePlan(v); return p;
+}
+function savePlanSheet(pre){
   openSheet(`${head('每月想存')}
-    <label class="field">每個月想存下來的錢<input id="sp-a" type="number" inputmode="numeric" min="0" value="${D.savePlan ?? ''}"></label>
-    <div class="spcalc" id="sp-calc">${spCalcHTML(D.savePlan || 0)}</div>
-    <p class="note-p">每個月結算時，這筆錢會先放進存錢筒，再加上預算沒花完的錢（超支就扣掉）。想多存一點的話，記得把月預算也調低。填 0 就是不計畫存，只存預算省下的錢。</p>
+    <label class="field">每個月想存下來的錢<input id="sp-a" type="number" inputmode="numeric" min="0" value="${pre ?? D.savePlan ?? ''}"></label>
+    <div class="spcalc" id="sp-calc" aria-live="polite">${spCalcHTML(pre ?? D.savePlan ?? 0)}</div>
+    <p class="note-p">月預算 ＝ 薪水 − 每月想存。改這裡時月預算會自動跟著調：想存多 1,000，月預算就少 1,000，每天可以花的錢也跟著變。每個月結算時，這筆錢先放進存錢筒，再加上預算沒花完的錢（超支就扣掉）。填 0 就是不計畫存。</p>
     <button type="button" class="btn" data-act="saveplan-save">儲存</button>`);
 }
 function setSavePlan(v){
@@ -2153,7 +2187,8 @@ const PIG = (() => {
   const bubble = document.createElement('div'); bubble.className = 'pg-say'; bubble.setAttribute('aria-hidden', 'true');
   const LINES = {ok:['還能吃頓好的！', '今天很穩喔', '錢錢存起來', '今天也加油！'], tight:['省一點點就好', '今天快用完囉', '晚餐簡單吃？'], over:['明天省一點就好', '沒關係啦', '慢慢補回來']};
   const any = a => a[Math.random() * a.length | 0];
-  const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : any(LINES[P.st] || LINES.ok);
+  const SAVE_LINES = {ok:['照這樣存得到！', '存錢中，讚！'], tight:['為了存錢，忍一下'], over:['想存的錢先撐住']};
+  const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : any((LINES[P.st] || LINES.ok).concat(D.savePlan > 0 ? SAVE_LINES[P.st] || [] : []));
   const roam = () => maxX() - minX() > 140;   // 小豬夠小、可以走整條進度條
   function placeBubble(){   // 跟在小豬旁邊：小豬在左半邊就放右邊，反之放左邊
     if (!bubble.classList.contains('side')) return;
@@ -2417,15 +2452,18 @@ app.addEventListener('click', ev => {
     case 'saveplan-save': {
       const raw = $('sp-a').value.trim(), v = Math.round(+raw);
       if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就填 0');
-      setSavePlan(v); save(); closeSheet(); render(); refreshSettings();
-      return toast(v > 0 ? `每月想存改成 NT$ ${fmt(v)}` : '不計畫存，只存預算省下的錢');
+      if (spPlan(v).level === 'no') return toast('想存太多了，日常會沒有錢可以花');
+      const p = applySavePlan(v); save(); closeSheet(); render(); refreshSettings();
+      return toast((v > 0 ? `每月想存改成 NT$ ${fmt(v)}` : '不計畫存了') + (p.budget != null ? `，月預算 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}` : ''));
     }
     case 'ask-sp-save': {
       const raw = $('ask-sp').value.trim(), v = Math.round(+raw);
       if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就按「先不要」');
-      setSavePlan(v); save(); render();
-      return toast(`每月想存 NT$ ${fmt(v)}，之後可以在設定裡改`);
+      const lv = spPlan(v).level; if (lv === 'no' || lv === 'bad') return savePlanSheet(v);   // 不合理：打開試算畫面讓他看清楚
+      const p = applySavePlan(v); save(); render();
+      return toast(`每月想存 NT$ ${fmt(v)}` + (p.budget != null ? `，月預算改成 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}` : '，之後可以在設定裡改'));
     }
+    case 'sp-sug': { const i = $('sp-a'); if (i) { i.value = d.v; $('sp-calc').innerHTML = spCalcHTML(+d.v); i.focus(); } return; }
     case 'ask-sp-skip': D.saveAsked = true; save(); render(); return toast('之後可以在存錢分頁或設定裡設');
     case 'pot-out-save': {
       const v = Math.round(+$('pt-a').value), note = $('pt-n').value.trim();
