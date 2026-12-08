@@ -561,6 +561,59 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .logrow span{display:block;font-size:12.5px;color:var(--muted)}
 .logrow b{font-variant-numeric:tabular-nums;color:var(--text)}
 .logrow b.neg{color:var(--bad)}
+.potsplit{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--surface-2);margin:2px 0 8px}
+.potsplit i{display:block;height:100%}
+.potlegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.potlegend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--k)}
+.potlegend b{color:var(--text);font-weight:500}
+.planrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:16px;background:var(--surface);color:var(--text);text-align:left;font-size:14.5px;box-shadow:0 0 0 1px var(--line) inset}
+.planrow span{flex:1;display:grid;gap:2px}
+.planrow small{font-size:12px;color:var(--muted)}
+.planrow b{font-size:15.5px}
+.planrow .chv{color:var(--muted)}
+.askcard{background:var(--primary-soft);border-radius:20px;padding:16px;margin:4px 0 8px;display:grid;gap:10px}
+.askcard h3{margin:0;font-size:16px;color:var(--primary-ink)}
+.askcard p{margin:0;font-size:13px;line-height:1.6;color:var(--text)}
+.askcard input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px;color:var(--text)}
+.askacts{display:flex;gap:12px;align-items:center}
+.logmon{font-size:12px;color:var(--muted);padding:12px 0 2px}
+.ptag{font-style:normal;display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:1px;background:var(--primary-soft);color:var(--primary-ink)}
+.ptag.sv{background:var(--ok-soft);color:var(--ok)}
+.ptag.ov{background:var(--bad-soft);color:var(--bad)}
+.ptag.wd{background:var(--surface-2);color:var(--muted)}
+.spcalc{background:var(--surface-2);border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.9}
+.spcalc div{display:flex;justify-content:space-between;gap:10px}
+.spcalc b{font-weight:500}
+.spcalc .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-weight:700}
+/* 明細：清單／月曆 */
+.listseg{display:flex;margin:4px 0 2px}
+.listseg button{flex:1}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 8px 8px}
+.calwk,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calwk{text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.cday{position:relative;min-height:50px;border:0;border-radius:10px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;color:var(--text);font:inherit}
+.cday .d{font-size:12px;line-height:1.2;color:var(--muted)}
+.cday .a{font-size:11.5px;margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.cday.ok{background:var(--ok-soft)} .cday.ok .a{color:var(--ok)}
+.cday.tight{background:var(--warn-soft)} .cday.tight .a{color:var(--warn)}
+.cday.over{background:var(--bad-soft)} .cday.over .a{color:var(--bad)}
+.cday.zero .a{color:var(--muted);font-weight:400}
+.cday:disabled{cursor:default}
+.cday:disabled .d{opacity:.5}
+.cday.today .d{background:var(--primary);color:var(--on-primary);border-radius:99px;padding:1px 6px}
+.cday.sel{box-shadow:0 0 0 2px var(--text) inset}
+.cday .mk{position:absolute;bottom:4px;display:flex;gap:3px}
+.cday .mk i{width:5px;height:5px;border-radius:50%;background:var(--c-slate)}
+.cday .mk i.inc{background:transparent;box-shadow:0 0 0 1.5px var(--c-salary) inset}
+.callg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);margin:8px 4px 0}
+.callg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--k)}
+.callg span.dt::before{width:6px;height:6px;border-radius:50%;vertical-align:1px}
+.callg span.dto::before{width:6px;height:6px;border-radius:50%;vertical-align:1px;background:transparent;box-shadow:0 0 0 1.5px var(--c-salary) inset}
+.calsel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 0 2px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.calsel b{color:var(--text);font-size:15px}
+.calsel em{font-style:normal;font-variant-numeric:tabular-nums}
+.calsel em.over{color:var(--bad)}
+.calover{background:var(--bad-soft);color:var(--text);border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.5;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1048,15 +1101,59 @@ function listHTML(){
   return `<div class="topbar"><h2>明細</h2>
     <div class="monthnav"><button type="button" class="iconbtn" data-act="m-prev" aria-label="上個月">${ico('back')}</button><b>${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月</b><button type="button" class="iconbtn" data-act="m-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div></div>
   <div class="pad">
+    <div class="seg listseg" role="group" aria-label="觀看方式"><button type="button" data-listmode="list" aria-pressed="${D.listMode !== 'cal'}">清單</button><button type="button" data-listmode="cal" aria-pressed="${D.listMode === 'cal'}">月曆</button></div>
     <div class="summary"><span>支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
-    <label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label>
+    ${D.listMode === 'cal' ? calHTML(y, m) : `<label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label>
     <div class="chips" role="group" aria-label="篩選">${[['all','全部'],['out','支出'],['in','收入'],['fixed','固定收支']].map(([v, l]) => `<button type="button" class="chip" data-listf="${v}" aria-pressed="${S.listF === v}">${l}</button>`).join('')}</div>
     ${days.length ? days.map(d => {
       const es = list.filter(e => e.date === d).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
       const dd = parseYmd(d), tot = sum(es.filter(e => e.type === 'out'));
       return `<div class="day"><div class="dayhead"><span>${dd.getMonth() + 1}/${dd.getDate()}（${WD[dd.getDay()]}）${d === t ? ' 今天' : ''}</span><span class="num">支出 NT$ ${fmt(tot)}</span></div>${es.map(e => rowHTML(e, true)).join('')}</div>`;
-    }).join('') : `<div class="empty">${q ? `找不到「${esc(q)}」的紀錄` : '這個月還沒有紀錄'}</div>`}
+    }).join('') : `<div class="empty">${q ? `找不到「${esc(q)}」的紀錄` : '這個月還沒有紀錄'}</div>`}`}
   </div>`;
+}
+/* 明細的月曆模式：每格是那天的日常花費（不含固定支出；分攤的照分攤後的金額），跟當天額度比顏色。
+   當天額度 =（這個月可以花，扣掉固定支出）÷ 用了幾天，跟首頁的起點一樣；不會隨超支變動，方便比較每一天。 */
+const kfmt = n => n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(Math.round(n));
+function calHTML(y, m){
+  const mk = monthKey(y, m), days = daysIn(y, m), n = new Date(), t = todayStr();
+  const lastDay = mk === curKey() ? n.getDate() : (mk > curKey() ? 0 : days);
+  const fd = monthFirstDay(y, m), allow = monthAllow(mk);
+  const carryHere = D.carry && D.carry.m === mk ? D.carry.a : 0;
+  const quota = allow == null ? null : (allow - monthFixedOut(y, m) - carryHere) / (days - fd + 1);
+  const es = D.entries.filter(e => e.date.startsWith(mk));
+  const spent = Array(days + 1).fill(0), mark = {};
+  es.forEach(e => {
+    const d = +e.date.slice(8);
+    if (e.type === 'in' || e.fixedId) { (mark[d] = mark[d] || new Set()).add(e.type === 'in' ? 'inc' : 'fx'); return; }
+    if (e.spread) { const k = days - d + 1; for (let i = d; i <= days; i++) spent[i] += e.a / k; }
+    else spent[d] += e.a;
+  });
+  const st = d => { const a = Math.round(spent[d]); if (!a) return 'zero'; if (quota == null || d < fd) return ''; return a > quota ? 'over' : a >= quota * 0.8 ? 'tight' : 'ok'; };
+  const word = {zero:'沒有花錢', ok:'沒超過額度', tight:'快用完額度', over:'超過額度', '':''};
+  // 選到哪一天：之前點過的；沒有的話，這個月選今天，以前的月份選最後一天有紀錄的
+  let sel = S.calDay && S.calDay.startsWith(mk) ? S.calDay : null;
+  if (!sel) { if (mk === curKey()) sel = t; else { const ds = es.map(e => e.date).sort(); sel = ds.length ? ds[ds.length - 1] : null; } }
+  const lead = new Date(y, m, 1).getDay();
+  let cells = '<span></span>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const ds = `${mk}-${pad(d)}`, past = d <= lastDay, s = past ? st(d) : '';
+    const mk2 = mark[d] ? `<span class="mk">${[...mark[d]].sort().map(k => `<i class="${k}"></i>`).join('')}</span>` : '';
+    const cls = ['cday', s, ds === t ? 'today' : '', ds === sel ? 'sel' : ''].filter(Boolean).join(' ');
+    const label = `${m + 1} 月 ${d} 日${past ? `，花了 ${fmt(spent[d])} 元${word[s] ? '，' + word[s] : ''}` : ''}${mark[d] ? (mark[d].has('fx') ? '，有固定支出' : '') + (mark[d].has('inc') ? '，有收入' : '') : ''}`;
+    cells += `<button type="button" class="${cls}" data-calday="${ds}" aria-label="${label}" aria-pressed="${ds === sel}" ${past ? '' : 'disabled'}><span class="d">${d}</span>${past ? `<span class="a">${kfmt(spent[d])}</span>` : ''}${mk2}</button>`;
+  }
+  let detail = '';
+  if (sel) {
+    const d = +sel.slice(8), dd = parseYmd(sel), a = Math.round(spent[d]), s = st(d);
+    const list = es.filter(e => e.date === sel).sort((p, q) => p.time.localeCompare(q.time) || p.createdAt - q.createdAt);
+    detail = `<div class="calsel"><b>${dd.getMonth() + 1}/${d}（${WD[dd.getDay()]}）${sel === t ? ' 今天' : ''}</b><em class="${s === 'over' ? 'over' : ''}">花了 ${fmt(a)}${quota != null && d >= fd ? ` ／ 額度 ${fmt(quota)}` : ''}</em></div>
+      ${s === 'over' ? `<div class="calover">這天超過 NT$ ${fmt(a - quota)}。${mk === curKey() ? '之後每天的額度會自動調低。' : ''}</div>` : ''}
+      <div class="day">${list.length ? list.map(e => rowHTML(e, true)).join('') : '<div class="empty">這天沒有紀錄</div>'}</div>`;
+  }
+  return `<div class="cal"><div class="calwk" aria-hidden="true">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="calgrid">${cells}</div>
+    <div class="callg" aria-hidden="true"><span style="--k:var(--ok-soft)">沒超過</span><span style="--k:var(--warn-soft)">快用完</span><span style="--k:var(--bad-soft)">超過</span><span class="dt" style="--k:var(--c-slate)">固定支出</span><span class="dto">收入</span></div></div>
+    ${detail}`;
 }
 function editSheet(id){
   const e = D.entries.find(x => x.id === id); if (!e) return;
@@ -1306,6 +1403,7 @@ function settings(){
     <div class="h3">錢</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="budget"><div>月預算</div><b>${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="saveplan"><div>每月想存</div><b>${D.savePlan == null ? '還沒設定' : 'NT$ ' + fmt(D.savePlan)}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="fixed-page"><div>固定收支</div><b>${D.fixed.length ? `${D.fixed.length} 筆 · 每月 NT$ ${fmt(fm)}` : '還沒有'}</b>${chev()}</button>
     </div>
     <div class="h3">分類與項目</div>
@@ -1407,6 +1505,8 @@ function helpPage(){
     <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
     <section><h3>收入</h3><p>收入不影響今天還能花，只會出現在明細的合計。</p></section>
+    <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
+    <section><h3>明細的月曆</h3><p>每一格是那天的日常花費（不含固定支出，分攤的那筆照分攤後的金額算），跟當天額度比：綠色是沒超過，琥珀色是用到八成以上，紅色是超過。當天額度 = 這個月可以花 ÷ 這個月的天數。小圓點代表那天有固定支出或收入。</p></section>
   </div>`);
 }
 function exportCSV(){
@@ -1422,32 +1522,55 @@ function exportCSV(){
 function applyTheme(){ const r = document.documentElement; if (D.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', D.theme); }
 
 /* ===== 存錢筒與存錢目標（第二版）=====
-   每個月初結算上一個月：本月可花 − 實際花掉。省下的存進存錢筒；超支先從存錢筒扣，不夠的從下個月預算扣。
-   開始使用的那個月只用了一部分，不結算，從下個月起算。 */
+   每個月初結算上一個月：
+     存錢筒 ＋ 每月想存（計畫存的錢）＋（這個月可以花 − 實際花掉）
+   預算沒花完就多存；超支就扣掉（先扣這個月計畫存的，再扣存錢筒原本的），還不夠的從下個月預算扣。
+   開始使用的那個月也結算：預算照用了幾天按比例算（跟首頁同一套），計畫存的錢放全額。
+   每月預算、每月想存都會另外記下當月的金額，以後改金額不影響過去月份的結算。 */
 const nextKey = k => { const [y, m] = k.split('-').map(Number); return m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`; };
 const curKey = () => { const n = new Date(); return monthKey(n.getFullYear(), n.getMonth()); };
 const potBalance = () => sum(D.pot || []);
 const monthBudget = k => (D.budgetLog && D.budgetLog[k] != null) ? D.budgetLog[k] : D.budget;
+const monthSavePlan = k => (D.savePlanLog && D.savePlanLog[k] != null) ? D.savePlanLog[k] : (D.savePlan || 0);
 const monthSpent = k => sum(D.entries.filter(e => e.type === 'out' && e.date.startsWith(k)));
+const monthLabel = k => { const [y, m] = k.split('-').map(Number); return y === new Date().getFullYear() ? `${m} 月` : `${y} 年 ${m} 月`; };
+// 存錢筒的一筆屬於哪個月：結算的看 m（舊資料從編號 settle-2026-12 讀），拿出來的看日期
+const potMonth = p => p.m || (/^(settle|plan)-\d{4}-\d{2}$/.test(p.id) ? p.id.slice(p.id.indexOf('-') + 1) : String(p.date || '').slice(0, 7));
+// 開始使用的那天在這個月的第幾天（不是這個月開始的就是 1 號）
+function monthFirstDay(y, m){
+  const s = D.startDate ? parseYmd(D.startDate) : null;
+  return s && s.getFullYear() === y && s.getMonth() === m ? s.getDate() : 1;
+}
+// 這個月預算可以花多少（含固定支出）；月中才開始用的那個月，固定支出以外的部分照天數比例
+function monthAllow(k){
+  const [y, mo] = k.split('-').map(Number), m = mo - 1, days = daysIn(y, m), b = monthBudget(k), fd = monthFirstDay(y, m);
+  if (b == null) return null;
+  if (fd === 1) return b;
+  const fx = monthFixedOut(y, m);
+  return fx + (b - fx) * (days - fd + 1) / days;
+}
 function settleMonth(k){
-  if (D.carry && D.carry.m <= k) D.carry = null;   // 上個月留下的扣款，已經在那個月的預算扣過了
-  const left = Math.round(monthBudget(k) - monthSpent(k)), r = {k, left, used:0, carry:0};
+  const carryHere = D.carry && D.carry.m === k ? D.carry.a : 0;   // 上上個月超支留下、已經從這個月預算扣掉的
+  if (D.carry && D.carry.m <= k) D.carry = null;
+  const plan = Math.max(0, Math.round(monthSavePlan(k)));
+  const left = Math.round(monthAllow(k) - carryHere - monthSpent(k)), mo = +k.slice(5);
+  const r = {k, plan, left, used:0, carry:0};
   D.pot = D.pot || [];
-  const mo = +k.slice(5);
-  if (left > 0) D.pot.push({id:'settle-' + k, date:todayStr(), a:left, kind:'settle', note:`${mo} 月省下`});
+  if (plan > 0) D.pot.push({id:'plan-' + k, m:k, date:todayStr(), a:plan, kind:'plan', note:`${mo} 月計畫存下`});
+  if (left > 0) D.pot.push({id:'settle-' + k, m:k, date:todayStr(), a:left, kind:'settle', note:`${mo} 月預算沒花完`});
   else if (left < 0) {
     const deficit = -left, use = Math.min(Math.max(potBalance(), 0), deficit);
-    if (use > 0) D.pot.push({id:'settle-' + k, date:todayStr(), a:-use, kind:'settle', note:`${mo} 月超支，從存錢筒扣`});
+    if (use > 0) D.pot.push({id:'settle-' + k, m:k, date:todayStr(), a:-use, kind:'settle', note:`${mo} 月預算超過`});
     r.used = use; r.carry = deficit - use;
     if (r.carry > 0) D.carry = {m:nextKey(k), a:r.carry};
   }
   return r;
 }
-// 補上還沒結算的月份（好幾個月沒開也會一次補完）
+// 補上還沒結算的月份（好幾個月沒開也會一次補完）；開始使用的那個月也算
 function settlePending(){
   const cur = curKey(), out = [];
   if (!D.startMonth) D.startMonth = cur;
-  for (let m = nextKey(D.settled || D.startMonth); m < cur; m = nextKey(m)) {
+  for (let m = D.settled ? nextKey(D.settled) : D.startMonth; m < cur; m = nextKey(m)) {
     if (monthBudget(m) != null) out.push(settleMonth(m));
     D.settled = m;
   }
@@ -1455,37 +1578,90 @@ function settlePending(){
 }
 const settleLine = r => {
   const mo = `${+r.k.slice(5)} 月`;
-  if (r.left > 0) return `${mo}省下 NT$ ${fmt(r.left)}，已存進存錢筒`;
-  if (r.left === 0) return `${mo}剛好花完`;
-  if (r.used >= -r.left) return `${mo}超支 NT$ ${fmt(-r.left)}，已從存錢筒扣`;
-  return `${mo}超支 NT$ ${fmt(-r.left)}，存錢筒不夠，剩下 NT$ ${fmt(r.carry)} 從下個月預算扣`;
+  if (r.carry > 0) return `${mo}超支 NT$ ${fmt(-r.left)}，存錢筒不夠，剩下 NT$ ${fmt(r.carry)} 從下個月預算扣`;
+  if (!r.plan) {
+    if (r.left > 0) return `${mo}省下 NT$ ${fmt(r.left)}，已存進存錢筒`;
+    if (r.left === 0) return `${mo}剛好花完`;
+    return `${mo}超支 NT$ ${fmt(-r.left)}，已從存錢筒扣`;
+  }
+  const net = r.plan + r.left;
+  if (net < 0) return `${mo}預算超過 NT$ ${fmt(-r.left)}，扣掉計畫存的 ${fmt(r.plan)}，存錢筒少了 NT$ ${fmt(-net)}`;
+  const how = r.left > 0 ? `計畫存 ${fmt(r.plan)} ＋ 預算省下 ${fmt(r.left)}` : r.left < 0 ? `計畫存 ${fmt(r.plan)} − 預算超過 ${fmt(-r.left)}` : `計畫存 ${fmt(r.plan)}`;
+  return `${mo}存下 NT$ ${fmt(net)}，已放進存錢筒（${how}）`;
 };
-// 平均每個月存下多少（最近 3 個結算的月份）
-const avgSaved = () => { const s = (D.pot || []).filter(p => p.kind === 'settle').slice(-3); return s.length ? sum(s) / s.length : null; };
+// 平均每個月存下多少：最近 3 個結算的月份（計畫存的＋省下或超支的）
+function avgSaved(){
+  const by = {};
+  (D.pot || []).forEach(p => { if (p.kind === 'settle' || p.kind === 'plan') { const k = potMonth(p); by[k] = (by[k] || 0) + p.a; } });
+  const v = Object.keys(by).sort().slice(-3).map(k => by[k]);
+  return v.length ? v.reduce((t, x) => t + x, 0) / v.length : null;
+}
 // 目標依建立順序吃存錢筒：前面的目標先滿，剩下的給後面的
 const goalRows = () => { let rem = potBalance(); return (D.goals || []).map(g => { const got = Math.max(0, Math.min(g.target, rem)); rem -= got; return {...g, got}; }); };
 function goalETA(g){
-  const need = g.target - g.got, avg = avgSaved();
+  const need = g.target - g.got;
   if (need <= 0) return '已達成';
+  // 還沒結算過的話，先用「每月想存」估
+  let avg = avgSaved(), how = '照最近的存法';
+  if (avg == null && D.savePlan > 0) { avg = D.savePlan; how = '照每月想存的錢'; }
   if (!(avg > 0)) return '還沒有足夠的紀錄，估不出時間';
   const n = new Date(), d = new Date(n.getFullYear(), n.getMonth() + Math.ceil(need / avg), 1);
-  return `照最近的存法，約 ${d.getFullYear()} 年 ${d.getMonth() + 1} 月達成`;
+  return `${how}，約 ${d.getFullYear()} 年 ${d.getMonth() + 1} 月達成`;
 }
+const POT_TAG = p => p.kind === 'plan' ? ['計畫', ''] : p.kind === 'withdraw' ? ['拿出', 'wd'] : p.a < 0 ? ['超支', 'ov'] : ['省下', 'sv'];
 function saveHTML(){
-  const bal = potBalance();
+  const pot = D.pot || [], bal = potBalance();
+  const planSum = sum(pot.filter(p => p.kind === 'plan')), settleSum = sum(pot.filter(p => p.kind === 'settle'));
+  // 大數字下面分兩色：計畫存的、預算省下或超支的（有計畫存的錢才顯示）
+  let split = '';
+  if (planSum > 0) {
+    const tot = planSum + Math.abs(settleSum), wp = Math.round(planSum / tot * 100);
+    split = `<div class="potsplit" aria-hidden="true"><i style="width:${wp}%;background:var(--primary)"></i><i style="width:${100 - wp}%;background:${settleSum < 0 ? 'var(--bad)' : 'var(--ok)'}"></i></div>
+      <div class="potlegend"><span style="--k:var(--primary)">計畫存的 <b class="num">${fmt(planSum)}</b></span>${settleSum ? `<span style="--k:${settleSum < 0 ? 'var(--bad)' : 'var(--ok)'}">預算${settleSum < 0 ? '超支' : '省下'} <b class="num">${settleSum < 0 ? '−' : ''}${fmt(Math.abs(settleSum))}</b></span>` : ''}</div>`;
+  }
+  const ask = D.savePlan == null && !D.saveAsked ? `<div class="askcard">
+      <h3>每個月想存多少？</h3>
+      <p>填了以後，每個月結算時會把這筆錢一起放進存錢筒，存錢筒就是你總共存了多少。之後可以在設定裡改。</p>
+      <input id="ask-sp" type="number" inputmode="numeric" min="0" placeholder="例如 10000" aria-label="每個月想存的錢">
+      <div class="askacts"><button type="button" class="btn" data-act="ask-sp-save">儲存</button><button type="button" class="linkbtn" data-act="ask-sp-skip">先不要</button></div>
+    </div>` : '';
   const goals = goalRows().map(g => { const p = Math.min(100, Math.round(g.got / g.target * 100));
     return `<button type="button" class="goal" data-goal="${g.id}"><span class="goalt"><b>${esc(g.name)}</b><span>${fmt(g.got)} ／ ${fmt(g.target)}</span></span><span class="gbar" role="img" aria-label="${esc(g.name)}完成 ${p}%"><i style="width:${p}%"></i></span><span>${goalETA(g)}</span></button>`; }).join('')
     || '<p class="note-p">還沒有目標。例如「日本旅行 30,000」，首頁和這裡都會看到進度。</p>';
-  const log = [...(D.pot || [])].reverse().map(p => `<div class="logrow"><div>${esc(p.note)}${p.date ? `<span>${md(p.date)}</span>` : ''}</div><b class="${p.a < 0 ? 'neg' : ''}">${p.a < 0 ? '−' : '+'} ${fmt(Math.abs(p.a))}</b></div>`).join('')
+  // 紀錄依月份分組，新的在上面
+  const groups = [];
+  [...pot].reverse().forEach(p => { const k = potMonth(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = {k, rows:[]}); g.rows.push(p); });
+  groups.sort((a, b) => b.k.localeCompare(a.k));
+  const ord = p => p.kind === 'plan' ? 0 : p.kind === 'settle' ? 1 : 2;   // 同一個月：計畫存的、結算的在前，拿出來的照新到舊
+  groups.forEach(g => g.rows.sort((a, b) => ord(a) - ord(b)));
+  const log = groups.map(g => `<div class="logmon">${monthLabel(g.k)}</div>` + g.rows.map(p => { const [t, c] = POT_TAG(p);
+    return `<div class="logrow"><div><i class="ptag ${c}">${t}</i>${esc(p.note)}${p.kind === 'withdraw' && p.date ? `<span>${md(p.date)}</span>` : ''}</div><b class="${p.a < 0 ? 'neg' : ''}">${p.a < 0 ? '−' : '+'} ${fmt(Math.abs(p.a))}</b></div>`; }).join('')).join('')
     || '<p class="note-p">還沒有紀錄。每個月初會自動結算上個月。</p>';
   return `<div class="pad savepage">
+    ${ask}
     <div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
+      ${split}
       <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
-      <button type="button" class="btn ghost" data-act="pot-out">拿出來用</button></div>
+      <button type="button" class="btn ghost" data-act="pot-out">拿出來用</button>
+      <button type="button" class="planrow" data-act="saveplan"><span>每月想存<small>每個月結算時先放進存錢筒</small></span><b class="num">${D.savePlan == null ? '還沒設定' : 'NT$ ' + fmt(D.savePlan)}</b>${chev()}</button></div>
     <h3 class="sect">存錢目標</h3><div class="panel">${goals}</div>
     <div class="acts-row"><button type="button" class="btn ghost" data-act="goal-new">新增目標</button></div>
     <h3 class="sect">存錢紀錄</h3><div class="panel">${log}</div>
   </div>`;
+}
+const spCalcHTML = v => `<div><span>每月想存</span><b class="num">NT$ ${fmt(v)}</b></div>
+  <div><span>月預算（包含固定支出）</span><b class="num">${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b></div>
+  <div class="tot"><span>每月收入至少要有</span><b class="num">NT$ ${fmt(v + (D.budget || 0))}</b></div>`;
+function savePlanSheet(){
+  openSheet(`${head('每月想存')}
+    <label class="field">每個月想存下來的錢<input id="sp-a" type="number" inputmode="numeric" min="0" value="${D.savePlan ?? ''}"></label>
+    <div class="spcalc" id="sp-calc">${spCalcHTML(D.savePlan || 0)}</div>
+    <p class="note-p">每個月結算時，這筆錢會先放進存錢筒，再加上預算沒花完的錢（超支就扣掉）。想多存一點的話，記得把月預算也調低。填 0 就是不計畫存，只存預算省下的錢。</p>
+    <button type="button" class="btn" data-act="saveplan-save">儲存</button>`);
+}
+function setSavePlan(v){
+  D.savePlan = v; D.saveAsked = true;
+  D.savePlanLog = {...(D.savePlanLog || {}), [curKey()]: v};
 }
 function potSheet(){
   openSheet(`${head('拿出來用')}
@@ -1560,7 +1736,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -2017,6 +2193,8 @@ app.addEventListener('click', ev => {
   const d = t.dataset;
   if (d.tab) { S.tab = d.tab; closeFull(); return render({resetScroll:true}); }
   if (d.goal) return goalSheet(d.goal);
+  if (d.listmode) { D.listMode = d.listmode; saveLocal(); return render(); }
+  if (d.calday) { S.calDay = d.calday; return render(); }
   if (d.key) return pressKey(d.key);
   if (d.pick) return openEntry('out', d.pick);
   if (d.incat) { S.entry.cat = d.incat; renderEntry(); if (S.entry.type === 'out') dimRing(S.entry.cat); return; }
@@ -2104,6 +2282,20 @@ app.addEventListener('click', ev => {
     }
     case 'budget': return budgetSheet();
     case 'pot-out': return potSheet();
+    case 'saveplan': return savePlanSheet();
+    case 'saveplan-save': {
+      const raw = $('sp-a').value.trim(), v = Math.round(+raw);
+      if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就填 0');
+      setSavePlan(v); save(); closeSheet(); render(); refreshSettings();
+      return toast(v > 0 ? `每月想存改成 NT$ ${fmt(v)}` : '不計畫存，只存預算省下的錢');
+    }
+    case 'ask-sp-save': {
+      const raw = $('ask-sp').value.trim(), v = Math.round(+raw);
+      if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就按「先不要」');
+      setSavePlan(v); save(); render();
+      return toast(`每月想存 NT$ ${fmt(v)}，之後可以在設定裡改`);
+    }
+    case 'ask-sp-skip': D.saveAsked = true; save(); render(); return toast('之後可以在存錢分頁或設定裡設');
     case 'pot-out-save': {
       const v = Math.round(+$('pt-a').value), note = $('pt-n').value.trim();
       if (!(v > 0)) return toast('請輸入金額');
@@ -2182,6 +2374,8 @@ app.addEventListener('click', ev => {
     case 'ob-finish': {
       obCapture(); const fm = monthlyFixedOut();
       if (!(S.ob.budget > fm)) return toast(`月預算要比每月固定支出 NT$ ${fmt(fm)} 多，才有錢可以花`);
+      // 第一次使用時填的「每個月想存下來的錢」留下來，每月結算放進存錢筒
+      if (S.ob.savings > 0) setSavePlan(S.ob.savings); else D.saveAsked = true;
       const added = finishSetup(S.ob.budget), k = calc();
       return toast(added.length ? `設定好了，今天到期的「${added[0].n}」已自動記下` : `設定好了，今天可以花 NT$ ${fmt(Math.max(k.left, 0))}`);
     }
@@ -2199,6 +2393,7 @@ function onInput(e){
     E.adding = false; renderEntry(true);
   }
   if (e.target.id === 'ob-budget' && $('ob-spend')) $('ob-spend').textContent = fmt(Math.max((Math.round(+e.target.value) || 0) - monthlyFixedOut(), 0));
+  if (e.target.id === 'sp-a' && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(Math.max(Math.round(+e.target.value) || 0, 0));
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
@@ -2237,6 +2432,7 @@ load(); loadSync(); applyTheme();
 const added0 = runFixed();
 // 每個月的預算先記下來，之後結算上個月才用得到當時的預算
 if (D.budget != null) D.budgetLog = {...(D.budgetLog || {}), [curKey()]: (D.budgetLog || {})[curKey()] ?? D.budget};
+if (D.savePlan != null) D.savePlanLog = {...(D.savePlanLog || {}), [curKey()]: (D.savePlanLog || {})[curKey()] ?? D.savePlan};
 const settled0 = D.setupDone ? settlePending() : [];
 if (settled0.length) save();
 render();
