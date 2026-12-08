@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>咚咚豬</title>
 <meta name="description" content="每天告訴你今天還能花多少的記帳 App">
 <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
@@ -60,7 +60,7 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--page);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
+html{touch-action:manipulation}button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 input{caret-color:var(--primary)}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
@@ -2688,6 +2688,240 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(() => {});
 }
+</script>
+<script>
+/* ===== 全頁動態（設計稿：設計稿/全頁動畫/）=====
+   做法：不改原本的畫面程式，包住 render()、saveEntry()，畫面重畫前先記下舊狀態，重畫後從舊狀態動到新狀態。
+   規則：每個動畫 0.3～0.65 秒、不擋操作；手機開「減少動態效果」就全部不播。 */
+(() => {
+const RMQ = matchMedia('(prefers-reduced-motion: reduce)'), rm = () => RMQ.matches;
+const EZ = 'cubic-bezier(.16,1,.3,1)', wait = ms => new Promise(r => setTimeout(r, ms));
+const COIN = '<svg viewBox="-50 -50 100 100"><circle r="46" fill="#F2B544"/><circle r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M-24 -17 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></svg>';
+const POT_PIG = `<svg viewBox="40 -60 440 520" aria-hidden="true"><g class="pp-body"><rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/><path d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/><ellipse cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/><path d="M296 204 l34 -58 l30 74z" fill="#E995A9"/><ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="324" cy="268" rx="13" ry="17" fill="#4A2E0E"/><circle cx="328" cy="261" r="5" fill="#fff"/><ellipse cx="318" cy="322" rx="22" ry="12" fill="#F08A8A" opacity=".7"/><rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/></g></svg>`;
+const STAR = '<svg viewBox="-10 -10 20 20" fill="#F2B544"><path d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10Z"/></svg>';
+
+// 特效層：蓋在整個畫面上、不擋點擊
+const fx = document.createElement('div'); fx.id = 'fxlayer';
+fx.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9000;overflow:hidden';
+document.body.appendChild(fx);
+const st = document.createElement('style');
+st.textContent = `.potbox{position:relative}.potpig{position:absolute;right:4px;top:2px;width:84px;height:99px;pointer-events:none}.potpig svg{width:100%;height:100%;overflow:visible}
+.potpig .pp-body{transform-box:fill-box;transform-origin:50% 100%}.fxstar{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px}
+.gbar{position:relative;overflow:visible}.logrow.flash{animation:fxFlash 1.6s ease-out}@keyframes fxFlash{0%,30%{background:var(--primary-soft)}100%{background:transparent}}`;
+document.head.appendChild(st);
+
+const fmtN = n => Math.round(n).toLocaleString('en-US');
+function countText(node, from, to, ms = 650, pre = ''){   // node：文字節點或元素
+  if (rm() || from === to) return;
+  const t0 = performance.now(), set = v => { if (node.nodeType === 3) node.nodeValue = pre + fmtN(v); else node.textContent = pre + fmtN(v); };
+  const f = now => { const p = Math.min(1, (now - t0) / ms), k = 1 - Math.pow(1 - p, 3); set(from + (to - from) * k); if (p < 1) requestAnimationFrame(f); };
+  set(from); requestAnimationFrame(f);
+}
+const pop = (el, s = 1.12, ms = 360) => el && el.animate([{transform:'scale(1)'}, {transform:`scale(${s})`, offset:.45}, {transform:'scale(1)'}], {duration:ms, easing:'ease-out'});
+function star(x, y, delay = 0){
+  const s = document.createElement('div'); s.className = 'fxstar'; s.innerHTML = STAR; s.style.left = x + 'px'; s.style.top = y + 'px'; fx.appendChild(s);
+  s.animate([{opacity:0, transform:'scale(.2) rotate(0)'}, {opacity:1, transform:'scale(1.25) rotate(40deg)', offset:.5}, {opacity:0, transform:'scale(.6) rotate(90deg)'}], {duration:700, delay, fill:'both'}).onfinish = () => s.remove();
+}
+function flyCoin(from, to, {ms = 560, lift = 90, size = 22, delay = 0} = {}){   // 從 from 畫弧線飛到 to（畫面座標）
+  return new Promise(res => {
+    const c = document.createElement('div'); c.innerHTML = COIN;
+    c.style.cssText = `position:absolute;left:0;top:0;width:${size}px;height:${size}px;opacity:0`; fx.appendChild(c);
+    const k = [0, .25, .5, .75, 1].map(p => { const x = from.x + (to.x - from.x) * p - size / 2, y = from.y + (to.y - from.y) * p - Math.sin(p * Math.PI) * lift - size / 2;
+      return {transform:`translate(${x}px,${y}px) rotate(${p * 540}deg) scale(${1 - p * .25})`, opacity:p === 1 ? .9 : 1, offset:p}; });
+    const a = c.animate(k, {duration:ms, delay, easing:'cubic-bezier(.4,0,.6,1)', fill:'both'});
+    a.onfinish = () => { c.remove(); res(); };
+  });
+}
+const center = el => { const r = el.getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top + r.height / 2, r}; };
+
+/* ---------- 重畫前後 ---------- */
+let lastTab = null, lastMonth = null, lastMode = null, lastCalDay = null, coinPending = null;
+function snapshot(){
+  const s = {tab:S.tab};
+  const v = views[S.tab]; if (!v) return s;
+  if (S.tab === 'today') {
+    s.circles = {}; v.querySelectorAll('.ring circle[data-c]').forEach((c, i) => { s.circles[c.dataset.c + (c.style.strokeOpacity ? '|f' : '')] = {da:c.style.strokeDasharray, of:c.style.strokeDashoffset}; });
+    const h = v.querySelector('.hero'); if (h) { s.st = (h.className.match(/st-(\w+)/) || [])[1]; const b = h.querySelector('.bar i'); if (b) { s.barW = b.style.width; s.barC = getComputedStyle(b).backgroundColor; } const p = h.querySelector('.pill'); if (p) { s.pillBg = getComputedStyle(p).backgroundColor; s.pillC = getComputedStyle(p).color; } }
+    s.total = (v.querySelector('.ringtxt b') || {}).textContent;
+  }
+  if (S.tab === 'list') { s.dayTot = {}; v.querySelectorAll('.day').forEach(d => { const h = d.querySelector('.dayhead span.num'); const r = d.querySelector('[data-entry]'); if (h && r) { const e = D.entries.find(x => x.id === r.dataset.entry); if (e) s.dayTot[e.date] = +h.textContent.replace(/[^\d]/g, ''); } }); }
+  if (S.tab === 'save') s.bal = potBalance();
+  return s;
+}
+const _render = render;
+render = function(opts = {}){
+  const before = snapshot();
+  _render(opts);
+  try { after(before, opts); } catch (e) { console.warn('動態', e); }
+};
+function after(b, opts){
+  const tabChanged = S.tab !== lastTab, v = views[S.tab];
+  const monthKey2 = S.listY * 12 + S.listM, monthDir = lastMonth == null ? 0 : Math.sign(monthKey2 - lastMonth);
+  const modeChanged = lastMode != null && lastMode !== D.listMode, calChanged = lastCalDay !== S.calDay;
+  lastTab = S.tab;
+  if (rm()) { lastMonth = monthKey2; lastMode = D.listMode; lastCalDay = S.calDay; return; }
+  if (S.tab === 'today') todayAfter(v, b, tabChanged);
+  if (S.tab === 'list') listAfter(v, b, {tabChanged, monthDir, modeChanged, calChanged});
+  if (S.tab === 'save') saveAfter(v, b, tabChanged);
+  if (tabChanged) tabPop();
+  lastMonth = monthKey2; lastMode = D.listMode; lastCalDay = S.calDay;
+}
+
+/* ---------- 首頁 ---------- */
+function todayAfter(v, b, tabChanged){
+  const ring = v.querySelector('.ring'), C = 2 * Math.PI * 52;
+  const circles = [...v.querySelectorAll('.ring circle[data-c]')];
+  if (tabChanged || !b.circles) {   // 圓環從 0 畫一圈畫滿；中間總額從 0 跑上去
+    circles.forEach((c, i) => c.animate([{strokeDasharray:`0 ${C}`}, {strokeDasharray:c.style.strokeDasharray}], {duration:650, delay:120 + i * 70, easing:EZ, fill:'backwards'}));
+    const t = v.querySelector('.ringtxt b'); if (t) countText(t, 0, +t.textContent.replace(/[^\d]/g, ''), 700);
+  } else {   // 圓環從舊的長度長到新的（記完一筆時等銅板飛到才長）
+    const delay = coinPending ? 430 : 0;
+    circles.forEach(c => { const o = b.circles[c.dataset.c + (c.style.strokeOpacity ? '|f' : '')];
+      c.animate([{strokeDasharray:o ? o.da : `0 ${C}`, strokeDashoffset:o ? o.of : c.style.strokeDashoffset}, {strokeDasharray:c.style.strokeDasharray, strokeDashoffset:c.style.strokeDashoffset}], {duration:600, delay, easing:EZ, fill:'backwards'}); });
+    const t = v.querySelector('.ringtxt b'); if (t && b.total && b.total !== t.textContent) setTimeout(() => countText(t, +b.total.replace(/[^\d]/g, ''), +t.textContent.replace(/[^\d]/g, ''), 600), delay);
+  }
+  // 狀態換了（充裕／偏緊／超支）：標籤翻一下換色，進度條顏色慢慢變；進度條從舊的長度長過去
+  const h = v.querySelector('.hero'); if (!h) return;
+  const bar = h.querySelector('.bar i'), pill = h.querySelector('.pill'), stNow = (h.className.match(/st-(\w+)/) || [])[1];
+  if (bar && b.barW != null && !tabChanged) bar.animate([{width:b.barW, backgroundColor:b.barC}, {width:bar.style.width, backgroundColor:getComputedStyle(bar).backgroundColor}], {duration:600, delay:coinPending ? 300 : 0, easing:EZ, fill:'backwards'});
+  if (bar && tabChanged) bar.animate([{width:'0%'}, {width:bar.style.width}], {duration:600, delay:150, easing:EZ, fill:'backwards'});
+  if (pill && b.st && stNow !== b.st && !tabChanged) {
+    pill.style.display = 'inline-block';
+    pill.animate([{transform:'rotateX(0)', backgroundColor:b.pillBg, color:b.pillC}, {transform:'rotateX(90deg)', backgroundColor:b.pillBg, color:b.pillC, offset:.45}, {transform:'rotateX(90deg)', offset:.5}, {transform:'rotateX(0)'}], {duration:560, delay:350, easing:'ease-in-out', fill:'backwards'});
+  }
+}
+// 記完一筆：銅板從記帳面板飛進那個分類，分類圖示彈一下，圓環那一格長一點
+const _saveEntry = saveEntry;
+saveEntry = function(){
+  const E = S.entry; if (!E || !(+E.amount > 0)) return _saveEntry();
+  const amt = sheet.querySelector('.amt'), from = amt ? center(amt) : {x:innerWidth / 2, y:innerHeight * .6}, cat = E.cat, type = E.type;
+  coinPending = type === 'out' && S.tab === 'today' && !rm() ? {cat, from} : null;
+  _saveEntry();
+  const cp = coinPending; coinPending = null;
+  if (!cp) return;
+  const v = views.today, dot = v.querySelector(`[data-pick="${cp.cat}"] .dot`) || v.querySelector('.ringwrap .center');
+  if (!dot) return;
+  const to = center(dot);
+  flyCoin(cp.from, to, {ms:520, lift:110}).then(() => {
+    pop(dot, 1.22, 380);
+    const seg = v.querySelector(`.ring circle[data-c="${cp.cat}"]`) || v.querySelector('.ring circle[data-c="_rest"]');
+    if (seg) seg.animate([{strokeWidth:15}, {strokeWidth:20, offset:.4}, {strokeWidth:15}], {duration:420, easing:'ease-out'});
+  });
+};
+
+/* ---------- 明細 ---------- */
+function listAfter(v, b, {tabChanged, monthDir, modeChanged, calChanged}){
+  const pad = v.querySelector('.pad');
+  if (monthDir && !tabChanged) {   // 換月份：整頁跟著箭頭方向滑
+    pad.animate([{transform:`translateX(${monthDir * 46}px)`, opacity:0}, {transform:'none', opacity:1}], {duration:360, easing:EZ});
+    return;
+  }
+  if (D.listMode === 'cal') {
+    if (tabChanged || modeChanged) {   // 月曆：日期格從左上到右下像波浪一樣出現；超支的日子閃一下就停
+      const cells = [...v.querySelectorAll('.calgrid > *')];
+      cells.forEach((c, i) => { const row = Math.floor(i / 7), col = i % 7;
+        c.animate([{opacity:0, transform:'scale(.82)'}, {opacity:1, transform:'none'}], {duration:340, delay:(row + col) * 26, easing:EZ, fill:'backwards'}); });
+      const last = (Math.floor(cells.length / 7) + 6) * 26 + 340;
+      v.querySelectorAll('.cday.over').forEach(c => c.animate([{boxShadow:'0 0 0 0 rgba(194,38,29,0)'}, {boxShadow:'0 0 0 3px rgba(194,38,29,.35)', offset:.4}, {boxShadow:'0 0 0 0 rgba(194,38,29,0)'}], {duration:700, delay:last}));
+      const det = v.querySelector('.calsel'); if (det) [det, ...siblingsAfter(det)].forEach((e, i) => e.animate([{opacity:0, transform:'translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:320, delay:last - 200 + i * 50, easing:EZ, fill:'backwards'}));
+    } else if (calChanged) {   // 點某一天：那格彈一下，下面那天的明細從上面展開
+      pop(v.querySelector('.cday.sel'), 1.1, 320);
+      const det = v.querySelector('.calsel');
+      if (det) [det, ...siblingsAfter(det)].forEach((e, i) => e.animate([{opacity:0, transform:'translateY(-10px)', clipPath:'inset(0 0 100% 0)'}, {opacity:1, transform:'none', clipPath:'inset(0 0 0 0)'}], {duration:360, delay:i * 60, easing:EZ, fill:'backwards'}));
+    }
+    return;
+  }
+  if (tabChanged || modeChanged) {   // 清單：每天那一組依序浮上來（只有剛切過來時）
+    [...v.querySelectorAll('.day')].slice(0, 8).forEach((d, i) => d.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], {duration:380, delay:60 + i * 60, easing:EZ, fill:'backwards'}));
+  }
+  // 刪掉一筆後：那天的合計數字滾到新的
+  if (b.dayTot && delInfo) {
+    v.querySelectorAll('.day').forEach(d => { const r = d.querySelector('[data-entry]'), h = d.querySelector('.dayhead span.num'); if (!r || !h) return;
+      const e = D.entries.find(x => x.id === r.dataset.entry); if (e && e.date === delInfo.date && b.dayTot[e.date] != null) countText(h.firstChild, b.dayTot[e.date], +h.textContent.replace(/[^\d]/g, ''), 500, '支出 NT$ '); });
+    delInfo = null;
+  }
+}
+const siblingsAfter = el => { const out = []; let n = el.nextElementSibling; while (n) { out.push(n); n = n.nextElementSibling; } return out; };
+// 刪掉一筆：那一行往左滑走、收起來，下面的往上補
+let delInfo = null, delPass = false;
+document.addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-act="edit-del"]'); if (!btn || delPass || rm()) return;
+  const e = D.entries.find(x => x.id === S.editId); if (!e) return;
+  const row = document.querySelector(`#v-${S.tab} [data-entry="${e.id}"]`); if (!row) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  closeSheet(); delInfo = {date:e.date};
+  const h = row.offsetHeight;
+  row.style.overflow = 'hidden';
+  row.animate([{transform:'none', opacity:1}, {transform:'translateX(-100%)', opacity:0}], {duration:260, delay:180, easing:'ease-in', fill:'forwards'});
+  row.animate([{height:h + 'px', paddingTop:getComputedStyle(row).paddingTop, paddingBottom:getComputedStyle(row).paddingBottom}, {height:'0px', paddingTop:'0px', paddingBottom:'0px'}], {duration:240, delay:440, easing:EZ, fill:'forwards'})
+    .onfinish = () => { S.editId = e.id; delPass = true; btn.click(); delPass = false; };
+}, true);
+
+/* ---------- 存錢 ---------- */
+function potPig(v){
+  const box = v.querySelector('.potbox'); if (!box) return null;
+  let p = box.querySelector('.potpig'); if (!p) { p = document.createElement('div'); p.className = 'potpig'; p.innerHTML = POT_PIG; box.appendChild(p); }
+  return p;
+}
+const wobble = p => p && p.querySelector('.pp-body').animate([{transform:'none'}, {transform:'rotate(-6deg)', offset:.25}, {transform:'rotate(5deg)', offset:.55}, {transform:'rotate(-2deg)', offset:.8}, {transform:'none'}], {duration:620, easing:'ease-in-out'});
+const squash = p => p && p.querySelector('.pp-body').animate([{transform:'none'}, {transform:'scale(1.12,.84)', offset:.3}, {transform:'scale(.95,1.06) translateY(-6px)', offset:.65}, {transform:'none'}], {duration:420, easing:'ease-out'});
+function bigNode(v){ const el = v.querySelector('.potbig'); if (!el) return null; return [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); }
+function saveAfter(v, b, tabChanged){
+  const pig = potPig(v), node = bigNode(v), bal = potBalance();
+  if (tabChanged && settleAnim) playSettle(v);
+  else if (tabChanged) {   // 打開存錢頁：金額從 0 跑到現在，小豬撲滿晃一下；目標進度條長過去，過了 25／50／75％ 冒星星
+    if (node) countText(node, 0, bal, 800);
+    setTimeout(() => wobble(pig), 300);
+    goalsGrow(v, 250);
+  } else if (b.bal != null && bal < b.bal) {   // 拿錢出來：銅板從撲滿彈出去，金額往下滾，小豬表情平靜
+    if (node) countText(node, b.bal, bal, 650);
+    if (pig) { const c = center(pig); flyCoin({x:c.x - 6, y:c.y - 30}, {x:c.x - 70, y:c.y + 140}, {ms:620, lift:70}); setTimeout(() => wobble(pig), 120); }
+    goalsGrow(v, 0, true);
+  }
+}
+function goalsGrow(v, delay, fromPrev){
+  v.querySelectorAll('.goal .gbar i').forEach((i, n) => {
+    const w = parseFloat(i.style.width) || 0;
+    i.animate([{width:fromPrev ? i.style.width : '0%'}, {width:w + '%'}], {duration:700, delay:delay + n * 90, easing:EZ, fill:'backwards'});
+    if (fromPrev) return;
+    const ms = [25, 50, 75, 100].filter(m => w >= m);
+    ms.forEach((m, k) => setTimeout(() => { const r = i.parentElement.getBoundingClientRect(); star(r.left + r.width * m / 100, r.top + r.height / 2); }, delay + n * 90 + 700 * (m / Math.max(w, 1)) * .8 + k * 20));
+  });
+}
+// 月初結算：開 app 時剛結算完、有存進錢，第一次打開存錢頁時銅板一枚一枚咚咚掉進撲滿
+const settleNet = (typeof settled0 !== 'undefined' ? settled0 : []).reduce((s, r) => s + r.plan + (r.left > 0 ? r.left : -r.used), 0);
+let settleAnim = settleNet > 0 ? {amount:settleNet, notes:settled0.flatMap(r => [`${+r.k.slice(5)} 月計畫存下`, `${+r.k.slice(5)} 月預算沒花完`])} : null;
+async function playSettle(v){
+  const sa = settleAnim; settleAnim = null;
+  const pig = potPig(v), node = bigNode(v), bal = potBalance(), before = bal - sa.amount;
+  v.querySelectorAll('.logrow').forEach(r => { if (sa.notes.some(n => r.textContent.includes(n))) r.classList.add('flash'); });
+  goalsGrow(v, 250);
+  if (!pig || !node) return;
+  node.nodeValue = fmtN(before);
+  await wait(500);
+  const c = center(pig), n = 5, slot = {x:c.x - 4, y:c.r.top + c.r.height * .32};
+  for (let i = 0; i < n; i++) {
+    flyCoin({x:slot.x + (i % 2 ? 18 : -18), y:slot.y - 150}, slot, {ms:430, lift:-10, size:20}).then(() => { squash(pig); if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); if (node.isConnected) countText(node, before + sa.amount * i / n, before + sa.amount * (i + 1) / n, 260); });
+    await wait(230);
+  }
+  setTimeout(() => star(c.x + 24, c.r.top + 6), 900);
+}
+
+/* ---------- 底部分頁 ---------- */
+function tabPop(){
+  const b = document.querySelector(`.tabs [data-tab="${S.tab}"] .ico`); if (!b) return;
+  if (S.tab === 'today') b.animate([{transform:'none'}, {transform:'translateY(-7px) scale(1.05,.95)', offset:.4}, {transform:'scale(1.1,.88)', offset:.7}, {transform:'none'}], {duration:480, easing:'ease-out'});
+  else pop(b, 1.2, 340);
+}
+
+/* ---------- 一打開 ---------- */
+// 第一次畫面在開場動畫底下畫好了，不播；開場結束（小豬落進卡片）後首頁圓環才畫出來
+lastTab = S.tab; lastMonth = S.listY * 12 + S.listM; lastMode = D.listMode; lastCalDay = S.calDay;
+if (S.tab === 'today' && !rm()) { const vt = views.today; vt.querySelectorAll('.ring circle[data-c]').forEach(c => c.style.visibility = 'hidden');
+  splashDone.then(() => { vt.querySelectorAll('.ring circle[data-c]').forEach(c => c.style.visibility = ''); if (S.tab === 'today') try { todayAfter(views.today, {}, true); } catch (e) {} }); }
+})();
+// 鎖住縮放：iPhone Safari 不理 user-scalable=no，兩指撐開要另外擋
+document.addEventListener('gesturestart', e => e.preventDefault());
 </script>
 </body>
 </html>
