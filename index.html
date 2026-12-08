@@ -614,9 +614,89 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .calsel em{font-style:normal;font-variant-numeric:tabular-nums}
 .calsel em.over{color:var(--bad)}
 .calover{background:var(--bad-soft);color:var(--text);border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.5;margin-top:8px}
+/* ===== 開場動畫（2026-12-08 定案：設計稿/logo開場/ 原版 C「金幣彈彈」）：銅板彈三下 → 小豬冒出來頂飛 → 投進撲滿「咚！」→ 名字掉下來，2.1 秒 ===== */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;overflow:hidden;--T:2.1s;transition:opacity .3s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#splash.out{opacity:0}
+#splash.fly{pointer-events:none}
+.spbg{position:absolute;inset:0;background:#DCE6FA;z-index:-1}
+.sp-art,.sp-word{position:relative}
+.sp-art{width:min(62vw,280px)}
+#splash svg{width:100%;overflow:visible;display:block}
+#splash svg *{transform-box:fill-box}
+#splash *{animation-duration:var(--T);animation-fill-mode:both;animation-timing-function:ease-out}
+.sp-word{text-align:center;margin-top:8px;font-family:var(--font)}
+.sp-zh{font-size:clamp(30px,9vw,40px);letter-spacing:4px;color:#B85A72;display:flex;justify-content:center}
+.sp-zh span{display:inline-block}
+.sp-en{font-size:14px;letter-spacing:3px;color:#2F5FD0;margin-top:2px}
+.sp-pig{transform-origin:50% 100%}
+.sp-coin,.sp-eye,.sp-sh{transform-origin:50% 50%}
+.sp-ear{transform-origin:20% 100%}
+.sp-dong{transform-origin:50% 60%;font-family:var(--font);font-size:64px;fill:#2F5FD0;opacity:0}
+.sp-spk{transform-origin:50% 50%;opacity:0}
+/* 減少動態效果：不播，直接顯示靜止的 logo（小豬＋上方銅板＋名字）0.4 秒 */
+@media (prefers-reduced-motion: reduce){#splash *{animation:none!important}#splash{transition:none}}
+#splash .sp-coin{animation-name:spl-coin}
+@keyframes spl-coin{
+  0%{transform:translateY(-480px) rotate(0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  14%{transform:translateY(278px) scale(1.12,.86);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  23%{transform:translateY(110px) rotate(-30deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  32%{transform:translateY(278px) scale(1.1,.88);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  38%{transform:translateY(200px) rotate(-50deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  44%{transform:translateY(278px) rotate(-60deg) scale(1.06,.92)}
+  48%{transform:translateY(278px) rotate(-60deg)}
+  52%{transform:translateY(-20px) rotate(120deg) scaleX(1);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  60%{transform:translateY(-130px) rotate(300deg) scaleX(.3);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  70%{transform:translateY(150px) rotate(360deg) scaleX(1);opacity:1}
+  71%,100%{transform:translateY(150px);opacity:0}}
+#splash .sp-sh{animation-name:spl-sh}
+@keyframes spl-sh{0%{transform:scale(.15);opacity:.5}14%{transform:scale(.34);opacity:1}23%{transform:scale(.22)}32%{transform:scale(.34)}38%{transform:scale(.28)}44%{transform:scale(.34)}48%{transform:scale(.34)}58%{transform:scale(1.08)}66%,100%{transform:scale(1);opacity:1}}
+#splash .sp-pig{animation-name:spl-pig}
+@keyframes spl-pig{
+  0%,46%{transform:translateY(40px) scale(0,0)}
+  48%{transform:translateY(20px) scale(.5,.3)}
+  55%{transform:translateY(0) scale(.92,1.14)}
+  61%{transform:scale(1.06,.94)} 66%{transform:scale(1)}
+  70%{transform:scale(1)} 73%{transform:scale(1.1,.88)} 80%{transform:scale(.96,1.05)} 87%,100%{transform:scale(1)}}
+#splash .sp-eye{animation-name:spl-eye}
+@keyframes spl-eye{0%,52%{transform:none}55%{transform:scaleY(1.25)}60%{transform:none}90%{transform:none}92%{transform:scaleY(.1)}94%,100%{transform:none}}
+#splash .sp-ear{animation-name:spl-ear}
+@keyframes spl-ear{0%,55%{transform:rotate(0)}59%{transform:rotate(-18deg)}64%{transform:rotate(8deg)}68%,100%{transform:rotate(0)}}
+#splash .sp-dong{animation-name:spl-dong}
+@keyframes spl-dong{0%,69%{opacity:0;transform:scale(.2)}74%{opacity:1;transform:scale(1.25) rotate(8deg)}80%{transform:scale(1)}94%{opacity:1}100%{opacity:0}}
+#splash .sp-spk{animation-name:spl-spk}#splash .sp-spk.sp-s2{animation-name:spl-spk2}#splash .sp-spk.sp-s3{animation-name:spl-spk3}
+@keyframes spl-spk{0%,70%{opacity:0;transform:scale(0)}76%{opacity:1;transform:translate(-30px,-30px) scale(1.1) rotate(45deg)}92%{opacity:0;transform:translate(-48px,-48px) scale(.5)}100%{opacity:0}}
+@keyframes spl-spk2{0%,71%{opacity:0;transform:scale(0)}77%{opacity:1;transform:translate(34px,-36px) scale(1)}93%{opacity:0;transform:translate(52px,-54px) scale(.5)}100%{opacity:0}}
+@keyframes spl-spk3{0%,72%{opacity:0;transform:scale(0)}78%{opacity:1;transform:translate(0,-52px) scale(.8)}94%,100%{opacity:0;transform:translate(0,-76px) scale(.4)}}
+#splash .sp-zh span:nth-child(1){animation-name:splW1}#splash .sp-zh span:nth-child(2){animation-name:splW2}#splash .sp-zh span:nth-child(3){animation-name:splW3}
+@keyframes splW1{0%,74%{opacity:0;transform:translateY(-26px)}79%{opacity:1;transform:translateY(0) scale(1.15,.85)}84%,100%{opacity:1;transform:none}}
+@keyframes splW2{0%,77%{opacity:0;transform:translateY(-26px)}82%{opacity:1;transform:translateY(0) scale(1.15,.85)}87%,100%{opacity:1;transform:none}}
+@keyframes splW3{0%,80%{opacity:0;transform:translateY(-26px)}85%{opacity:1;transform:translateY(0) scale(1.15,.85)}90%,100%{opacity:1;transform:none}}
+#splash .sp-en{animation-name:splEn}
+@keyframes splEn{0%,86%{opacity:0}96%,100%{opacity:1}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spbg"></div>
+  <div class="sp-art"><svg viewBox="40 20 440 450">
+    <ellipse class="sp-sh" cx="256" cy="436" rx="150" ry="16" fill="#B9C9EE"/>
+    <g class="sp-coin"><circle cx="246" cy="112" r="46" fill="#F2B544"/><circle cx="246" cy="112" r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M222.1 95 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></g>
+    <g class="sp-pig">
+      <rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/>
+      <path d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/>
+      <path class="sp-ear" d="M296 204 l34 -58 l30 74z" fill="#E995A9"/>
+      <ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/>
+      <g class="sp-eye"><ellipse cx="324" cy="268" rx="13" ry="17" fill="#4A2E0E"/><circle cx="328" cy="261" r="5" fill="#fff"/></g>
+      <ellipse cx="318" cy="322" rx="22" ry="12" fill="#F08A8A" opacity=".7"/>
+      <rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/>
+    </g>
+    <g transform="translate(246 168)"><path class="sp-spk" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#F2B544"/></g>
+    <g transform="translate(246 168)"><path class="sp-spk sp-s2" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#2F5FD0"/></g>
+    <g transform="translate(246 168)"><path class="sp-spk sp-s3" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#F2B544"/></g>
+    <text class="sp-dong" x="330" y="150" text-anchor="middle">咚！</text>
+  </svg></div>
+  <div class="sp-word"><div class="sp-zh"><span>咚</span><span>咚</span><span>豬</span></div><div class="sp-en">PLINKY</div></div>
+</div>
 <div class="app" id="app">
   <h1 class="sr-only">咚咚豬</h1>
   <main class="view" id="v-today" aria-label="今天"></main>
@@ -2181,6 +2261,7 @@ const PIG = (() => {
     },
     tap(){ P.held = false; run('pet'); },
     dong(){ P.held = false; if (RM.matches) { playDong(); return run('pet'); } run('dong'); },
+    el, greet(txt){ talk(txt); },
     soundOn, playDong, setSound(on){ localStorage.setItem(SOUND_KEY, on ? '1' : '0'); }
   };
 })();
@@ -2428,6 +2509,78 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ===== 啟動 ===== */
+// 開場動畫（設計稿/logo開場/logo開場.html 原版 C）：每次重新打開 app 播一次（切分頁、從背景回來不會重新載入頁面，所以不播）。
+// 播完小豬轉身縮小飛進「今天」卡片、落地變成寵物小豬（設計稿/logo開場/開場接首頁.html）；沒有卡片小豬（第一次使用）就整片淡出。
+// 點一下或按任意鍵跳過（直接淡出，不飛）；減少動態效果：靜止 logo 0.4 秒後淡出。
+const splashDone = new Promise(res => {
+  const el = document.getElementById('splash'); if (!el) return res();
+  const RMs = matchMedia('(prefers-reduced-motion: reduce)').matches, snd = RMs ? null : splashSound();
+  let state = 'play';   // play → fly → done
+  const finish = () => { if (state === 'done') return; state = 'done'; document.removeEventListener('keydown', skip, true); res(); };
+  const fade = () => { finish(); el.classList.add('out'); setTimeout(() => el.remove(), 320); };
+  const skip = () => { if (state === 'play') { if (snd) snd.stop(); fade(); } };
+  el.addEventListener('click', skip);
+  document.addEventListener('keydown', skip, true);
+  setTimeout(() => { if (state === 'play' && (RMs || !fly())) fade(); }, RMs ? 400 : 2100);
+  function fly(){
+    const pig = PIG.el, art = el.querySelector('.sp-art');
+    if (!D.setupDone || S.ob || S.tab !== 'today' || !pig.isConnected || !art) return false;
+    PIG.hold(true);   // 停下來、臉朝左（跟飛過去的小豬同方向）
+    const ps = pig.querySelector('svg').getBoundingClientRect(), a = art.getBoundingClientRect();
+    if (!ps.width || ps.top < 0 || ps.bottom > innerHeight) { PIG.hold(false); return false; }
+    state = 'fly'; el.classList.add('fly'); pig.style.visibility = 'hidden';
+    // 兩隻小豬的 SVG 座標原點和寬度一樣，對齊方框就等於對齊腳底
+    const k = ps.width / a.width, sm = (1 + k) / 2, dx = ps.left + ps.width / 2 - (a.left + a.width / 2), dy = ps.top + a.height * k / 2 - (a.top + a.height / 2);
+    const end = `translate(${dx}px,${dy}px) scale(${-k},${k})`, q = c => el.querySelector(c);
+    art.animate([{transform:'none'}, {offset:.14, transform:'translate(0px,10px) scale(1.06,.9)', easing:'cubic-bezier(.3,0,.2,1)'},
+      {offset:.45, transform:`translate(${dx * .42}px,${dy * .42 - 90}px) scale(${sm},${sm})`},
+      {offset:.58, transform:`translate(${dx * .6}px,${dy * .6 - 80}px) scale(${-sm * .85},${sm * .85})`, easing:'cubic-bezier(.5,0,.8,.6)'},
+      {offset:1, transform:end}], {duration:700, fill:'forwards'});
+    art.animate([{transform:end}, {offset:.35, transform:`translate(${dx}px,${dy + 3}px) scale(${-k * 1.22},${k * .8})`}, {offset:.7, transform:`translate(${dx}px,${dy - 2}px) scale(${-k * .95},${k * 1.06})`}, {transform:end}], {duration:300, delay:700, fill:'forwards'});
+    q('.sp-sh').animate([{opacity:1}, {opacity:0}], {duration:150, fill:'forwards'});
+    q('.sp-word').animate([{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(14px)'}], {duration:220, fill:'forwards', easing:'ease-in'});
+    q('.spbg').animate([{opacity:1}, {opacity:0}], {duration:550, delay:100, fill:'forwards', easing:'ease-out'});
+    document.getElementById('app').animate([{opacity:0, transform:'scale(1.05)', transformOrigin:'50% 30%'}, {opacity:1, transform:'none', transformOrigin:'50% 30%'}], {duration:600, delay:100, fill:'backwards', easing:'cubic-bezier(.16,1,.3,1)'});
+    if (snd) snd.fly();
+    setTimeout(() => { pig.style.visibility = ''; el.remove(); PIG.hold(false); PIG.greet('嗨～歡迎回來'); finish(); }, 1000);
+    return true;
+  }
+});
+// 開場音效：叮叮叮（銅板彈）→ 啵（小豬冒出來）→ 叮咚（投進撲滿）→ 嘟嘟嘟（名字）→ 咻（飛向卡片）→ 噗（落地）；跟「記帳音效」開關。
+// 手機不讓還沒點過的畫面出聲（iPhone 一定是這樣）就整段放棄，不會等你點了畫面才一口氣補播。
+function splashSound(){
+  if (localStorage.getItem('plinky.sound') === '0') return null;
+  let AC = null, ok = false, flew = false; const t0 = performance.now();
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+  const drop = () => { ok = false; if (AC) { AC.close().catch(() => {}); AC = null; } };
+  const at = sec => AC.currentTime + sec - (performance.now() - t0) / 1000;
+  let out = null;
+  const tone = (t, type, f0, f1, dur, vol) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02); };
+  const go = () => {
+    if (!AC || AC.state !== 'running' || performance.now() - t0 > 200) return drop();
+    ok = true; out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination);
+    [[.294, .5], [.672, .32], [.924, .18]].forEach(([s, v]) => { const t = at(s); if (t > AC.currentTime) { tone(t, 'triangle', 2350, 0, .16, v); tone(t, 'sine', 3520, 0, .09, v * .5); } });
+    tone(at(1.02), 'sine', 260, 900, .11, .6);
+    tone(at(1.47), 'triangle', 1760, 0, .12, .35); tone(at(1.53), 'sine', 300, 120, .4, .9);
+    [1047, 1319, 1568].forEach((f, i) => tone(at(1.66 + i * .063), 'sine', f, 0, .14, .16));
+    setTimeout(() => { if (AC && !flew) drop(); }, 3000);
+  };
+  if (AC.state === 'running') go(); else { AC.resume().then(go, drop); setTimeout(() => { if (!ok) drop(); }, 250); }
+  return {
+    stop: drop,
+    fly(){
+      if (!ok || !AC) return; flew = true;
+      const t = AC.currentTime + .01, n = Math.floor(AC.sampleRate * .5), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = b; f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + .45);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .18); g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+      src.connect(f).connect(g).connect(out); src.start(t); src.stop(t + .5);
+      tone(t + .72, 'sine', 420, 180, .12, .4);
+      setTimeout(drop, 1500);
+    }
+  };
+}
 load(); loadSync(); applyTheme();
 const added0 = runFixed();
 // 每個月的預算先記下來，之後結算上個月才用得到當時的預算
@@ -2437,8 +2590,9 @@ const settled0 = D.setupDone ? settlePending() : [];
 if (settled0.length) save();
 render();
 if (!D.setupDone) { S.ob = {step:1, salary:0, payday:5, savings:0, budget:0}; onboard(); }
-else if (settled0.length) toast(settleLine(settled0[settled0.length - 1]));
-else if (added0.length) toast(`已自動記下「${added0[0].n}」NT$ ${fmt(added0[0].a)}${added0.length > 1 ? ` 等 ${added0.length} 筆` : ''}`);
+// 結算／自動記帳的提示等開場動畫結束再跳，不然會被蓋住看不到
+else if (settled0.length) splashDone.then(() => toast(settleLine(settled0[settled0.length - 1])));
+else if (added0.length) splashDone.then(() => toast(`已自動記下「${added0[0].n}」NT$ ${fmt(added0[0].a)}${added0.length > 1 ? ` 等 ${added0.length} 筆` : ''}`));
 // 登入過就連上雲端（沒網路也沒關係，連上網會再試）
 if (SY.uid) fbInit().catch(() => {});
 // 新版下載好了就提示，不用等下次打開（第一次安裝不提示）
