@@ -1577,7 +1577,8 @@ function refreshSettings(){
 function budgetSheet(){
   const fm = monthlyFixedOut();
   openSheet(`${head('每月預算')}
-    <p class="note-p">一個月的總額。扣掉每月固定支出（目前 NT$ ${fmt(fm)}）以後，剩下的才是可以花的錢。${D.savePlan > 0 ? `月預算是薪水扣掉每月想存（NT$ ${fmt(D.savePlan)}）以後的錢；改每月想存時，這裡會自動跟著調。` : ''}</p>
+    <p class="note-p">一個月的總額。扣掉每月固定支出（目前 NT$ ${fmt(fm)}）以後，剩下的才是可以花的錢。${salaryAmt() > 0 && D.savePlan != null ? `照「薪水 ${fmt(salaryAmt())} − 想存 ${fmt(D.savePlan)}」應該是 NT$ ${fmt(salaryAmt() - D.savePlan)}。` : ''}</p>
+    ${salaryAmt() > 0 && D.savePlan != null && D.budget !== salaryAmt() - D.savePlan ? `<button type="button" class="btn ghost" data-act="budget-fix">改成 NT$ ${fmt(salaryAmt() - D.savePlan)}（薪水 − 想存）</button>` : ''}
     <label class="field">金額<input id="bd-a" type="number" inputmode="numeric" min="1" value="${D.budget ?? ''}"></label>
     <button type="button" class="btn" data-act="budget-save">儲存</button>`);
 }
@@ -1628,7 +1629,7 @@ function helpPage(){
   openFull('這個 App 怎麼算', `<div class="doc">
     <section><h3>今天還能花</h3><p>今天額度 =（這個月可以花 − 今天以前已經花的）÷ 這個月剩下的天數。今天還能花 = 今天額度 − 今天已經花的。綠色是充裕，琥珀色是偏緊，紅色是超支。</p></section>
     <section><h3>分攤到這個月</h3><p>高鐵票、運動課這種偶爾的大錢，記的時候可以選「分攤到這個月」：這筆平均分到這個月剩下的每一天，不會讓今天一下子變超支。月底的總帳一樣。金額超過今天額度時會自動幫你選好，不對可以改回「算今天」。</p></section>
-    <section><h3>月預算和每月想存</h3><p>月預算 ＝ 薪水 − 每月想存。改每月想存時，月預算會自動反方向調整（想存多 1,000，月預算就少 1,000），每天可以花的錢也跟著變，照首頁的額度花就存得到。設定想存時會幫你試算每天大約可以花多少：不到 300 元，或比你最近 30 天平均每天花的少很多，會提醒你並給建議金額。</p></section>
+    <section><h3>月預算和每月想存</h3><p>月預算 ＝ 薪水 − 每月想存。在「每月想存」按儲存，月預算就會改成這個數字（薪水跟固定收入裡的「薪水」是同一個；不知道薪水時，想存多 1,000，月預算就少 1,000），每天可以花的錢也跟著變，照首頁的額度花就存得到。設定想存時會幫你試算每天大約可以花多少：不到 300 元，或比你最近 30 天平均每天花的少很多，會提醒你並給建議金額。</p></section>
     <section><h3>這個月可以花</h3><p>月預算扣掉這個月的固定支出（房租、手機月租等）。每年一次的項目（例如保險）只在扣款那個月扣。月中才開始用的話，第一個月只算剩下的天數。</p></section>
     <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
@@ -1777,43 +1778,51 @@ function saveHTML(){
     <h3 class="sect">存錢紀錄</h3><div class="panel">${log}</div>
   </div>`;
 }
-/* 每月想存跟月預算連動：薪水 − 每月想存 ＝ 月預算。改想存時月預算反方向調（想存多 1,000，月預算就少 1,000），
-   每天的額度跟著變。試算時檢查合不合理：每天低於 300 元、或比最近平均每天花的少很多，就警告並給建議金額。 */
+/* 每月想存跟月預算：月預算 ＝ 薪水 − 每月想存（薪水是固定收入裡的「薪水」，沒有的話用設定時填的）。
+   不知道薪水時，退回「想存多 1,000，月預算就少 1,000」。
+   試算時檢查合不合理：每天低於 300 元、或比最近平均每天花的少很多，就警告並給建議金額。 */
 const SP_MIN_DAY = 300;
-function spPlan(v){
+const salaryFixed = () => D.fixed.find(f => f.type === 'in' && f.c === 'salary' && f.freq !== 'year');
+const salaryAmt = () => { const f = salaryFixed(); return f ? f.a : (D.salary || 0); };
+function spPlan(v, sal = salaryAmt()){
   const old = D.savePlan || 0, fm = monthlyFixedOut(), n = new Date(), days = daysIn(n.getFullYear(), n.getMonth());
-  const budget = D.budget == null ? null : D.budget - (v - old);
+  const budget = sal > 0 ? sal - v : D.budget == null ? null : D.budget - (v - old);
   const perDay = budget == null ? null : Math.floor((budget - fm) / days);
   // 最近 30 天平均每天的日常花費（不含固定支出；記帳滿 14 天才算，不然資料太少）
   const used = Math.min(30, Math.floor((Date.now() - parseYmd(D.startDate || todayStr())) / 864e5) + 1), since = ymd(new Date(Date.now() - 29 * 864e5));
   const avg = used >= 14 ? Math.round(sum(D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date >= since && e.date <= todayStr())) / used) : null;
   const target = Math.max(SP_MIN_DAY, avg || 0);
-  const sug = budget == null ? null : Math.max(0, Math.floor((old + D.budget - fm - target * days) / 100) * 100);
+  const room = sal > 0 ? sal - fm : D.budget == null ? null : old + D.budget - fm;   // 想存 0 時，扣掉固定支出還有多少
+  const sug = room == null ? null : Math.max(0, Math.floor((room - target * days) / 100) * 100);
   const level = perDay == null ? 'na' : perDay <= 0 ? 'no' : (perDay < SP_MIN_DAY || (avg && perDay < avg * .7)) ? 'bad' : (avg && perDay < avg) ? 'tight' : 'ok';
-  return {fm, budget, perDay, avg, sug, level};
+  return {sal, fm, budget, perDay, avg, sug, level};
 }
-const spCalcHTML = v => {
-  const p = spPlan(v);
-  if (p.budget == null) return `<div><span>每月想存</span><b class="num">NT$ ${fmt(v)}</b></div><p class="sphint">還沒設定月預算。設好以後，每天的額度會照「月預算 − 固定支出」算。</p>`;
+const spCalcHTML = (v, sal) => {
+  const p = spPlan(v, sal);
+  if (p.budget == null) return `<div><span>每月想存</span><b class="num">NT$ ${fmt(v)}</b></div><p class="sphint">填上薪水，就會幫你算月預算和每天可以花多少。</p>`;
   const msg = {no:'日常沒有錢可以花了，想存的錢要少一點。',
     bad: p.perDay < SP_MIN_DAY ? `每天不到 ${SP_MIN_DAY} 元，可能很難做到。` : `比你最近平均每天花的 NT$ ${fmt(p.avg)} 少很多，可能很難做到。`,
     tight:`比你最近平均每天花的 NT$ ${fmt(p.avg)} 少一點，要稍微省。`, ok:'照這樣花，就存得到。'}[p.level];
   const sug = (p.level === 'bad' || p.level === 'no') && p.sug !== v ? ` <button type="button" class="linkbtn" data-act="sp-sug" data-v="${p.sug}">改成建議的 NT$ ${fmt(p.sug)}</button>` : '';
-  return `<div><span>月預算（薪水 − 想存）</span><b class="num">${p.budget !== D.budget ? `<s>${fmt(D.budget)}</s> → ` : ''}NT$ ${fmt(p.budget)}</b></div>
+  const head = p.sal > 0 ? `<div><span>薪水 − 想存</span><b class="num">${fmt(p.sal)} − ${fmt(v)}</b></div>` : '';
+  return `${head}<div><span>月預算</span><b class="num">${D.budget != null && p.budget !== D.budget ? `<s>${fmt(D.budget)}</s> → ` : ''}NT$ ${fmt(p.budget)}</b></div>
   <div><span>扣掉每月固定支出</span><b class="num">− ${fmt(p.fm)}</b></div>
   <div class="tot"><span>每天大約可以花</span><b class="num">NT$ ${fmt(Math.max(p.perDay, 0))}</b></div>
   <p class="sphint ${p.level}">${msg}${sug}</p>`;
 };
-function applySavePlan(v){   // 存想存的錢，月預算跟著調
-  const p = spPlan(v);
+const spInputs = () => [Math.max(Math.round(+$('sp-a').value) || 0, 0), Math.max(Math.round(+(($('sp-sal') || {}).value || 0)) || 0, 0)];
+function applySavePlan(v, sal = salaryAmt()){   // 存想存的錢（和薪水），月預算跟著算
+  if (sal > 0 && sal !== salaryAmt()) { const f = salaryFixed(); if (f) f.a = sal; else D.salary = sal; }
+  const p = spPlan(v, sal);
   if (p.budget != null && p.budget !== D.budget) { D.budget = p.budget; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: p.budget}; }
   setSavePlan(v); return p;
 }
 function savePlanSheet(pre){
   openSheet(`${head('每月想存')}
     <label class="field">每個月想存下來的錢<input id="sp-a" type="number" inputmode="numeric" min="0" value="${pre ?? D.savePlan ?? ''}"></label>
-    <div class="spcalc" id="sp-calc" aria-live="polite">${spCalcHTML(pre ?? D.savePlan ?? 0)}</div>
-    <p class="note-p">月預算 ＝ 薪水 − 每月想存。改這裡時月預算會自動跟著調：想存多 1,000，月預算就少 1,000，每天可以花的錢也跟著變。每個月結算時，這筆錢先放進存錢筒，再加上預算沒花完的錢（超支就扣掉）。填 0 就是不計畫存。</p>
+    <label class="field">每月薪水<input id="sp-sal" type="number" inputmode="numeric" min="0" value="${salaryAmt() || ''}" placeholder="例如 50000"></label>
+    <div class="spcalc" id="sp-calc" aria-live="polite">${spCalcHTML(pre ?? D.savePlan ?? 0, salaryAmt())}</div>
+    <p class="note-p">月預算 ＝ 薪水 − 每月想存，按儲存就會把月預算改成這個數字，每天可以花的錢也跟著變。薪水跟固定收入裡的「薪水」是同一個。每個月結算時，這筆錢先放進存錢筒，再加上預算沒花完的錢（超支就扣掉）。填 0 就是不計畫存。</p>
     <button type="button" class="btn" data-act="saveplan-save">儲存</button>`);
 }
 function setSavePlan(v){
@@ -1893,7 +1902,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -2447,13 +2456,15 @@ app.addEventListener('click', ev => {
       return toast(`已刪除「${removed.n}」`, () => { D.entries.splice(ix, 0, removed); save(); render(); });
     }
     case 'budget': return budgetSheet();
+    case 'budget-fix': { const v = salaryAmt() - (D.savePlan || 0); if (v <= monthlyFixedOut()) return toast('薪水扣掉想存，不夠付固定支出'); D.budget = v; D.budgetLog = {...(D.budgetLog || {}), [curKey()]: v}; save(); closeSheet(); render(); refreshSettings(); return toast(`月預算改成 NT$ ${fmt(v)}`); }
     case 'pot-out': return potSheet();
     case 'saveplan': return savePlanSheet();
     case 'saveplan-save': {
       const raw = $('sp-a').value.trim(), v = Math.round(+raw);
       if (raw === '' || !(v >= 0)) return toast('請輸入金額，不想計畫存就填 0');
-      if (spPlan(v).level === 'no') return toast('想存太多了，日常會沒有錢可以花');
-      const p = applySavePlan(v); save(); closeSheet(); render(); refreshSettings();
+      const sal = spInputs()[1];
+      if (spPlan(v, sal).level === 'no') return toast('想存太多了，日常會沒有錢可以花');
+      const p = applySavePlan(v, sal); save(); closeSheet(); render(); refreshSettings();
       return toast((v > 0 ? `每月想存改成 NT$ ${fmt(v)}` : '不計畫存了') + (p.budget != null ? `，月預算 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}` : ''));
     }
     case 'ask-sp-save': {
@@ -2463,7 +2474,7 @@ app.addEventListener('click', ev => {
       const p = applySavePlan(v); save(); render();
       return toast(`每月想存 NT$ ${fmt(v)}` + (p.budget != null ? `，月預算改成 NT$ ${fmt(p.budget)}，每天大約 NT$ ${fmt(p.perDay)}` : '，之後可以在設定裡改'));
     }
-    case 'sp-sug': { const i = $('sp-a'); if (i) { i.value = d.v; $('sp-calc').innerHTML = spCalcHTML(+d.v); i.focus(); } return; }
+    case 'sp-sug': { const i = $('sp-a'); if (i) { i.value = d.v; $('sp-calc').innerHTML = spCalcHTML(...spInputs()); i.focus(); } return; }
     case 'ask-sp-skip': D.saveAsked = true; save(); render(); return toast('之後可以在存錢分頁或設定裡設');
     case 'pot-out-save': {
       const v = Math.round(+$('pt-a').value), note = $('pt-n').value.trim();
@@ -2564,7 +2575,7 @@ function onInput(e){
     E.adding = false; renderEntry(true);
   }
   if (e.target.id === 'ob-budget' && $('ob-spend')) $('ob-spend').textContent = fmt(Math.max((Math.round(+e.target.value) || 0) - monthlyFixedOut(), 0));
-  if (e.target.id === 'sp-a' && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(Math.max(Math.round(+e.target.value) || 0, 0));
+  if ((e.target.id === 'sp-a' || e.target.id === 'sp-sal') && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(...spInputs());
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
