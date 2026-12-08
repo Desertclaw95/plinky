@@ -1979,7 +1979,15 @@ function onMeta(doc){
   if (doc.exists) {
     const raw = doc.data(), r = strip(raw), rs = stable(r), ls = stable(metaOf());
     if (rs === ls) SY.meta = rs;
-    else if (ls === SY.meta || SY.meta == null || !D.setupDone || (raw.u || 0) > SY.metaAt) { takeMeta(r, SY.meta == null); SY.meta = rs; changed = true; }
+    else if (SY.meta == null || !D.setupDone) { takeMeta(r, SY.meta == null); SY.meta = rs; changed = true; }
+    else {
+      // 三方合併：一個欄位一個欄位比。這台上次同步後改過的欄位留這台的，沒改過的用雲端的。
+      // 以前是整份比、用時間決定誰贏，一台舊的裝置（或 App 多了新欄位時）會把別台改的設定整份蓋掉。
+      let base = null; try { base = JSON.parse(SY.meta); } catch (err) {}
+      const loc = metaOf(), m = {};
+      META_KEYS.forEach(k => { const lv = loc[k] ?? null, bv = base ? base[k] ?? null : null, rv = r[k] ?? null; m[k] = base && stable(lv) !== stable(bv) ? lv : rv; });
+      takeMeta(m, false); SY.meta = rs; changed = true;   // 合併後跟雲端不一樣的話，等一下會傳上去
+    }
   }
   afterRemote(changed);
 }
