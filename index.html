@@ -4776,6 +4776,11 @@ function onInput(e){
   }
 }
 app.addEventListener('input', onInput);
+// 「其他日子」：電腦版 Chrome 點日期框的文字不會開日曆，點這顆按鈕的任何地方都直接打開
+app.addEventListener('click', e => {
+  const i = e.target.closest('.datepick') && $('e-date'); if (!i || !i.showPicker) return;
+  e.preventDefault(); try { i.showPicker(); } catch (err) { i.focus(); }
+});
 app.addEventListener('change', e => {
   if (e.target.matches('[data-spr]') && SPFX) SPFX.talk();
   if (e.target.id === 'e-date' && S.entry && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) setEntryDate(e.target.value);
