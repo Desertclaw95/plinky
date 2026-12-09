@@ -1875,9 +1875,10 @@ function tripStartSheet(){
     <p class="note-p">出遊中記的帳，會預設算進這一趟。出遊時點首頁的大卡片，就能翻面看這趟花了多少；回來再按「結束出遊」。</p>
     <label class="field">這趟叫什麼<input id="tr-n" type="text" maxlength="12" autocomplete="off" placeholder="例如 台南、日本"></label>
     ${names.length ? `<div class="chips" role="group" aria-label="上次用過的名字">${names.map(n => `<button type="button" class="chip" data-tripname="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
-    <div class="field2"><label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label><label class="field">哪天回來（可不填）<input id="tr-back" type="date"></label></div>
+    <div class="field2"><label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label><label class="field">哪天回來（可不填）<input id="tr-back" type="date" min="${todayStr()}" aria-describedby="tr-bad"></label></div>
+    <p class="note-p" id="tr-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>
     <div id="tr-pick">${(S.trPick = new Set(), tripPickHTML(todayStr()))}</div>
-    <button type="button" class="btn" data-act="trip-go">出發</button>`);
+    <button type="button" class="btn" id="tr-go" data-act="trip-go">出發</button>`);
 }
 /* 開始那天到今天已經記的帳：列出來自己勾，預設都不勾 */
 function tripPickList(from){
@@ -1935,13 +1936,21 @@ function tripAskSheet(more){
   if (more && sheet.classList.contains('on')) { sheet.innerHTML = `<div class="grab"></div>${html}`; const i = $('ta-b'); i && i.focus({preventScroll:true}); }
   else openSheet(html, false);
 }
+/* 防呆：回來那天不能比開始那天早。日曆把更早的日子反灰；手動打進去的就提示並先鎖住按鈕 */
+function tripBackCheck(fId, bId, msgId, btnId){
+  const f = $(fId), b = $(bId), m = $(msgId), btn = $(btnId); if (!f || !b) return;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(f.value)) b.min = f.value;
+  const bad = !!(b.value && f.value && b.value < f.value);
+  if (m) m.hidden = !bad; if (btn) btn.disabled = bad; b.setAttribute('aria-invalid', bad);
+}
 function tripEditSheet(){
   const t = tripById(S.tripPage); if (!t) return;
   openSheet(`${head('改這趟')}
     <label class="field">名字<input id="te-n" type="text" maxlength="12" autocomplete="off" value="${esc(t.n)}"></label>
-    <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : `<label class="field">哪天回來（可不填）<input id="te-b" type="date" value="${t.back || ''}"></label>`}</div>
+    <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : `<label class="field">哪天回來（可不填）<input id="te-b" type="date" value="${t.back || ''}" min="${t.from}" aria-describedby="te-bad"></label>`}</div>
+    ${t.end ? '' : `<p class="note-p" id="te-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>`}
     <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，在明細點開那一筆選「出遊」。</p>
-    <div class="acts"><button type="button" class="btn" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
+    <div class="acts"><button type="button" class="btn" id="te-save" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
 }
 function tripFlip(){   // 首頁大卡片翻面：平常那面 ↔ 這一趟花了多少
   if (!tripNow() || S.flipBusy) return;
@@ -4742,6 +4751,8 @@ function onInput(e){
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'tripq') { S.tripQ = e.target.value; render({focus:'tripq'}); }
   if (e.target.id === 'tr-from' && $('tr-pick')) tripPickRefresh();
+  if (e.target.id === 'tr-from' || e.target.id === 'tr-back') tripBackCheck('tr-from', 'tr-back', 'tr-bad', 'tr-go');
+  if (e.target.id === 'te-f' || e.target.id === 'te-b') tripBackCheck('te-f', 'te-b', 'te-bad', 'te-save');
   if (e.target.id === 'tr-end' && tripNow() && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) && e.target.value >= tripNow().from && e.target.value <= todayStr()) tripEndSheet(e.target.value);
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
