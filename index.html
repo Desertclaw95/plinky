@@ -1412,6 +1412,10 @@ const tripRecent = () => tripNow() ? null : trips().filter(t => t.end && t.end <
 const tripList = t => D.entries.filter(e => e.trip === t.id && e.type === 'out');
 const tripDays = t => Math.max(1, Math.round((parseYmd(t.end || todayStr()) - parseYmd(t.from)) / 864e5) + 1);
 const tripRange = t => t.end ? (t.end === t.from ? md(t.from) : `${md(t.from)}–${md(t.end)}`) : `${md(t.from)} 出發`;
+/* 預計哪天回來（t.back，可不填）：過了那天，今天記的帳不再預設算進這趟；隔天打開問一次「玩完了嗎」（t.askOn＝那天問過了，當天不再問） */
+const tripOver = t => !!(t && !t.end && t.back && todayStr() > t.back);
+const tripPlan = t => t.back ? Math.max(1, Math.round((parseYmd(t.back) - parseYmd(t.from)) / 864e5) + 1) : 0;
+const tripAuto = (tc, tp) => !!(tc && (tp || (!tc.end && !tripOver(tc))));
 const tripsByNew = () => trips().slice().sort((a, b) => b.from.localeCompare(a.from));
 function tripStat(t){
   const l = tripList(t), total = sum(l), days = tripDays(t), by = {};
@@ -1540,12 +1544,12 @@ function todayHTML(){
   if (TS) {   // 出遊翻面：大卡片換成這一趟花了多少（點卡片翻回來）
     const d = TST.days, left = k ? (k.left < 0 ? `今天超支 NT$ ${fmt(-k.left)}` : `今天還能花 NT$ ${fmt(k.left)}`) : '';
     hero = `<div class="hero st-trip" data-act="trip-flip">
-      <div class="herotop"><span class="lbl">${esc(T.n)} · 這趟花了</span><span class="pill">第 ${d} 天</span><button type="button" class="tripend" data-act="trip-end">結束出遊</button></div>
+      <div class="herotop"><span class="lbl">${esc(T.n)} · 這趟花了</span><span class="pill">第 ${d} 天${tripPlan(T) && !tripOver(T) ? `／共 ${tripPlan(T)} 天` : ''}</span><button type="button" class="tripend" data-act="trip-end">結束出遊</button></div>
       <div class="big"><small>NT$</small><span>${fmt(TST.total)}</span></div>
-      <div class="quota num">${md(T.from)} 出發 · 平均一天 ${fmt(TST.avg)} · 記了 ${TST.n} 筆</div>
+      <div class="quota num">${md(T.from)} 出發${T.back ? ` · 預計 ${md(T.back)} 回來` : ''} · 平均一天 ${fmt(TST.avg)} · 記了 ${TST.n} 筆</div>
       <div class="yard"><div class="bar road" aria-hidden="true"></div></div>
       <div class="sub num"><button type="button" class="tripback" data-act="trip-flip">翻回來</button>${left ? ` · ${left}` : ''}</div>
-      ${d > 14 ? `<div class="recover">出遊 ${d} 天了，玩完了記得按「結束出遊」</div>` : ''}
+      ${!T.back && d > 14 ? `<div class="recover">出遊 ${d} 天了，玩完了記得按「結束出遊」</div>` : ''}
     </div>`;
   }
   else if (!k) hero = `<div class="hero st-none"><div class="herotop"><span class="lbl">今天還能花</span></div><div class="big"><small>NT$</small>—</div><div class="sub">還沒設定月預算</div><div class="yard noline"></div></div>`;
@@ -1627,7 +1631,7 @@ function entryDateHTML(E){
 /* 換日期時，「算進出遊」跟著換：今天照原本的規則；以前的日子找那天正在玩的那一趟，但不自動打勾 */
 function entryTripFor(E){
   const tp = E.tripAdd && tripById(E.tripAdd);
-  if (E.date === todayStr()) { const tc = tp || tripNow() || tripRecent(); E.tripByDate = false; E.tripC = tc ? tc.id : null; E.trip = tc && (tp || !tc.end) ? tc.id : null; return; }
+  if (E.date === todayStr()) { const tc = tp || tripNow() || tripRecent(); E.tripByDate = false; E.tripC = tc ? tc.id : null; E.trip = tripAuto(tc, tp) ? tc.id : null; return; }
   const inT = x => x && E.date >= x.from && E.date <= (x.end || todayStr());
   const tc = inT(tp) ? tp : tripsByNew().find(inT) || null;
   E.tripByDate = true; E.tripC = tc ? tc.id : null; E.trip = tc && tc === tp ? tc.id : null;
@@ -1653,7 +1657,7 @@ function renderEntry(focusNote){
 function openEntry(type, cat){
   hideToast();   // 上一筆的「已記下｜復原」會壓在數字鍵上，容易誤按復原
   const tp = type === 'out' && S.tripAdd && tripById(S.tripAdd), tc = type === 'out' ? (tp || tripNow() || tripRecent()) : null;
-  S.entry = {type, cat, item:null, amount:'', note:'', date:todayStr(), spread:false, spreadManual:false, adding:false, tripC:tc ? tc.id : null, trip:tc && (tp || !tc.end) ? tc.id : null, tripPick:!!tp, tripAdd:tp ? tp.id : null};
+  S.entry = {type, cat, item:null, amount:'', note:'', date:todayStr(), spread:false, spreadManual:false, adding:false, tripC:tc ? tc.id : null, trip:tripAuto(tc, tp) ? tc.id : null, tripPick:!!tp, tripAdd:tp ? tp.id : null};
   openSheet(entrySheetHTML(), false); dimRing(type === 'out' ? cat : null);
   setTimeout(() => { const k = sheet.querySelector('.keys button'); k && k.focus({preventScroll:true}); }, 80);
 }
@@ -1852,7 +1856,7 @@ function tripPage(id, animate = true){
     return `<div class="day"><div class="tgroup"><b>${gl(k)}</b><span class="num">${es.length} 筆 · NT$ ${fmt(sum(es))}</span></div>${es.map(e => rowHTML(e, true, true)).join('')}</div>`; }).join('');
   const body = `<div class="pad trippage">
     <div class="tripsum2">
-      <div class="tsrange">${t.end ? `${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(t.end)}（${WD[parseYmd(t.end).getDay()]}）` : `${md(t.from)} 出發 · 出遊中`}</div>
+      <div class="tsrange">${t.end ? `${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(t.end)}（${WD[parseYmd(t.end).getDay()]}）` : `${md(t.from)} 出發 · ${t.back ? `預計 ${md(t.back)} 回來` : '出遊中'}`}</div>
       <div class="tsbig"><small>NT$</small>${fmt(x.total)}</div>
       <div class="tthree"><div>${t.end ? '玩了' : '已經'}<b>${x.days} 天</b></div><div>平均一天<b>${fmt(x.avg)}</b></div><div>記了<b>${x.n} 筆</b></div></div>
       ${bars.length ? `<div class="tbars">${bars.map(([n, a, c]) => `<div><span>${esc(n)}</span><i style="--w:${(a / mx * 100).toFixed(1)}%;--cc:${c}"></i><em>${fmt(a)}</em></div>`).join('')}</div>` : ''}
@@ -1871,7 +1875,7 @@ function tripStartSheet(){
     <p class="note-p">出遊中記的帳，會預設算進這一趟。出遊時點首頁的大卡片，就能翻面看這趟花了多少；回來再按「結束出遊」。</p>
     <label class="field">這趟叫什麼<input id="tr-n" type="text" maxlength="12" autocomplete="off" placeholder="例如 台南、日本"></label>
     ${names.length ? `<div class="chips" role="group" aria-label="上次用過的名字">${names.map(n => `<button type="button" class="chip" data-tripname="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
-    <label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label>
+    <div class="field2"><label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label><label class="field">哪天回來（可不填）<input id="tr-back" type="date"></label></div>
     <div id="tr-pick">${(S.trPick = new Set(), tripPickHTML(todayStr()))}</div>
     <button type="button" class="btn" data-act="trip-go">出發</button>`);
 }
@@ -1900,7 +1904,7 @@ function tripPickRefresh(focusSel){
 function tripEndSheet(date){
   const t = tripNow(); if (!t) return;
   const last = tripList(t).map(e => e.date).filter(d => d >= t.from && d <= todayStr()).sort().pop();
-  const end = date || (last && last < todayStr() ? last : todayStr()), x = tripStat({...t, end}), top = x.cats.slice(0, 4), mx = top.length ? top[0][1] : 1;
+  const end = date || (t.back && t.back < todayStr() ? (t.back < t.from ? t.from : t.back) : last && last < todayStr() ? last : todayStr()), x = tripStat({...t, end}), top = x.cats.slice(0, 4), mx = top.length ? top[0][1] : 1;
   const line = x.n ? `${esc(t.n)}玩了 ${x.days} 天～${top.length ? `花最多的是${esc(catOf(top[0][0]).n)}！` : ''}` : `${esc(t.n)}玩回來了～`;
   const html = `${head(`${esc(t.n)}玩回來了`)}
     <div class="tsrange">${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(end)}（${WD[parseYmd(end).getDay()]}）</div>
@@ -1913,11 +1917,29 @@ function tripEndSheet(date){
   if (sheet.classList.contains('on') && date) { sheet.innerHTML = `<div class="grab"></div>${html}`; const i = $('tr-end'); if (i) i.focus({preventScroll:true}); }
   else openSheet(html, false);
 }
+/* 過了預計回來那天：打開 App 問一次。關掉＝今天不問；「還在玩」可以改日期，或「還不確定」就不再問 */
+function tripAskMaybe(){
+  const t = tripNow();
+  if (!tripOver(t) || t.askOn === todayStr() || !D.setupDone || S.tab !== 'today' || sheet.classList.contains('on') || full.classList.contains('on')) return;
+  t.askOn = todayStr(); save(); tripAskSheet();
+}
+function tripAskSheet(more){
+  const t = tripNow(); if (!t || !t.back) return closeSheet();
+  const html = more ? `${head('改成哪天回來')}
+    <label class="field">哪天回來<input id="ta-b" type="date" value="${addDays(todayStr(), 1)}" min="${todayStr()}"></label>
+    <p class="note-p">過了這天會再問一次。這幾天記的帳，一樣預設算進「${esc(t.n)}」。</p>
+    <div class="acts"><button type="button" class="btn ghost" data-act="trip-ask-unsure">還不確定</button><button type="button" class="btn" data-act="trip-ask-set">好</button></div>`
+    : `${head(`${esc(t.n)}玩完了嗎？`)}
+    <p class="note-p">${md(t.from)} 出發，本來預計 ${md(t.back)} 回來。${md(addDays(t.back, 1))} 以後記的帳，現在不會預設算進這趟。</p>
+    <div class="acts"><button type="button" class="btn ghost" data-act="trip-ask-more">還在玩</button><button type="button" class="btn" data-act="trip-end">玩完了</button></div>`;
+  if (more && sheet.classList.contains('on')) { sheet.innerHTML = `<div class="grab"></div>${html}`; const i = $('ta-b'); i && i.focus({preventScroll:true}); }
+  else openSheet(html, false);
+}
 function tripEditSheet(){
   const t = tripById(S.tripPage); if (!t) return;
   openSheet(`${head('改這趟')}
     <label class="field">名字<input id="te-n" type="text" maxlength="12" autocomplete="off" value="${esc(t.n)}"></label>
-    <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : ''}</div>
+    <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : `<label class="field">哪天回來（可不填）<input id="te-b" type="date" value="${t.back || ''}"></label>`}</div>
     <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，在明細點開那一筆選「出遊」。</p>
     <div class="acts"><button type="button" class="btn" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
 }
@@ -3408,7 +3430,7 @@ function rvRefreshChip(){   // 只換入口，不重畫整個首頁（到了晚�
   const old = top.querySelector('.rvchip'); if (old) old.remove();
   top.insertAdjacentHTML('beforeend', rvChipHTML());
 }
-setInterval(() => { if (sheet.classList.contains('on')) return; rvRefreshChip(); if (typeof rpGenerate === 'function' && rpGenerate() && !full.classList.contains('on')) { render(); if (S.tab === 'today' && rpUnseen()) PIG.say('週報告好了喔', 3000); } }, 30000);
+setInterval(() => { if (sheet.classList.contains('on')) return; tripAskMaybe(); rvRefreshChip(); if (typeof rpGenerate === 'function' && rpGenerate() && !full.classList.contains('on')) { render(); if (S.tab === 'today' && rpUnseen()) PIG.say('週報告好了喔', 3000); } }, 30000);
 
 /* ---- 第三步：抽一筆來問 ----
    每隔 2～4 天抽 1 筆最近 3 天內的支出（一個月大約 8～10 筆）；只抽「想花才花」的分類和「要留意」的項目，
@@ -4473,12 +4495,21 @@ app.addEventListener('click', ev => {
     case 'trip-opt': { const E = S.entry; if (!E) return; E.trip = E.trip ? null : E.tripC; const o = sheet.querySelector('.tripopt'); if (o) { o.outerHTML = tripOptHTML(E); const n = sheet.querySelector('.tripopt'); n && n.focus({preventScroll:true}); } return; }
     case 'trip-add': { S.tripAdd = S.tripPage; allCatsSheet(false); return toast(`點分類記一筆，會算進「${(tripById(S.tripPage) || {}).n}」`, null, '', 2600); }
     case 'trip-edit': return tripEditSheet();
+    case 'trip-ask-more': return tripAskSheet(true);
+    case 'trip-ask-set': {
+      const t = tripNow(), v = $('ta-b').value; if (!t) return closeSheet();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < todayStr()) return toast('選今天或之後的日子');
+      t.back = v; delete t.askOn; save(); closeSheet(); render(); return toast(`好，改成 ${md(v)} 回來`);
+    }
+    case 'trip-ask-unsure': { const t = tripNow(); if (!t) return closeSheet(); delete t.back; delete t.askOn; save(); closeSheet(); render(); return toast('好，玩完了再按「結束出遊」'); }
     case 'trip-go': {
       const n = $('tr-n').value.trim(), from = $('tr-from').value;
       if (!n) return toast('幫這趟取個名字');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from > todayStr()) return toast('開始那天不能是未來');
       if (tripNow()) return toast('已經在出遊了');
-      const tr = {id:uid(), n, from, end:null}; trips().push(tr);
+      const back = $('tr-back').value || null;
+      if (back && (!/^\d{4}-\d{2}-\d{2}$/.test(back) || back < from)) return toast('回來那天不能比開始那天早');
+      const tr = {id:uid(), n, from, end:null}; if (back) tr.back = back; trips().push(tr);
       const pick = S.trPick || new Set(), tagged = tripPickList(from).filter(e => pick.has(e.id)); tagged.forEach(e => e.trip = tr.id); S.trPick = null;
       save(); closeSheet(); S.tripSide = false; render(); setTimeout(() => PIG.say(`${n}，出發囉～`, 2600), 450);
       return toast(tagged.length ? `開始出遊「${n}」，已把 ${tagged.length} 筆算進來` : `開始出遊「${n}」，點首頁大卡片可以翻面`, () => { D.trips = trips().filter(x => x !== tr); tagged.forEach(e => delete e.trip); save(); render(); });
@@ -4496,7 +4527,9 @@ app.addEventListener('click', ev => {
       if (!n) return toast('名字不能空白');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from > todayStr()) return toast('開始那天不能是未來');
       if (ee && (!/^\d{4}-\d{2}-\d{2}$/.test(end) || end < from || end > todayStr())) return toast('最後一天要在開始那天和今天之間');
-      Object.assign(tr, {n, from}); if (ee) tr.end = end; save(); closeSheet(); render(); return toast('已儲存');
+      const eb = $('te-b'), back = eb ? eb.value || null : tr.back;
+      if (eb && back && back < from) return toast('回來那天不能比開始那天早');
+      Object.assign(tr, {n, from}); if (ee) tr.end = end; if (eb && back !== (tr.back || null)) { if (back) tr.back = back; else delete tr.back; delete tr.askOn; } save(); closeSheet(); render(); return toast('已儲存');
     }
     case 'trip-del': {
       const tr = tripById(S.tripPage); if (!tr) return closeSheet();
@@ -4878,6 +4911,7 @@ splashDone.then(() => setTimeout(() => {
   const n = recStreak(); if (n >= 7 && pigWear() !== 'hat' && localStorage.getItem('plinky.crown') !== recStreak.from) return PIG.queue('crown', {txt:`連續記帳 ${n} 天了～`, k:recStreak.from});
   if (rpNew0 && rpUnseen()) PIG.say(rpUnseen().kind === 'm' ? '月報告好了喔' : '週報告好了喔', 3000);
 }, 3400));
+splashDone.then(() => setTimeout(tripAskMaybe, 1200));   // 出遊過了預計回來那天：問一次玩完了嗎
 // 登入過就連上雲端（沒網路也沒關係，連上網會再試）
 if (SY.uid) fbInit().catch(() => {});
 // 新版下載好了就提示，不用等下次打開（第一次安裝不提示）
