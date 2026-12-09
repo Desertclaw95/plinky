@@ -669,9 +669,9 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .plan3 .nosal{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5}
 .mact{display:flex;gap:12px;align-items:center;margin-top:10px}.mact .btn{flex:1;margin:0}
 /* 存錢筒小豬說話 */
-.sp-say{position:absolute;right:98px;top:-2px;z-index:2;background:#FFF1F4;border:1.5px solid #F6C6D2;color:#7A3B4E;font:600 13px/1.3 var(--font);padding:6px 10px;border-radius:14px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(6px) scale(.9);transform-origin:100% 50%;transition:opacity .2s,transform .3s var(--ease)}
+.sp-say{position:absolute;right:98px;bottom:calc(100% - 28px);max-width:calc(100% - 170px);width:max-content;z-index:2;background:#FFF1F4;border:1.5px solid #F6C6D2;color:#7A3B4E;font:600 13px/1.3 var(--font);padding:6px 10px;border-radius:14px;pointer-events:none;opacity:0;transform:translateX(6px) scale(.9);transform-origin:100% 100%;transition:opacity .2s,transform .3s var(--ease)}
 .sp-say.on{opacity:1;transform:none}
-.sp-say::after{content:"";position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left-color:#F6C6D2;border-right:0}
+.sp-say::after{content:"";position:absolute;right:-7px;bottom:7px;border:7px solid transparent;border-left-color:#F6C6D2;border-right:0}
 :root[data-theme="dark"] .sp-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root[data-theme="dark"] .sp-say::after{border-left-color:#7A4A5C}
 .askcard{background:var(--primary-soft);border-radius:20px;padding:16px;margin:4px 0 8px;display:grid;gap:10px}
 .askcard h3{margin:0;font-size:16px;color:var(--primary-ink)}
@@ -1984,7 +1984,7 @@ function helpPage(){
     <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
     <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
     <section><h3>跟小豬玩</h3><ul>
-      <li>點一下摸摸牠；連點 3 下會轉圈、5 下會害羞、8 下會暈頭轉向。</li>
+      <li>點一下摸摸牠；連點 3 下會轉圈、5 下會害羞、8 下會暈頭轉向。存錢頁的撲滿小豬也一樣。</li>
       <li>按住小豬可以把牠拎起來，放手會掉下來。</li>
       <li>按住首頁的分類、拖到小豬身上是「餵牠」：牠嚼一嚼，就打開那個分類的記帳。</li>
       <li>設定裡打開「搖一搖手機」，在首頁搖手機，牠會說存錢筒有多少。</li>
@@ -2155,7 +2155,7 @@ function spCardHTML(){
     tight:`比你最近平均每天花的 NT$ ${fmt(p.avg)} 少一點，要稍微省。`, ok:'照這樣花，就存得到。'}[p.level] || '';
   const sug = (p.level === 'bad' || p.level === 'no') && p.sug !== sp ? ` <button type="button" class="linkbtn" data-act="sp3-sug" data-v="${p.sug}">改成建議的 ${fmt(p.sug)}</button>` : '';
   const dc = p.level === 'ok' ? 'var(--ok)' : p.level === 'tight' ? 'var(--warn)' : 'var(--bad)';
-  const sum = `<button type="button" class="sumrow" data-act="sp3-open" aria-expanded="${spOpen}" aria-label="每月想存 NT$ ${fmt(sp)}，每天大約可以花 ${fmt(per)}${spOpen ? '' : '，按一下調整'}"><span class="t"><span>每月想存</span><b><small>NT$</small>${fmt(sp)}</b><span>每天大約可以花 <em class="${p.level}">NT$ ${fmt(per)}</em></span></span><span class="adj" aria-hidden="true">調整</span></button>`;
+  const sum = `<button type="button" class="sumrow" data-act="sp3-open" aria-expanded="${spOpen}" aria-label="每月想存 NT$ ${fmt(sp)}，每天大約可以花 ${fmt(per)}${spOpen ? '' : '，按一下調整'}"><span class="t"><span>每月想存</span><b><small>NT$</small>${fmt(sp)}</b>${spOpen ? '' : `<span>每天大約可以花 <em class="${p.level}">NT$ ${fmt(per)}</em></span>`}</span><span class="adj" aria-hidden="true">調整</span></button>`;
   if (!spOpen) return `<div class="plan3">${sum}${p.level === 'bad' || p.level === 'no' ? `<p class="sumwarn">${msg}</p>` : ''}</div>`;
   return `<div class="plan3 open">${sum}<div class="spfold"><div class="spbody">
     <input class="coinrange" type="range" min="0" max="${max}" step="500" value="${sp}" style="--p:${pct}%" aria-label="每月想存" aria-valuetext="NT$ ${fmt(sp)}，每天大約可以花 ${fmt(per)}" data-spr>
@@ -2241,7 +2241,7 @@ function wardrobeSheet(){   // 小豬衣櫃：解鎖過的點一下戴上、再�
     <div class="ward">${WEAR.map(([w, n, at, ic]) => { const lock = !got.includes(w);
       return `<button type="button" data-act="wear" data-k="${w}" class="${lock ? 'lock' : ''}${k === w ? ' on' : ''}" ${lock ? 'aria-disabled="true"' : `aria-pressed="${k === w}"`}><svg viewBox="0 0 28 28" aria-hidden="true">${ic}</svg>${n}<small>${lock ? `存到 ${at / 10000} 萬` : k === w ? '戴著' : '點一下戴'}</small></button>`; }).join('')}</div>
     <p class="note-p">${recStreak() >= 7 ? (k === 'hat' ? `已經連續記帳 ${recStreak()} 天；戴著帽子，所以皇冠先收起來。` : (crownOn() ? `已經連續記帳 ${recStreak()} 天，首頁小豬戴著皇冠。` : `已經連續記帳 ${recStreak()} 天，下次打開首頁，小豬就會戴上皇冠。`)) : `連續記帳 7 天，首頁小豬會戴上皇冠${recStreak() ? `；現在連續 ${recStreak()} 天` : ''}。`}</p>
-    <div class="wardtips"><b>跟小豬玩</b><ul><li>點一下摸摸；連點 3、5、8 下有不同反應</li><li>按住小豬可以拎起來</li><li>按住首頁的分類拖給牠，就是記一筆</li></ul></div>`, false);
+    <div class="wardtips"><b>跟小豬玩</b><ul><li>點一下摸摸；連點 3、5、8 下有不同反應（存錢頁的小豬也是）</li><li>按住小豬可以拎起來</li><li>按住首頁的分類拖給牠，就是記一筆</li></ul></div>`, false);
 }
 function goalSheet(id){
   const g = id ? (D.goals || []).find(x => x.id === id) : null; S.goalId = g ? g.id : null;
@@ -2541,10 +2541,10 @@ const WEAR = [   // [代號, 名稱, 存錢筒要到多少, 衣櫃小圖]
 const pigWear = () => D && D.pigWear && (D.pigGot || []).includes(D.pigWear) && PIG_ACC[D.pigWear] ? D.pigWear : '';
 const pigAccSVG = () => PIG_ACC[pigWear()] || '';
 const wearName = k => (WEAR.find(w => w[0] === k) || [])[1] || '';
-function wearCheck(){   // 存錢筒到了就解鎖，並且自動戴上最新的那件；回傳新解鎖的 [代號, 名稱]（沒有就 null）
+function wearCheck(){   // 存錢筒到了就解鎖；本來沒戴東西才自動戴上（戴最先解鎖的那件）；回傳新解鎖的 [代號, 名稱]（沒有就 null）
   const bal = potBalance(), got = D.pigGot || [], nw = WEAR.filter(w => bal >= w[2] && !got.includes(w[0]));
   if (!nw.length) return null;
-  D.pigGot = [...got, ...nw.map(w => w[0])]; D.pigWear = nw[nw.length - 1][0]; save();
+  D.pigGot = [...got, ...nw.map(w => w[0])]; if (!pigWear()) D.pigWear = nw[0][0]; save();
   return nw[nw.length - 1];
 }
 function recStreak(){   // 連續記帳幾天（今天還沒記就從昨天往回數；確認過零支出的也算）；recStreak.from＝這一串從哪天開始
@@ -2663,10 +2663,17 @@ const PIG = (() => {
   const SAVE_LINES = {ok:['照這樣存得到喔', '存錢中～'], tight:['存錢的計畫還在進行'], over:['想存的錢還在喔']};
   const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : any((LINES[P.st] || LINES.ok).concat(D.savePlan > 0 ? SAVE_LINES[P.st] || [] : []));
   const roam = () => maxX() - minX() > 140;   // 小豬夠小、可以走整條進度條
+  let sliding = false;
   function placeBubble(){   // 跟在小豬旁邊：小豬在左半邊就放右邊，反之放左邊
-    if (!bubble.classList.contains('side')) return;
-    const right = W() - (P.x + SIZE) - 12, left = P.x - 12;
-    bubble.style.maxWidth = Math.max(120, Math.max(left, right)) + 'px';   // 放不下就換行，不跑出卡片
+    if (!bubble.classList.contains('side') || sliding) return;
+    bubble.style.maxWidth = ''; bubble.style.whiteSpace = 'nowrap';   // 一律一行：兩行的泡泡會往上長、蓋到「今天額度」那行字
+    let right = W() - (P.x + SIZE) - 12, left = P.x - 12; const need = bubble.offsetWidth;
+    if (need > Math.max(left, right) && !P.lift && maxX() - 12 >= need) {   // 兩邊都放不下：小豬滑到最右邊，泡泡放左邊
+      sliding = true; el.style.transition = 'transform .35s ease-out'; P.x = maxX(); place(); sliding = false;
+      clearTimeout(placeBubble.t); placeBubble.t = setTimeout(() => { el.style.transition = ''; }, 400);
+      right = W() - (P.x + SIZE) - 12; left = P.x - 12;
+    }
+    if (need > Math.max(left, right)) { bubble.style.whiteSpace = ''; bubble.style.maxWidth = Math.max(120, Math.max(left, right)) + 'px'; }   // 卡片實在太窄才換行
     const w = bubble.offsetWidth, onRight = right >= w || right >= left;
     bubble.classList.toggle('r', onRight);
     bubble.style.left = Math.max(4, Math.min(W() - w - 4, onRight ? P.x + SIZE + 8 : P.x - w - 8)) + 'px';
@@ -4785,9 +4792,15 @@ SPFX = {
       if (i === 2) { if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); spSay(`收到，每個月存 ${fmtN(v)}`); ppTail(pig); } }));
   }
 };
+const ppTap = {};
 document.addEventListener('click', e => {   // 點撲滿小豬：轉過來看你、跳一下、說目標進度（睡著會先被吵醒）
   const pig = e.target.closest('#v-save .potpig'); if (!pig) return;
   ppHold(2000);
+  const n = ppTap.n = Date.now() - (ppTap.t || 0) < 900 ? (ppTap.n || 0) + 1 : 1; ppTap.t = Date.now();   // 跟首頁小豬一樣：連點 3、5、8 下
+  if (n === 3) { ppFace(pig, true); ppEye(pig, 'happy'); if (!rm()) pig.animate([{transform:'none'}, {transform:'translateY(-16px) rotate(180deg)', offset:.5}, {transform:'rotate(360deg)'}], {duration:700, easing:'ease-in-out'}); spSay(rm() ? '好好玩～' : '轉圈圈～', 1500); return ppBack(pig, 1800); }
+  if (n === 5) { ppEye(pig, 'closed'); spSay('不要一直看我啦', 1800); return ppBack(pig, 1900); }
+  if (n === 8) { ppEye(pig, 'surprise'); if (!rm()) wobble(pig); spSay('頭好暈～', 1800); return ppBack(pig, 2200); }
+  if (n > 2) { ppHop(pig, 6); return; }   // 其他下數：輕輕跳一下
   if (pig.dataset.eye === 'closed' && ppNight()) { ppEye(pig, 'surprise'); spSay('還想睡…', 1400); return ppBack(pig, 1200); }
   ppFace(pig, true); ppEye(pig, 'happy'); ppHop(pig); ppTail(pig);
   const gs = goalRows(), g = gs.find(x => x.got < x.target) || gs[0];
