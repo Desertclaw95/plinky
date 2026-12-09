@@ -739,6 +739,84 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 @keyframes sps-spk{0%,60%{opacity:0;transform:scale(0)}78%{opacity:1;transform:translate(-30px,-30px) scale(1.1) rotate(45deg)}100%{opacity:0;transform:translate(-44px,-44px) scale(.6)}}
 @keyframes sps-spk2{0%,62%{opacity:0;transform:scale(0)}80%{opacity:1;transform:translate(34px,-36px) scale(1)}100%{opacity:0;transform:translate(48px,-50px) scale(.6)}}
 @keyframes sps-spk3{0%,64%{opacity:0;transform:scale(0)}82%{opacity:1;transform:translate(0,-52px) scale(.8)}100%{opacity:0;transform:translate(0,-70px) scale(.5)}}
+
+/* ===== 晚上回顧（設計稿/晚上回顧/）===== */
+.rvchip{margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px 0 9px;border:0;border-radius:999px;font-size:12.5px;white-space:nowrap;font-family:inherit}
+.rvchip svg{width:14px;height:14px;flex:none}
+.rvchip.go{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 8px rgba(47,95,208,.28)}
+.rvchip.go::after{content:"";position:absolute;right:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:#F2B544;border:2px solid var(--surface)}
+.rvchip.done{background:var(--ok-soft);color:var(--ok)}
+.rvchip.pop{animation:rv-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.rvchip.pop .rv-moon{animation:rv-moon .7s .35s ease-in-out}
+.rvchip.pop::after{animation:rv-blink .5s .5s 2}
+.rvchip.draw path{stroke-dasharray:24;animation:rv-draw .45s .15s ease-out both}
+@keyframes rv-pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rv-moon{0%,100%{transform:rotate(0)}30%{transform:rotate(-22deg)}65%{transform:rotate(14deg)}}
+@keyframes rv-blink{50%{opacity:.15}}
+@keyframes rv-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.rv{display:grid;gap:12px}
+.rvhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.rvhead h3{margin:0;font-size:17px;text-align:center}
+.rvhead .iconbtn{justify-self:end}
+.rvdots{display:flex;gap:6px;align-items:center}
+.rvdots i{width:7px;height:7px;border-radius:9px;background:var(--track);transition:width .34s var(--ease),background .34s}
+.rvdots i.ok{background:color-mix(in srgb,var(--primary) 45%,var(--surface))}
+.rvdots i.on{width:20px;background:var(--primary)}
+.rvbody{display:grid;gap:12px}
+.rvbody.in{animation:rv-in .34s var(--ease) both}
+@keyframes rv-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.rvq{margin:2px 0 0;font-size:20px;font-weight:600;line-height:1.35}
+.rvmuted{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.rvlist{display:grid;background:var(--bg);border-radius:16px;padding:4px 12px;max-height:240px;overflow-y:auto}
+.rvit{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
+.rvit+.rvit{border-top:1px solid var(--line)}
+.rvit .cic{width:30px;height:30px;border-radius:10px;flex:none}
+.rvit .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvit .t{color:var(--muted);font-size:12.5px;margin-left:6px}
+.rvit .a{font-variant-numeric:tabular-nums}
+.rvit .a.in{color:var(--ok)}
+.rvit .tick{width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none;transform:scale(0)}
+.rvit .tick svg{width:13px;height:13px}
+.rvsum{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);padding:0 2px}
+.rvsum b{color:var(--text);font-variant-numeric:tabular-nums}
+.rvsum b.over{color:var(--bad)}
+.rvbtns{display:grid;gap:8px}
+.rvbtns .btn{min-height:46px}
+.rvfact{background:var(--bg);border-radius:18px;padding:14px 16px;display:grid;gap:9px}
+.rvfact .k{font-size:12px;color:var(--muted);letter-spacing:1px}
+.rvfact .v{font-size:17px;line-height:1.5}
+.rvfact em{font-style:normal;color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.rvfact hr{border:0;border-top:1px dashed var(--line);margin:0}
+.rvrookie{display:grid;gap:6px}
+.rvtag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);margin-right:6px}
+.rvprog{position:relative;height:8px;background:var(--track);border-radius:9px}
+.rvprog i{display:block;height:100%;background:color-mix(in srgb,var(--primary) 45%,var(--surface));border-radius:9px}
+.rvprog .star{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;opacity:0}
+.rvent{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 12px}
+.rvent .cic{width:32px;height:32px;border-radius:10px;flex:none}
+.rvit .cic,.rvent .cic{display:grid;place-content:center}.rvit .cic .ico,.rvent .cic .ico{width:17px;height:17px}
+.rvent .n{flex:1;font-size:15px;min-width:0}.rvent .n span{display:block;font-size:12.5px;color:var(--muted)}
+.rvent .a{font-size:17px;font-variant-numeric:tabular-nums}
+.rvstamp{position:absolute;right:86px;top:50%;margin-top:-17px;height:34px;padding:0 10px;border:2.5px solid var(--primary);border-radius:10px;color:var(--primary);font-size:14px;font-weight:700;display:grid;place-items:center;transform:rotate(-12deg);opacity:0;pointer-events:none;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.rvql{margin:2px 0 -4px;font-size:14px;color:var(--muted)}
+.rvchips{display:flex;flex-wrap:wrap;gap:8px}
+.rvchips .chip{min-height:38px;padding:0 15px;font-size:14px}
+.rvend{display:grid;justify-items:center;text-align:center;gap:6px;padding-top:2px}
+.rvpig{position:relative;width:100px;height:100px}
+.rvpig svg{width:100%;height:100%;overflow:visible}
+.rvcoin{position:absolute;left:44px;top:-6px;width:22px;height:22px;opacity:0}
+.rvend .rvq{font-size:20px}
+.rvrows{display:grid;background:var(--bg);border-radius:16px;padding:2px 14px}
+.rvrows div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;font-size:14.5px}
+.rvrows div+div{border-top:1px solid var(--line)}
+.rvrows span{color:var(--muted)}
+.rvrows b{font-variant-numeric:tabular-nums;margin-left:auto}
+.rvrows b.ok{color:var(--ok)}.rvrows b.tight{color:var(--warn)}.rvrows b.over{color:var(--bad)}
+.rvrows small{font-size:12px;color:var(--muted);margin-left:6px}
+.rvans{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.rvans b{font-weight:500;color:var(--text)}
+@media (prefers-reduced-motion: reduce){.rvchip.pop,.rvchip.pop .rv-moon,.rvchip.pop::after,.rvchip.draw path,.rvbody.in{animation:none}.rvbody.in{animation:rv-fade .2s both}}
+@keyframes rv-fade{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -1019,6 +1097,7 @@ function openSheet(html, focusFirst = true){
 function closeSheet(){
   if (S.entry) dimRing(null);
   S.entry = null; sheet.classList.remove('on'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); PIG.hold(false);
+  if (S.rv) { S.rv = null; rvRefreshChip(); }   // 晚上回顧關掉：做完的話入口換成「回顧好了」
   const r = returnFocus; returnFocus = null; if (r && document.contains(r)) setTimeout(() => r.focus({preventScroll:true}), 0);
 }
 function openFull(title, body, closable = true, animate = true, right = ''){
@@ -1122,7 +1201,7 @@ function todayHTML(){
       else over = `這個月已經超過 NT$ ${fmt(-k.monthLeft)}，接下來幾天盡量不花`;
     }
     hero = `<div class="hero st-${k.st}">
-      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span></div>
+      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span>${rvChipHTML()}</div>
       <div class="big">${big}</div>
       <div class="quota num">${quota}</div>
       <div class="yard"><div class="bar" role="img" aria-label="今天的額度已用 ${pct}%"><i style="width:${pct}%"></i></div></div>
@@ -1234,6 +1313,7 @@ function saveEntry(){
   D.entries.push(e); save();
   closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out') PIG.dong();
   toast(`已記下「${e.n}」NT$ ${fmt(e.a)}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
+  if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
 }
 let shownBig = null;
 function animateBig(from, to){
@@ -1323,6 +1403,7 @@ function editSheet(id){
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
     <label class="field">備註<input id="ed-note" type="text" value="${esc(e.note)}"></label>
     ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread') : ''}
+    ${e.worth || e.why ? `<p class="rvans">晚上回顧問過：<b>${rvAnswer(e)}</b></p>` : ''}
     ${e.fixedId ? '<p class="note-p">這筆是固定收支自動記的。改金額只改這一期；刪掉就是跳過這一期，不會再自動補記。</p>' : ''}
     <div class="acts"><button type="button" class="btn" data-act="edit-save">儲存</button><button type="button" class="btn danger" data-act="edit-del">刪除這筆</button></div>`);
 }
@@ -1574,6 +1655,7 @@ function settings(){
     <div class="h3">其他</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="theme"><div>外觀</div><b>${{system:'跟著系統', light:'淺色', dark:'深色'}[D.theme]}</b></button>
+      <button type="button" class="setrow" data-act="rv-hour"><div>晚上回顧<br><span>這個時間後，首頁卡片右上角出現回顧</span></div><b>晚上 ${rvHour() - 12} 點</b></button>
       <button type="button" class="setrow" data-act="sound"><div>記帳音效<br><span>記一筆時小豬「咚」一聲</span></div><b>${PIG.soundOn() ? '開' : '關'}</b></button>
       <button type="button" class="setrow" data-act="splash"><div>開場動畫<br><span>打開 app 時銅板投進小豬（10 分鐘內再打開不播）</span></div><b>${{day:'每天一次完整版', short:'都播短版', off:'關閉'}[localStorage.getItem('plinky.splashMode') || 'day']}</b></button>
       <button type="button" class="setrow" data-act="splashsnd"><div>開場音效<br><span>開場時叮叮咚咚（iPhone 通常不會出聲）</span></div><b>${localStorage.getItem('plinky.splashSound') === '1' ? '開' : '關'}</b></button>
@@ -1598,7 +1680,7 @@ function itemsPage(){
   const cats = activeCats().concat(D.cats.filter(c => c.off && D.items.some(i => i.c === c.id)));
   const groups = cats.map(c => ({c, items:D.items.map((it, i) => ({...it, i})).filter(it => it.c === c.id)}));
   openFull('常用項目', `<div class="pad setpage">
-    <p class="note-p">記帳時分類下面會出現這些按鈕，一點就帶入，也可以在記帳時按「＋ 新增」直接加。有小點的是「要留意」，晚上回顧做好以後會優先抽問。</p>
+    <p class="note-p">記帳時分類下面會出現這些按鈕，一點就帶入，也可以在記帳時按「＋ 新增」直接加。有小點的是「要留意」，晚上回顧會優先抽問。</p>
     ${groups.map(g => `<div class="igroup"><div class="ighead"><span class="igdot" style="background:var(--c-${g.c.c})"></span>${esc(g.c.n)}${g.c.off ? '（收起來了）' : ''}</div>
       <div class="pool">${g.items.map(it => `<button type="button" class="ichip" data-itemedit="${it.i}">${esc(it.n)}${it.watch ? '<span class="wdot" aria-label="要留意"></span>' : ''}</button>`).join('')}${g.c.off ? '' : `<button type="button" class="ichip iadd" data-itemnew="${g.c.id}" aria-label="在${esc(g.c.n)}新增常用項目">${ico('plus')}</button>`}</div></div>`).join('')}
   </div>`, true, true, `<span class="count" style="padding-right:8px">${D.items.length} 個</span>`);
@@ -1661,20 +1743,21 @@ function itemSheet(i, cat){
 function helpPage(){
   openFull('這個 App 怎麼算', `<div class="doc">
     <section><h3>今天還能花</h3><p>今天額度 =（這個月可以花 − 今天以前已經花的）÷ 這個月剩下的天數。今天還能花 = 今天額度 − 今天已經花的。綠色是充裕，琥珀色是偏緊，紅色是超支。</p></section>
-    <section><h3>分攤到這個月</h3><p>高鐵票、運動課這種偶爾的大錢，記的時候可以選「分攤到這個月」：這筆平均分到這個月剩下的每一天，不會讓今天一下子變超支。月底的總帳一樣。金額超過今天額度時會自動幫你選好，不對可以改回「算今天」。</p></section>
+    <section><h3>分攤到這個月</h3><p>高鐵票、運動課這種偶爾的大錢，記的時候可以選「分攤到這個月」：這筆平均分到這個月剩下的每一天，不會讓今天一下子變超支。月底的總帳一樣。一律預設「算今天」，金額超過今天額度時旁邊會提醒你可以分攤，要不要分攤由你自己選。</p></section>
     <section><h3>月預算和每月想存</h3><p>月預算 ＝ 薪水 − 每月想存。在「每月想存」按儲存，月預算就會改成這個數字（薪水跟固定收入裡的「薪水」是同一個；不知道薪水時，想存多 1,000，月預算就少 1,000），每天可以花的錢也跟著變，照首頁的額度花就存得到。設定想存時會幫你試算每天大約可以花多少：不到 300 元，或比你最近 30 天平均每天花的少很多，會提醒你並給建議金額。</p></section>
     <section><h3>這個月可以花</h3><p>月預算扣掉這個月的固定支出（房租、手機月租等）。每年一次的項目（例如保險）只在扣款那個月扣。月中才開始用的話，第一個月只算剩下的天數。</p></section>
     <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
     <section><h3>收入</h3><p>收入不影響今天還能花，只會出現在明細的合計。</p></section>
     <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
+    <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
     <section><h3>明細的月曆</h3><p>每一格是那天的日常花費（不含固定支出，分攤的那筆照分攤後的金額算），跟當天額度比：綠色是沒超過，琥珀色是用到八成以上，紅色是超過。當天額度 = 這個月可以花 ÷ 這個月的天數。小圓點代表那天有固定支出或收入。</p></section>
   </div>`);
 }
 function exportCSV(){
-  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支','分攤到整個月']];
+  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支','分攤到整個月','值不值得','為什麼花']];
   D.entries.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(e =>
-    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '', e.spread ? '是' : '']));
+    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '', e.spread ? '是' : '', rvLabel(RV_WORTH, e.worth), rvLabel(RV_WHY, e.why)]));
   const csv = '﻿' + rows.map(r => r.map(v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = `咚咚豬-${todayStr()}.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -1969,7 +2052,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -2435,6 +2518,321 @@ const PIG = (() => {
   };
 })();
 
+/* ===== 晚上回顧（第二版；設計稿 設計稿/晚上回顧/）=====
+   每天晚上（預設 9 點，設定可改）首頁卡片右上角出現「晚上回顧」，點開是 3～4 步的面板：
+   今天都記了嗎 → 今天的一件事（觀察規則挑一條）→ 有抽到就問一筆值不值得 → 收尾（明天起每天可以花多少）。
+   一天只有一次、不跳通知，不點也沒關係。數字都由 App 算，句子只負責說明。
+   資料 D.rv（跟著設定同步）＝ {log:{日期:{done, ask, zero, fact}}, last:{觀察:上次講的日期}, n:{觀察:講過幾次}, lastAsk, streak:{n, d}}，只留 14 天；
+   抽查的答案存在那一筆帳上（worth 值不值得、why 為什麼花、rvSkip 跳過），明細點開看得到。 */
+const rvHour = () => D.rvHour ?? 21;
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const dayDiff = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);   // 從 a 到 b 幾天
+const rvSeed = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };   // 同一天兩台手機抽到同一筆
+const RV_WORTH = [['good','值得'],['meh','普通'],['bad','不值得']];
+const RV_WHY = [['need','需要'],['want','想要'],['treat','犒賞自己'],['peer','被揪'],['impulse','衝動']];
+const rvLabel = (arr, k) => (arr.find(x => x[0] === k) || [null, ''])[1];
+const rvAnswer = e => [rvLabel(RV_WORTH, e.worth), rvLabel(RV_WHY, e.why)].filter(Boolean).join(' · ');
+// 抽中機率：預設分類照功能規劃的「常抽／有時抽／偶爾抽」；使用者自己建的「想花才花」分類用偶爾抽
+const RV_RATE = {shop:1, fun:1, clothes:1, tech:1, drink:.8, snack:.8, social:.8, sub:.8, food:.6, beauty:.6};
+const RV_MOON = '<svg class="rv-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+const RV_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const RV_COIN = '<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46" fill="#F2B544"/><circle cx="46" cy="46" r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M22 29 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></svg>';
+const RV_EYE = {happy:'<path d="M306 274 q18 -24 36 0" fill="none" stroke="#4A2E0E" stroke-width="11" stroke-linecap="round"/>',
+  open:'<ellipse cx="324" cy="268" rx="13" ry="17" fill="#4A2E0E"/><circle cx="328" cy="261" r="5" fill="#fff"/><path d="M376 206 q16 24 0 34 q-16 -10 0 -34z" fill="#7DB8EE"/>',
+  sad:'<ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M302 248 q18 -18 40 -8" fill="none" stroke="#9C4A60" stroke-width="9" stroke-linecap="round"/>'};
+const rvPigSVG = eye => `<svg viewBox="40 20 440 450" aria-hidden="true"><ellipse cx="256" cy="436" rx="150" ry="16" fill="var(--primary-soft)"/><rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/><path d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/><ellipse cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/><path d="M296 204 l34 -58 l30 74z" fill="#E995A9"/><ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/>${RV_EYE[eye] || RV_EYE.happy}<ellipse cx="318" cy="322" rx="22" ry="12" fill="#F08A8A" opacity=".7"/><rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/></svg>`;
+const rvRM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvOuts = () => D.entries.filter(e => e.type === 'out' && !e.fixedId);
+const r100 = n => Math.round(n / 100) * 100;
+const CN = ['零','一','二','三','四','五','六','七','八','九','十'];
+function rvData(){ if (!D.rv || typeof D.rv !== 'object') D.rv = {}; const r = D.rv; r.log = r.log || {}; r.last = r.last || {}; r.n = r.n || {}; return r; }
+function rvToday(){ const r = rvData(), t = todayStr(); return r.log[t] || (r.log[t] = {}); }
+
+/* ---- 首頁卡片右上角的入口 ---- */
+function rvState(){   // 'go' 還沒做（晚上才出現）、'done' 做完了、null 不放
+  if (!D.setupDone || D.budget == null) return null;
+  const L = D.rv && D.rv.log && D.rv.log[todayStr()];
+  if (L && L.done) return 'done';
+  return new Date().getHours() >= rvHour() ? 'go' : null;
+}
+let rvShown = null, rvJustDone = false;   // 這次打開 App 已經出現過哪一種入口（動畫只播一次）
+function rvChipHTML(){
+  const s = rvState(), fx = s && s !== rvShown ? (s === 'go' ? ' pop' : rvJustDone ? ' draw' : '') : '';
+  rvShown = s; if (!s) return '';
+  return s === 'go' ? `<button type="button" class="rvchip go${fx}" data-act="rv-open" aria-label="晚上回顧，今天還沒做">${RV_MOON}晚上回顧</button>`
+    : `<button type="button" class="rvchip done${fx}" data-act="rv-open" aria-label="今天回顧好了，點一下再看">${RV_CHECK}回顧好了</button>`;
+}
+function rvRefreshChip(){   // 只換入口，不重畫整個首頁（到了晚上、做完、過了半夜）
+  if (S.tab !== 'today' || rvState() === rvShown) return;
+  const top = views.today.querySelector('.hero .herotop'); if (!top) return;
+  const old = top.querySelector('.rvchip'); if (old) old.remove();
+  top.insertAdjacentHTML('beforeend', rvChipHTML());
+}
+setInterval(() => { if (!sheet.classList.contains('on')) rvRefreshChip(); }, 30000);
+
+/* ---- 第三步：抽一筆來問 ----
+   每隔 2～4 天抽 1 筆最近 3 天內的支出（一個月大約 8～10 筆）；只抽「想花才花」的分類和「要留意」的項目，
+   要留意的、這週買 3 次以上的、金額大的比較容易抽到。答過或跳過的不會再問。 */
+function rvPickAsk(){
+  const r = rvData(), t = todayStr(), L = r.lastAsk;
+  if (L && dayDiff(L, t) < 2 + Math.floor(rvSeed(L) * 3)) return '';
+  const daily = Math.max((calc() || {}).daily || 0, 100), wk = {};
+  rvOuts().filter(e => e.date >= addDays(t, -6)).forEach(e => wk[e.n] = (wk[e.n] || 0) + 1);
+  const pool = rvOuts().filter(e => e.date >= addDays(t, -2) && e.date <= t && !e.worth && !e.why && !e.rvSkip).map(e => {
+    const c = catOf(e.c), it = D.items.find(x => x.n === e.n), watch = !!(it && it.watch);
+    if (!c.w && !watch) return null;
+    let w = RV_RATE[c.id] ?? .35;
+    if (watch) w = Math.max(w, 1) * 3;
+    if ((wk[e.n] || 0) >= 3) w *= 2;
+    return {e, w:w * (1 + Math.min(2, e.a / daily))};
+  }).filter(Boolean);
+  if (!pool.length) return '';
+  let x = rvSeed(t + (D.startDate || '')) * pool.reduce((s, p) => s + p.w, 0);
+  for (const p of pool) if ((x -= p.w) < 0) return p.e.id;
+  return pool[pool.length - 1].e.id;
+}
+
+/* ---- 第二步：觀察規則 ----
+   每條觀察講「發現」和「影響」（建議和挑戰留給週報告）；打分數挑最高的一條，同一條 5 天內不重複，每條有 3 種說法輪流用。
+   前 14 天（記帳天數）是新手期：只講不需要歷史資料的事。 */
+function rvRecDays(){   // 記過帳的天數（確認過零支出的也算）
+  const s = new Set(D.entries.filter(e => !e.fixedId).map(e => e.date));
+  Object.entries((D.rv && D.rv.log) || {}).forEach(([d, v]) => { if (v.zero) s.add(d); });
+  return s.size;
+}
+function rvProjLine(k){   // 照現在每天平均的速度，月底會剩多少（跟「這個月總覽」同一個算法）
+  const n = new Date(), fd = monthFirstDay(n.getFullYear(), n.getMonth()), el = n.getDate() - fd + 1, spent = k.before + k.today;
+  if (!spent) return '';
+  const p = Math.round(k.plan - spent / Math.max(el, 1) * (el + k.daysLeft - 1));
+  return p >= 0 ? `照現在的速度，月底大約能多存 <em>NT$ ${fmt(p)}</em> 進存錢筒。`
+    : `照現在的速度，月底會超出大約 <em>NT$ ${fmt(-p)}</em>${k.monthLeft > 0 && k.daysLeft > 1 ? `；明天起每天 NT$ ${fmt(Math.floor(k.monthLeft / (k.daysLeft - 1)))} 以內就能打平` : ''}。`;
+}
+const rvTomorrow = k => k.daysLeft > 1 && k.monthLeft > 0 ? Math.floor(k.monthLeft / (k.daysLeft - 1)) : null;
+function rvStreak(){   // 這個月連續幾天沒超過額度（跟明細月曆同一個額度：這個月可以花 ÷ 天數）
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth(), mk = monthKey(y, m), days = daysIn(y, m), fd = monthFirstDay(y, m), allow = monthAllow(mk);
+  if (allow == null) return 0;
+  const carry = D.carry && D.carry.m === mk ? D.carry.a : 0, quota = (allow - monthFixedOut(y, m) - carry) / (days - fd + 1);
+  const spent = Array(days + 1).fill(0);
+  rvOuts().filter(e => e.date.startsWith(mk)).forEach(e => { const d = +e.date.slice(8); if (e.spread) { for (let i = d; i <= days; i++) spent[i] += e.a / (days - d + 1); } else spent[d] += e.a; });
+  let c = 0; for (let d = n.getDate(); d >= fd && Math.round(spent[d]) <= quota; d--) c++;
+  return c;
+}
+function rvFacts(k, rookie){
+  const t = todayStr(), outs = rvOuts(), F = [], add = (key, score, find, impact, k2) => F.push({key, score, find, impact, k2});
+  const todayOuts = outs.filter(e => e.date === t), spentToday = sum(todayOuts), tm = rvTomorrow(k);
+  const mk = t.slice(0, 7), n = new Date(), start = D.startDate || t;
+  // 今天零支出（確認過才算）
+  if (!todayOuts.length && rvToday().zero) add('zero', 80, ['今天零支出。', '今天一塊錢都沒花。', '今天沒有花錢。'],
+    tm != null ? `額度 NT$ ${fmt(Math.max(k.left, 0))} 留給明天，明天起每天可以花 <em>NT$ ${fmt(tm)}</em>。` : '額度留著，這個月剩下的錢會放進存錢筒。', '明天');
+  // 大筆支出：今天這筆是這個月最大的
+  const big = todayOuts.slice().sort((a, b) => b.a - a.a)[0];
+  if (big && big.a >= Math.max(1000, k.daily * 1.5) && !outs.some(e => e.date.startsWith(mk) && e.a > big.a)) {
+    const nm = esc(big.n);
+    add('big:' + big.id, 60, [`今天的${nm} NT$ ${fmt(big.a)}，是這個月最大的一筆。`, `這個月最大的一筆是今天的${nm}，NT$ ${fmt(big.a)}。`, `今天記了一筆比較大的：${nm} NT$ ${fmt(big.a)}。`],
+      big.spread ? `已經分攤到這個月，每天少大約 <em>NT$ ${fmt(Math.ceil(big.a / k.daysLeft))}</em>，不會全壓在今天。`
+      : k.daysLeft > 1 ? `這筆讓之後每天少大約 <em>NT$ ${fmt(Math.ceil(big.a / (k.daysLeft - 1)))}</em>；像這樣偶爾的大錢，記的時候可以選「分攤到這個月」。` : '', '影響');
+  }
+  // 連續幾天沒超過額度
+  const sk = rvStreak();
+  if (sk >= 3) add('streak', Math.min(50, 28 + sk * 2), [`連續 <em>${sk} 天</em>沒超過額度。`, `已經 <em>${sk} 天</em>都在額度內了。`, `這 ${sk} 天每天都沒超過額度。`], rvProjLine(k) || '省下的錢會分到之後每一天。');
+  // 快要扣款的固定支出（月初已經先扣，不影響額度）
+  D.fixed.filter(f => f.type === 'out').forEach(f => dueDates(f, addDays(t, 1), addDays(t, 3)).forEach(ds => {
+    const dd = dayDiff(t, ds), when = dd === 1 ? '明天' : dd === 2 ? '後天' : md(ds);
+    add(`fx:${f.id}:${ds}`, 22, [`${when}要扣${esc(f.n)} NT$ ${fmt(f.a)}。`, `${esc(f.n)} NT$ ${fmt(f.a)} ${when}扣款。`, `提醒一下，${when}是${esc(f.n)}的扣款日，NT$ ${fmt(f.a)}。`], '月初已經先從這個月可以花的錢扣掉了，不會影響每天的額度。', '影響');
+  }));
+  // 今天花最多的分類
+  const byCat = {}; todayOuts.forEach(e => byCat[e.c] = (byCat[e.c] || 0) + e.a);
+  const top = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
+  if (top) { const cn = esc(catOf(top[0]).n);
+    add('top', rookie ? 30 : 12, [`今天花最多的是<em>${cn}</em>，NT$ ${fmt(top[1])}。`, `今天的錢大多花在<em>${cn}</em>，一共 NT$ ${fmt(top[1])}。`, `<em>${cn}</em>是今天花最多的，NT$ ${fmt(top[1])}。`], rvProjLine(k)); }
+  if (!rookie) {
+    // 同樣的東西這週買很多次
+    const items = {}; outs.filter(e => e.date >= addDays(t, -6) && e.n !== catOf(e.c).n).forEach(e => { const o = items[e.n] || (items[e.n] = {c:0, s:0}); o.c++; o.s += e.a; });
+    Object.entries(items).forEach(([nm, o]) => {
+      if (o.c < 3) return;
+      const it = D.items.find(x => x.n === nm), yr = r100(o.s / 7 * 365), en = esc(nm);
+      add('item:' + nm, 50 + o.c * 5 + (it && it.watch ? 20 : 0), [`這週${en}買了 <em>${o.c} 次</em>，一共 NT$ ${fmt(o.s)}。`, `${en}這 7 天記了 <em>${o.c} 次</em>，加起來 NT$ ${fmt(o.s)}。`, `這週已經${en} <em>${o.c} 次</em>了，平均一次 NT$ ${fmt(o.s / o.c)}。`],
+        `照這個頻率，一年大約 <em>NT$ ${fmt(yr)}</em>；少買一半，存錢筒一年多 NT$ ${fmt(r100(yr / 2))}。`);
+    });
+    // 分類比平常多或少（這 7 天 vs 前 3 週的平均）
+    if (start <= addDays(t, -27)) {
+      const wk = {}, base = {};
+      outs.forEach(e => { if (e.date > t) return; if (e.date >= addDays(t, -6)) wk[e.c] = (wk[e.c] || 0) + e.a; else if (e.date >= addDays(t, -27)) base[e.c] = (base[e.c] || 0) + e.a / 3; });
+      Object.keys({...wk, ...base}).forEach(c => {
+        const w = Math.round(wk[c] || 0), b = Math.round(base[c] || 0), cn = esc(catOf(c).n);
+        if (b > 0 && w >= b * 1.3 && w - b >= 300) {
+          const r = w / b, more = r >= 2 ? `${Math.round(r * 10) / 10} 倍` : `${CN[Math.round((r - 1) * 10)] || '三'}成`;
+          add('up:' + c, 40 + Math.min(30, (w - b) / 100), [`這週${cn}花了 NT$ ${fmt(w)}，比平常多<em>${more}</em>。`, `${cn}這 7 天花了 <em>NT$ ${fmt(w)}</em>，平常一週大約 NT$ ${fmt(b)}。`, `這週${cn}花得比較多，比平常多了 <em>NT$ ${fmt(w - b)}</em>。`],
+            `照這樣，一個月會多花大約 <em>NT$ ${fmt(r100((w - b) * 30 / 7))}</em>。`);
+        } else if (b > 0 && w <= b * .7 && b - w >= 300) {
+          add('down:' + c, 45, [`這週${cn}比平常少花 <em>NT$ ${fmt(b - w)}</em>。`, `${cn}這 7 天只花了 NT$ ${fmt(w)}，平常一週大約 <em>NT$ ${fmt(b)}</em>。`, `這週${cn}省下 <em>NT$ ${fmt(b - w)}</em>。`],
+            `保持下去，一個月大約多存 <em>NT$ ${fmt(r100((b - w) * 30 / 7))}</em>。`);
+        }
+      });
+    }
+    // 跟上個月同期比
+    const pm = new Date(n.getFullYear(), n.getMonth() - 1, 1), pk = monthKey(pm.getFullYear(), pm.getMonth());
+    if (start <= pk + '-01') {
+      const pend = `${pk}-${pad(Math.min(n.getDate(), daysIn(pm.getFullYear(), pm.getMonth())))}`;
+      const cur = sum(outs.filter(e => e.date.startsWith(mk) && e.date <= t)), prev = sum(outs.filter(e => e.date.startsWith(pk) && e.date <= pend)), d = Math.abs(cur - prev);
+      if (d >= 500) add('mtd', (cur < prev ? 40 : 38) + Math.min(25, d / 200), cur < prev
+        ? [`這個月到今天，比上個月同期<em>少花 NT$ ${fmt(d)}</em>。`, `跟上個月同一段時間比，這個月少花了 <em>NT$ ${fmt(d)}</em>。`, `這個月目前花了 NT$ ${fmt(cur)}，上個月同期是 <em>NT$ ${fmt(prev)}</em>。`]
+        : [`這個月到今天，比上個月同期<em>多花 NT$ ${fmt(d)}</em>。`, `跟上個月同一段時間比，這個月多花了 <em>NT$ ${fmt(d)}</em>。`, `這個月目前花了 <em>NT$ ${fmt(cur)}</em>，上個月同期是 NT$ ${fmt(prev)}。`], rvProjLine(k));
+    }
+    // 宵夜時段（晚上 11 點到凌晨 4 點）
+    const late = outs.filter(e => e.date.startsWith(mk) && (e.time >= '23:00' || e.time < '04:00'));
+    if (late.length >= 4) { const s = sum(late), yr = r100(s / n.getDate() * 365);
+      add('late', 42, [`這個月晚上 11 點後花了 <em>${late.length} 次</em>，一共 NT$ ${fmt(s)}。`, `宵夜時段這個月記了 <em>${late.length} 筆</em>，加起來 NT$ ${fmt(s)}。`, `這個月有 <em>${late.length} 次</em>是半夜花的錢，一共 NT$ ${fmt(s)}。`],
+        `照這樣一年大約 <em>NT$ ${fmt(yr)}</em>；少一半就多存 NT$ ${fmt(r100(yr / 2))}。`); }
+    // 抽查結果：不值得、衝動的集中在哪個分類
+    const asked = {}; outs.filter(e => e.worth && e.date >= addDays(t, -29)).forEach(e => { const o = asked[e.c] || (asked[e.c] = {n:0, bad:0, s:0}); o.n++; if (e.worth === 'bad' || e.why === 'impulse') { o.bad++; o.s += e.a; } });
+    Object.entries(asked).forEach(([c, o]) => {
+      if (o.bad < 2 || o.bad * 2 < o.n) return;
+      const cn = esc(catOf(c).n), dd = k.daily > 0 ? Math.round(o.s / k.daily * 10) / 10 : 0;
+      add('worth:' + c, 55, [`被問過的${cn}，有 <em>${o.bad} 筆</em>你覺得不值得或是衝動買的。`, `${cn}抽查了 ${o.n} 筆，<em>${o.bad} 筆</em>不值得或衝動。`, `這個月問過的${cn}裡，<em>${o.bad} 筆</em>你不太滿意。`],
+        `這幾筆加起來 NT$ ${fmt(o.s)}${dd >= .5 ? `，差不多是 <em>${dd} 天</em>的額度` : ''}。`, '換算一下');
+    });
+  }
+  // 保底：今天花多少、額度還剩多少（一定有，不受 5 天不重複限制）
+  add('today', 1, [`今天花了 NT$ ${fmt(spentToday)}，${k.left >= 0 ? `額度還剩 <em>NT$ ${fmt(k.left)}</em>` : `超過額度 <em>NT$ ${fmt(-k.left)}</em>`}。`],
+    tm != null ? `明天起每天可以花 <em>NT$ ${fmt(tm)}</em>。` : rvProjLine(k), '明天');
+  return F;
+}
+function rvFact(k){
+  const r = rvData(), L = rvToday(), t = todayStr(), rookie = rvRecDays() < 14, F = rvFacts(k, rookie);
+  let f = L.fact && F.find(x => x.key === L.fact);
+  if (!f) {
+    f = F.filter(x => x.key === 'today' || !(r.last[x.key] && dayDiff(r.last[x.key], t) < 5)).sort((a, b) => b.score - a.score)[0];
+    L.fact = f.key; r.last[f.key] = t; r.n[f.key] = (r.n[f.key] || 0) + 1; save();
+  }
+  return {...f, find:f.find[((r.n[f.key] || 1) - 1) % f.find.length], rookie};
+}
+
+/* ---- 面板 ---- */
+const RV_STEP = {
+  check(k){
+    const t = todayStr(), list = D.entries.filter(e => e.date === t && !e.fixedId).sort((a, b) => a.time.localeCompare(b.time) || a.createdAt - b.createdAt), outs = list.filter(e => e.type === 'out');
+    if (!outs.length && !rvToday().zero) return `<p class="rvq">今天還沒記任何一筆</p><p class="rvmuted">確定真的沒花，才算零支出；忘了記的話現在補也可以。</p>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-zero">今天真的沒花</button><button type="button" class="btn ghost" data-act="rv-more">去記一筆</button></div>`;
+    return `<p class="rvq">今天都記了嗎？</p>
+      <div class="rvlist">${list.length ? list.map(e => `<div class="rvit"><span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span><span class="n">${esc(e.n)}<span class="t">${e.time}</span></span><span class="a ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : ''}${fmt(e.a)}</span><span class="tick">${RV_CHECK}</span></div>`).join('') : '<div class="rvit"><span class="n">今天零支出</span></div>'}</div>
+      <div class="rvsum"><span>今天花了 <b>NT$ ${fmt(sum(outs))}</b></span><span>${k.left >= 0 ? `額度還剩 <b>${fmt(k.left)}</b>` : `超過額度 <b class="over">${fmt(-k.left)}</b>`}</span></div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-yes">都記了</button><button type="button" class="btn ghost" data-act="rv-more">還有一筆沒記</button></div>`;
+  },
+  fact(k){
+    const f = rvFact(k), rd = Math.min(rvRecDays(), 13);
+    return `<p class="rvq">今天的一件事</p>
+      <div class="rvfact"><div class="k">發現</div><div class="v">${f.find}</div>${f.impact ? `<hr><div class="k">${f.k2 || '如果一直這樣'}</div><div class="v">${f.impact}</div>` : ''}</div>
+      ${f.rookie ? `<div class="rvrookie"><div class="rvsum"><span><span class="rvtag">新手期</span>記了 ${rd} 天</span><span>再記 <b>${14 - rd} 天</b>就能跟上週比</span></div><div class="rvprog" role="img" aria-label="新手期 ${rd}/14 天"><i style="width:${rd / 14 * 100}%"></i><span class="star">${STAR_RV}</span></div></div>` : ''}
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`;
+  },
+  ask(){
+    const e = D.entries.find(x => x.id === S.rv.ask), t = todayStr(), when = e.date === t ? '今天' : e.date === addDays(t, -1) ? '昨天' : '前天';
+    return `<p class="rvq">問一筆就好</p>
+      <div class="rvent"><span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span><span class="n">${esc(e.n)}<span>${when} ${e.time}</span></span><span class="a">NT$ ${fmt(e.a)}</span><span class="rvstamp" aria-hidden="true"></span></div>
+      <p class="rvql" id="rvq-w">值得嗎？</p><div class="rvchips" role="group" aria-labelledby="rvq-w">${RV_WORTH.map(([v, l]) => `<button type="button" class="chip" data-rvworth="${v}" aria-pressed="${S.rv.w === v}">${l}</button>`).join('')}</div>
+      <p class="rvql" id="rvq-y">為什麼花？</p><div class="rvchips" role="group" aria-labelledby="rvq-y">${RV_WHY.map(([v, l]) => `<button type="button" class="chip" data-rvwhy="${v}" aria-pressed="${S.rv.y === v}">${l}</button>`).join('')}</div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-ask-ok" ${S.rv.w || S.rv.y ? '' : 'disabled'}>好了</button><button type="button" class="btn quiet" data-act="rv-skip">這筆跳過</button></div>`;
+  },
+  end(k){
+    const t = todayStr(), spent = sum(rvOuts().filter(e => e.date === t)), tm = rvTomorrow(k), sk = (rvData().streak || {}).n || 1;
+    const line = k.daysLeft === 1 ? (k.monthLeft >= 0 ? `這個月最後一天，剩下的 ${fmt(k.monthLeft)} 會放進存錢筒` : `這個月超過 ${fmt(-k.monthLeft)}，下個月重新開始`)
+      : k.left > 0 ? `省下的 ${fmt(k.left)} 會分到之後每一天` : k.left === 0 ? '今天剛好用完額度' : `今天超過 ${fmt(-k.left)}，沒關係，接下來每天少一點就好`;
+    const row2 = tm != null ? `<div><span>明天起每天可以花</span><b class="${tm >= k.daily ? 'ok' : 'tight'}" data-rvtm="${tm}" data-rvfrom="${Math.max(k.daily, 0)}">NT$ ${fmt(tm)}</b>${tm < k.daily ? `<small>原本 ${fmt(Math.max(k.daily, 0))}</small>` : ''}</div>`
+      : k.daysLeft > 1 ? `<div><span>這個月已經超過</span><b class="over">NT$ ${fmt(-k.monthLeft)}</b></div><div><span>接下來幾天</span><b>盡量不花</b></div>` : '';
+    return `<div class="rvend"><div class="rvpig" data-st="${k.st}">${rvPigSVG(k.st === 'ok' ? 'happy' : k.st === 'tight' ? 'open' : 'sad')}<span class="rvcoin">${RV_COIN}</span></div><p class="rvq">今天回顧好了</p><p class="rvmuted">${line}</p></div>
+      <div class="rvrows"><div><span>今天花了</span><b>NT$ ${fmt(spent)}</b></div>${row2}<div><span>連續回顧</span><b data-rvsk>${sk} 天</b></div></div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-done">晚安</button></div>`;
+  }
+};
+const STAR_RV = '<svg viewBox="-10 -10 20 20" fill="#F2B544" aria-hidden="true"><path d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10Z"/></svg>';
+function rvOpen(){
+  S.rvBack = false;
+  if (!calc()) return budgetSheet();
+  const L = rvToday();
+  if (L.ask === undefined) { L.ask = rvPickAsk(); if (L.ask) rvData().lastAsk = todayStr(); save(); }
+  const e = L.ask && D.entries.find(x => x.id === L.ask && x.type === 'out');
+  S.rv = {step:1, ask:e ? e.id : null, w:e ? e.worth || null : null, y:e ? e.why || null : null};
+  openSheet('<div class="rv" id="rv"></div>', false);
+  if ($('toast').classList.contains('show')) $('toast').classList.add('top');   // 剛記完一筆的「復原」提示移到上面，不擋按鈕
+  rvStep(1, false);
+}
+function rvSteps(){ return S.rv.ask ? 4 : 3; }
+function rvStep(n, anim = true){
+  const box = $('rv'); if (!box || !S.rv) return;
+  S.rv.step = n; const total = rvSteps(), k = calc();
+  const kind = n === 1 ? 'check' : n === 2 ? 'fact' : n === 3 && S.rv.ask ? 'ask' : 'end';
+  if (kind === 'end') rvFinish();
+  const dots = Array.from({length:total}, (_, i) => `<i class="${i < n - 1 ? 'ok' : i === n - 1 ? 'on' : ''}"></i>`).join('');
+  box.innerHTML = `<div class="rvhead"><div class="rvdots" aria-hidden="true">${dots}</div><h3 id="sheet-title">晚上回顧</h3><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
+    <div class="rvbody${anim ? ' in' : ''}"><span class="sr" aria-live="polite">第 ${n} 步，共 ${total} 步</span>${RV_STEP[kind](k)}</div>`;
+  sheet.setAttribute('aria-labelledby', 'sheet-title'); sheet.scrollTop = 0;
+  try { rvFx(kind, anim); } catch (err) { console.warn('晚上回顧 動態', err); }
+  setTimeout(() => { const b = box.querySelector('.rvbody .btn:not(:disabled), .rvbody .chip'); b && b.focus({preventScroll:true}); }, 60);
+}
+function rvFinish(){   // 走到收尾就算做完（按晚安或叉叉都一樣）
+  const L = rvToday(); if (L.done) return;
+  const r = rvData(), t = todayStr(), s = r.streak || {};
+  r.streak = {n:s.d === addDays(t, -1) ? s.n + 1 : s.d === t ? s.n : 1, d:t};
+  L.done = true; rvJustDone = true;
+  Object.keys(r.log).forEach(d => { if (dayDiff(d, t) > 14) delete r.log[d]; });   // 回顧內容只留 14 天
+  Object.keys(r.last).forEach(x => { if (dayDiff(r.last[x], t) > 14) { delete r.last[x]; } });
+  save();
+}
+function rvCount(el, from, to, ms = 600){   // 數字從 from 跑到 to（只換數字，前後的字不動）
+  const m = el.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
+  const t0 = performance.now(), step = now => { const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 4); el.textContent = m[1] + fmt(from + (to - from) * e) + m[3]; if (p < 1) requestAnimationFrame(step); };
+  el.textContent = m[1] + fmt(from) + m[3]; requestAnimationFrame(step);
+}
+function rvFx(kind, anim){
+  if (rvRM()) return;
+  const box = $('rv'), E = 'cubic-bezier(.16,1,.3,1)';
+  const on = box.querySelector('.rvdots i.on'); if (on && anim) on.animate([{width:'7px'}, {width:'20px'}], {duration:340, easing:E});
+  if (kind === 'check') box.querySelectorAll('.rvit').forEach((r, i) => r.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:320, delay:80 + i * 70, easing:E, fill:'backwards'}));
+  if (kind === 'fact') {
+    box.querySelectorAll('.rvfact em').forEach(el => { const m = el.textContent.match(/[\d,]+/); if (m) rvCount(el, 0, +m[0].replace(/,/g, ''), 700); });
+    const bar = box.querySelector('.rvprog i'), star = box.querySelector('.rvprog .star');
+    if (bar) { const w = parseFloat(bar.style.width); bar.animate([{width:Math.max(0, w - 100 / 14) + '%'}, {width:w + '%'}], {duration:600, delay:300, easing:E, fill:'backwards'});
+      if (star) { star.style.left = w + '%'; star.animate([{opacity:0, transform:'scale(0)'}, {opacity:1, transform:'scale(1.3) rotate(45deg)', offset:.5}, {opacity:0, transform:'scale(.6) rotate(90deg)'}], {duration:700, delay:850}); } }
+  }
+  if (kind === 'end') {
+    const pig = box.querySelector('.rvpig'), coin = box.querySelector('.rvcoin'), over = pig.dataset.st === 'over';
+    if (over) pig.animate([{transform:'scale(1)'}, {transform:'scale(.9,.84)', offset:.4}, {transform:'scale(1)'}], {duration:620, delay:200, easing:'ease-in-out'});
+    else {
+      pig.animate([{transform:'translateY(18px)', opacity:0}, {transform:'translateY(-10px)', opacity:1, offset:.55}, {transform:'none'}], {duration:520, easing:E, fill:'backwards'});
+      coin.animate([{opacity:0, transform:'translateY(-40px)'}, {opacity:1, transform:'translateY(-40px)', offset:.15}, {opacity:1, transform:'translateY(30px)', offset:.85}, {opacity:0, transform:'translateY(34px) scale(.6)'}], {duration:620, delay:520, easing:'ease-in'});
+      setTimeout(() => { pig.animate([{transform:'scale(1)'}, {transform:'scale(1.08,.9)', offset:.4}, {transform:'scale(1)'}], {duration:320}); PIG.playDong(); }, 1080);
+    }
+    const tm = box.querySelector('[data-rvtm]'); if (tm) setTimeout(() => rvCount(tm, +tm.dataset.rvfrom, +tm.dataset.rvtm, 700), 700);
+    const sk = box.querySelector('[data-rvsk]'); if (sk) sk.animate([{transform:'rotateX(90deg)'}, {transform:'none'}], {duration:420, delay:900, easing:E, fill:'backwards'});
+  }
+}
+function rvAskPick(field, v, btn){   // 點選項：不重畫面板，只換選取狀態
+  S.rv[field] = S.rv[field] === v ? null : v;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b === btn && S.rv[field] === v));
+  if (!rvRM()) btn.animate([{transform:'scale(1)'}, {transform:'scale(1.12)', offset:.45}, {transform:'scale(1)'}], {duration:300, easing:'ease-out'});
+  const ok = sheet.querySelector('[data-act="rv-ask-ok"]'); if (ok) ok.disabled = !(S.rv.w || S.rv.y);
+  const st = sheet.querySelector('.rvstamp');
+  if (st && S.rv.w && S.rv.y && !S.rv.stamped) {   // 兩題都答完：那一筆蓋上小章
+    S.rv.stamped = true; st.textContent = rvLabel(RV_WORTH, S.rv.w);
+    st.animate([{opacity:0, transform:'rotate(-12deg) scale(1.8)'}, {opacity:1, transform:'rotate(-12deg) scale(1)'}], {duration:rvRM() ? 1 : 300, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'forwards'});
+  } else if (st && S.rv.stamped && S.rv.w) st.textContent = rvLabel(RV_WORTH, S.rv.w);
+}
+function rvAskSave(skip){
+  const e = D.entries.find(x => x.id === S.rv.ask);
+  if (e) { if (skip) e.rvSkip = true; else { if (S.rv.w) e.worth = S.rv.w; else delete e.worth; if (S.rv.y) e.why = S.rv.y; else delete e.why; e.rvAt = todayStr(); } save(); }
+  const next = () => rvStep(S.rv.step + 1), ent = sheet.querySelector('.rvent');
+  if (skip || rvRM() || !ent) return next();
+  ent.animate([{transform:'none', opacity:1}, {transform:'translateX(-110%)', opacity:0}], {duration:280, easing:'ease-in', fill:'forwards'}).onfinish = next;
+}
+function rvConfirm(){   // 「都記了」：每一行依序打勾，打完到下一步
+  const ticks = [...sheet.querySelectorAll('.rvit .tick')];
+  if (rvRM() || !ticks.length) return rvStep(2);
+  sheet.querySelectorAll('.rvbtns .btn').forEach(b => b.disabled = true);
+  ticks.forEach((tk, i) => tk.animate([{transform:'scale(0)'}, {transform:'scale(1.2)', offset:.6}, {transform:'scale(1)'}], {duration:260, delay:i * 90, easing:'ease-out', fill:'forwards'}));
+  setTimeout(() => S.rv && S.rv.step === 1 && rvStep(2), ticks.length * 90 + 380);
+}
+
 /* ===== 互動 ===== */
 const app = $('app');
 app.addEventListener('click', ev => {
@@ -2478,7 +2876,18 @@ app.addEventListener('click', ev => {
   if (d.cfcolor) { S.cf.d.c = d.cfcolor; return renderCatForm(); }
   if (d.cficon) { S.cf.d.i = d.cficon; return renderCatForm(); }
   if (d.cfkind) { S.cf.d.w = d.cfkind === 'want'; return renderCatForm(); }
+  if (d.rvworth) return rvAskPick('w', d.rvworth, t);
+  if (d.rvwhy) return rvAskPick('y', d.rvwhy, t);
   switch (d.act) {
+    case 'rv-open': return rvOpen();
+    case 'rv-yes': return rvConfirm();
+    case 'rv-zero': rvToday().zero = true; save(); return rvStep(2);
+    case 'rv-more': closeSheet(); S.rvBack = true; return toast('點分類記一筆，記完會回到晚上回顧', null, '', 3500);
+    case 'rv-next': return rvStep(S.rv.step + 1);
+    case 'rv-ask-ok': return rvAskSave(false);
+    case 'rv-skip': return rvAskSave(true);
+    case 'rv-done': closeSheet(); return;
+    case 'rv-hour': { const hs = [20, 21, 22, 23]; D.rvHour = hs[(hs.indexOf(rvHour()) + 1) % hs.length]; save(); rvRefreshChip(); return refreshSettings(); }
     case 'save': return saveEntry();
     case 'item-add': S.entry.adding = true; return renderEntry();
     case 'item-add-ok': return addItemInline();
