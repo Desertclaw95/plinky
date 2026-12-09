@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 /* 手機全螢幕；大螢幕置中成一支手機寬 */
 .app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 @media (min-width:520px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
-.view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column}
+.view{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column}
 .view[hidden]{display:none}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 18px 4px}
 .topbar h1,.topbar h2{margin:0;font-size:22px;letter-spacing:.01em}
@@ -289,14 +289,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 /* 明細上面那一塊（月份、清單／月曆／出遊、搜尋、篩選）捲動時固定在上面 */
 .listhead{position:sticky;top:0;z-index:5;flex:none;background:var(--bg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);transition:box-shadow .2s}
 .listhead>.pad{padding-bottom:8px}
+.listhead .topbar{min-height:64px;box-sizing:border-box}   /* 出遊分頁沒有月份切換，標題列也一樣高，切換鈕才不會跳 */
 .listhead.stuck{box-shadow:0 6px 14px -10px rgba(15,23,42,.35)}
 .edtripline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted);min-height:40px}
 .listtools .search{flex:1;min-width:0}
+.listtools .search,.triptools .search{flex:1 1 0;min-width:0}   /* 搜尋框在手機上會撐寬，把「＋」擠出螢幕；讓它縮 */
 .listadd{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-content:center}
 .listadd .ico{width:20px;height:20px;stroke-width:2.4}
 .caladd{flex:none;align-self:center;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:0 13px 0 10px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font:inherit;font-size:13px;font-weight:600}
 .caladd .ico{width:15px;height:15px}
-.calsel em{margin-left:auto}
+.calsel-t{display:flex;flex-direction:column;gap:3px;min-width:0}   /* 日期在上、花了多少在下，右邊只放記一筆 */
 .trpickmore{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:40px}
 .trpickmore .ico{width:15px;height:15px}
 .spreadrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -326,7 +328,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .monthnav{display:flex;align-items:center;gap:4px}
 .monthnav b{min-width:84px;text-align:center;font-size:15px}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;background:none;font-size:16px;color:var(--text);min-height:42px}
+.search input{flex:1;min-width:0;width:100%;border:0;background:none;font-size:16px;color:var(--text);min-height:42px}
 .search input:focus{outline:none}
 .search input::placeholder{color:var(--muted);font-style:italic}
 .summary{display:flex;gap:16px;font-size:13px;color:var(--muted);padding:2px 0 4px}
@@ -425,7 +427,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .tripyear{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 4px 4px;font-size:13px;color:var(--muted);font-weight:600;min-height:44px;text-align:left}
 .tripyear b{color:var(--text);font-variant-numeric:tabular-nums}
 .tripyear .ico{width:16px;height:16px;flex:none}
-.triptools{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.triptools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .triptools .seg button{padding:0 11px;white-space:nowrap;font-size:13px}
 #v-today.tripv .rcat .amtsm.z{color:var(--muted);font-weight:400}
 .tripempty{display:grid;justify-items:center;gap:6px;text-align:center;padding:40px 16px;color:var(--muted);font-size:13.5px;line-height:1.6}
@@ -1105,7 +1107,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .chbar{height:5px;border-radius:3px;background:var(--track);margin-top:6px;overflow:hidden}
 .chbar i{display:block;height:100%;background:var(--text);border-radius:3px}
 /* 回顧分頁 */
-.rvwtop{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 4px}
+.rvwtop{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 4px;min-height:65px;box-sizing:border-box}   /* 圖表沒有小豬，標題列也一樣高，切換時下面不跳 */
 .rvwtop h2{margin:0;font-size:22px}
 .minipig{position:relative;width:46px;height:40px;border:0;background:none;padding:0}
 .minipig svg{width:100%;height:100%;overflow:visible}
@@ -1930,7 +1932,7 @@ function calHTML(y, m){
   if (sel) {
     const d = +sel.slice(8), dd = parseYmd(sel), a = Math.round(spent[d]), s = st(d);
     const list = es.filter(e => e.date === sel).sort((p, q) => q.time.localeCompare(p.time) || q.createdAt - p.createdAt);
-    detail = `<div class="calsel"><b>${dd.getMonth() + 1}/${d}（${WD[dd.getDay()]}）${sel === t ? ' 今天' : ''}</b><em class="${s === 'over' ? 'over' : ''}">花了 ${fmt(a)}${quota != null && d >= fd ? ` ／ 月平均每天 ${fmt(quota)}` : ''}</em>${sel <= t ? `<button type="button" class="caladd" data-adddate="${sel}" aria-label="記一筆在 ${md(sel)}">${ico('plus')}記一筆</button>` : ''}</div>
+    detail = `<div class="calsel"><div class="calsel-t"><b>${dd.getMonth() + 1}/${d}（${WD[dd.getDay()]}）${sel === t ? ' 今天' : ''}</b><em class="${s === 'over' ? 'over' : ''}">花了 ${fmt(a)}${quota != null && d >= fd ? ` ／ 月平均每天 ${fmt(quota)}` : ''}</em></div>${sel <= t ? `<button type="button" class="caladd" data-adddate="${sel}" aria-label="記一筆在 ${md(sel)}">${ico('plus')}記一筆</button>` : ''}</div>
       ${s === 'over' ? `<div class="calover">這天超過 NT$ ${fmt(a - quota)}。${mk === curKey() ? '之後每天的額度會自動調低。' : ''}</div>` : ''}
       <div class="day">${list.length ? list.map(e => rowHTML(e, true)).join('') : '<div class="empty">這天沒有紀錄</div>'}</div>
 `;
