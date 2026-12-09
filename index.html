@@ -368,9 +368,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .wdot{width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .doc{display:grid;gap:18px;padding:4px 18px 28px}
 .doc section{display:grid;gap:6px}
-.doc h3{margin:0;font-size:16px}
+.doc h3{margin:0;font-size:18px}
 .doc p{margin:0;font-size:14px}
 .doc ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
+.wardtips{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:13.5px}
+.wardtips ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;color:var(--muted)}
 .steps{display:flex;gap:6px}
 .steps i{height:4px;flex:1;border-radius:2px;background:var(--track)}
 .steps i.on{background:var(--primary)}
@@ -462,6 +464,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .pg-bub{position:absolute;left:50%;top:-12px;font:700 18px var(--font);color:#D2557A;pointer-events:none;white-space:nowrap}
 .pg-bub span{position:absolute;left:0;opacity:0;animation:pgFloat 1.8s ease-out forwards}
 @keyframes pgFloat{0%{opacity:0;transform:translate(0,8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-34px) scale(1.1)}}
+.pg-bub span.low{animation-name:pgFloatLow}   /* 小豬正上方有字（今天額度那行）：往旁邊飄、只升一點點 */
+@keyframes pgFloatLow{0%{opacity:0;transform:translate(0,14px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-2px) scale(1)}}
 .pg-coin{position:absolute;left:0;top:0;width:18px;height:18px;display:none;pointer-events:none;will-change:transform;z-index:2}
 .pg-coin svg{width:100%;height:100%;display:block}
 .pig .pg-e,.pig .pg-f{display:none}
@@ -477,7 +481,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .pig .pg-ear{transform-origin:318px 210px;transition:transform .4s var(--ease)}
 .pig .pg-tail{transform-origin:96px 288px}
 .pig .pg-e-open{transform-origin:324px 268px;animation:pgBlink 3.4s infinite}
-.pig .pg-sweat,.pig .pg-tear{animation:pgDrip 1.8s ease-in infinite}
+.pig .pg-sweat{animation:pgDrip 1.8s ease-in infinite}
 .pig .pg-drop,.pig .pg-wave,.pig .pg-spark,.pig .pg-dong{opacity:0}
 .pig .pg-wave,.pig .pg-spark{transform-box:fill-box;transform-origin:center}
 .pig .pg-dong{font:800 290px var(--font);fill:#C9687F;transform-box:fill-box;transform-origin:center}
@@ -526,7 +530,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .pg-say::after{content:"";position:absolute;right:var(--tail,30px);bottom:-7px;border:7px solid transparent;border-top-color:#F6C6D2;border-bottom:0}
 :root[data-theme="dark"] .pg-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}
 :root[data-theme="dark"] .pg-say::after{border-top-color:#7A4A5C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pg-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root:not([data-theme="light"]) .pg-say::after{border-top-color:#7A4A5C}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pg-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root:not([data-theme="light"]) .pg-say::after{border-top-color:#7A4A5C}:root:not([data-theme="light"]) .pg-say.side::after{border-color:transparent;border-left-color:#7A4A5C}:root:not([data-theme="light"]) .pg-say.side.r::after{border-color:transparent;border-right-color:#7A4A5C}:root:not([data-theme="light"]) .sp-say{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}:root:not([data-theme="light"]) .sp-say::after{border-left-color:#7A4A5C}}
 .pg-hit{position:absolute;bottom:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2.5px solid #F2B544;pointer-events:none;animation:pgHit .45s ease-out forwards}
 .pig svg[data-mode="bump"] .pg-bob{animation:pgBump .3s var(--ease)}
 .pig svg[data-mode="bump2"] .pg-bob{animation:pgBump2 .3s var(--ease)}
@@ -576,8 +580,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 /* 餵牠：按住分類鈕拖到小豬身上 */
 .rcat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .rcat.feeding{opacity:.35}
-.pg-ghost.near{opacity:.55;translate:22px 0}   /* 對準小豬時讓開一點，看得到小豬張嘴 */
-.pg-ghost{position:fixed;left:0;top:0;z-index:9500;pointer-events:none;display:grid;place-content:center;border-radius:50%;transition:opacity .15s,translate .15s;transform:translate(-50%,-50%) scale(1.1);filter:drop-shadow(0 6px 10px rgba(15,23,42,.2))}
+.pg-ghost.near{opacity:.55;translate:34px -30px;scale:.7}   /* 對準小豬時讓開一點，看得到小豬張嘴 */
+.pg-ghost{position:fixed;left:0;top:0;z-index:9500;pointer-events:none;display:grid;place-content:center;border-radius:50%;transition:opacity .15s,translate .15s,scale .15s;transform:translate(-50%,-50%) scale(1.1);filter:drop-shadow(0 6px 10px rgba(15,23,42,.2))}
 /* 減少動態效果：小豬與金幣不再跑任何循環動畫（原本靠 .01ms 硬壓，無限循環仍會每幀重算樣式），只保留靜態姿勢與表情 */
 @media (prefers-reduced-motion: reduce){
   .pig svg *, .pg-coin, .pg-coin *, .pg-say, .pg-hit{animation:none!important;transition:none!important}
@@ -2236,7 +2240,8 @@ function wardrobeSheet(){   // 小豬衣櫃：解鎖過的點一下戴上、再�
     <p class="note-p">存錢筒存到 1 萬、3 萬、5 萬、10 萬，各解鎖一件。解鎖過就一直是你的，錢拿出來用也不會收回。現在存錢筒 NT$ ${fmt(bal)}。</p>
     <div class="ward">${WEAR.map(([w, n, at, ic]) => { const lock = !got.includes(w);
       return `<button type="button" data-act="wear" data-k="${w}" class="${lock ? 'lock' : ''}${k === w ? ' on' : ''}" ${lock ? 'aria-disabled="true"' : `aria-pressed="${k === w}"`}><svg viewBox="0 0 28 28" aria-hidden="true">${ic}</svg>${n}<small>${lock ? `存到 ${at / 10000} 萬` : k === w ? '戴著' : '點一下戴'}</small></button>`; }).join('')}</div>
-    <p class="note-p">${recStreak() >= 7 ? (k === 'hat' ? `已經連續記帳 ${recStreak()} 天；戴著帽子，所以皇冠先收起來。` : `已經連續記帳 ${recStreak()} 天，首頁小豬戴著皇冠。`) : `連續記帳 7 天，首頁小豬會戴上皇冠${recStreak() ? `；現在連續 ${recStreak()} 天` : ''}。`}</p>`, false);
+    <p class="note-p">${recStreak() >= 7 ? (k === 'hat' ? `已經連續記帳 ${recStreak()} 天；戴著帽子，所以皇冠先收起來。` : (crownOn() ? `已經連續記帳 ${recStreak()} 天，首頁小豬戴著皇冠。` : `已經連續記帳 ${recStreak()} 天，下次打開首頁，小豬就會戴上皇冠。`)) : `連續記帳 7 天，首頁小豬會戴上皇冠${recStreak() ? `；現在連續 ${recStreak()} 天` : ''}。`}</p>
+    <div class="wardtips"><b>跟小豬玩</b><ul><li>點一下摸摸；連點 3、5、8 下有不同反應</li><li>按住小豬可以拎起來</li><li>按住首頁的分類拖給牠，就是記一筆</li></ul></div>`, false);
 }
 function goalSheet(id){
   const g = id ? (D.goals || []).find(x => x.id === id) : null; S.goalId = g ? g.id : null;
@@ -2575,10 +2580,10 @@ const PIG = (() => {
     <g class="pg-e pg-e-closed"><path d="M306 266 q18 18 36 0" fill="none" stroke="#4A2E0E" stroke-width="9" stroke-linecap="round"/></g>
     <g class="pg-e pg-e-sleepy"><path d="M306 270 h36" stroke="#4A2E0E" stroke-width="10" stroke-linecap="round"/><path d="M308 276 q16 8 32 0" fill="none" stroke="#4A2E0E" stroke-width="6" stroke-linecap="round"/></g>
     <g class="pg-e pg-e-surprise"><circle cx="324" cy="266" r="16" fill="#4A2E0E"/><circle cx="329" cy="259" r="6" fill="#fff"/></g>
-    <g class="pg-e pg-e-sad"><ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M304 248 q18 -12 38 2" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/><path d="M330 296 q-6 14 0 20 q6 -6 0 -20z" fill="#7FB3E8"/></g>
+    <g class="pg-e pg-e-sad"><ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M304 248 q18 -12 38 2" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/></g>
     <g class="pg-e pg-e-dizzy"><path d="M322 266 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0" fill="none" stroke="#4A2E0E" stroke-width="8" stroke-linecap="round"/></g>
     <g class="pg-f pg-f-tight"><path d="M304 232 l38 -10" stroke="#9C4A60" stroke-width="9" stroke-linecap="round"/><path d="M332 340 q8 -7 16 0 q8 7 16 0 q8 -7 14 0" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/><path class="pg-sweat" d="M376 206 q16 24 0 34 q-16 -10 0 -34z" fill="#7DB8EE"/></g>
-    <g class="pg-f pg-f-over"><path d="M302 248 q18 -18 40 -8" fill="none" stroke="#9C4A60" stroke-width="9" stroke-linecap="round"/><path d="M334 348 q20 -18 40 0" fill="none" stroke="#9C4A60" stroke-width="8" stroke-linecap="round"/><path class="pg-tear" d="M316 296 q11 17 0 24 q-11 -7 0 -24z" fill="#7DB8EE"/></g>
+    <g class="pg-f pg-f-over"><path d="M302 248 q18 -18 40 -8" fill="none" stroke="#9C4A60" stroke-width="9" stroke-linecap="round"/><path d="M334 348 q20 -18 40 0" fill="none" stroke="#9C4A60" stroke-width="8" stroke-linecap="round"/></g>
     <rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/>
     <g class="pg-acc"></g><g class="pg-crown">${PIG_CROWN}</g>
   </g></g>
@@ -2604,7 +2609,12 @@ const PIG = (() => {
     for (const sel of ['.big', '.quota']) { const e = h.querySelector(sel); if (!e) continue; r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.bottom > top) lo = Math.max(lo, b.right - yr.left + 4); }   // 只避開頭會碰到的字
   }
   function place(){ el.style.transform = `translateX(${P.x}px)`; if (bubble.classList.contains('on')) placeBubble(); if (P.dir < 0) flip.setAttribute('transform', 'translate(520 0) scale(-1 1)'); else flip.removeAttribute('transform'); }
-  function say(txt, n = 1){ for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.textContent = txt; s.style.animationDelay = i * .5 + 's'; s.style.left = i * 6 + 'px'; bub.appendChild(s); setTimeout(() => s.remove(), 2400 + i * 500); } }
+  function textAbove(){   // 小豬正上方有沒有大數字、今天額度那行字
+    const h = yard && yard.closest('.hero'); if (!h) return false; const yr = yard.getBoundingClientRect(), r = document.createRange(); let right = 0;
+    for (const sel of ['.big', '.quota']) { const e = h.querySelector(sel); if (!e) continue; r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.width) right = Math.max(right, b.right - yr.left); }
+    return P.x + SIZE * .3 < right + 16;
+  }
+  function say(txt, n = 1){ const low = textAbove(); for (let i = 0; i < n; i++) { const s = document.createElement('span'); if (low) s.className = 'low'; s.textContent = txt; s.style.animationDelay = i * .5 + 's'; s.style.left = i * 6 + 'px'; bub.appendChild(s); setTimeout(() => s.remove(), 2400 + i * 500); } }
 
   // ---- 時間：每一步都可以被新的動作打斷 ----
   class Stop extends Error {}
@@ -2837,7 +2847,7 @@ const PIG = (() => {
   }
   // 減少動態效果：不拎、不轉、不飛，只換表情、說話
   const RMF = {
-    spin:['happy', () => '轉圈圈～'], shy:['closed', () => '不要一直看我啦'], dizzy:['dizzy', () => '頭好暈～'], eat:['happy', () => P.arg], drop:['happy', () => '再一次～'],
+    spin:['happy', () => '好好玩～'], shy:['closed', () => '不要一直看我啦'], dizzy:['dizzy', () => '頭好暈～'], eat:['happy', () => P.arg], drop:['happy', () => '再一次～'],
     shake:['happy', () => P.arg > 0 ? `叮叮噹噹，存錢筒有 NT$ ${fmt(P.arg)}` : '存錢筒還空空的，搖不出聲音'], settle:['happy', () => P.arg], cheer:['happy', () => P.arg],
     unlock:['happy', () => `解鎖${P.arg}了～`], crown:['happy', () => P.arg.txt]
   };
@@ -2847,6 +2857,8 @@ const PIG = (() => {
     if (name === 'crown' && P.arg && P.arg.k) localStorage.setItem('plinky.crown', P.arg.k);   // 從這一刻起才戴上
     const say0 = {settle:() => P.arg, cheer:() => P.arg, unlock:() => `解鎖${P.arg}了`, crown:() => P.arg.txt, shake:() => P.arg > 0 ? `存錢筒有 NT$ ${fmt(P.arg)}` : '存錢筒還是空的'}[name];
     if (say0) announce(say0());
+    const tap0 = {pet:'小豬很開心', spin:'小豬轉圈圈', shy:'小豬害羞了', dizzy:'小豬頭好暈', drop:'小豬說再一次'}[name];
+    if (tap0 && Date.now() - (P.srT || 0) > 4000) { P.srT = Date.now(); announce(tap0); }
     if (RM.matches) {
       look(); const f = RMF[name];
       if (f) { if (name === 'eat') P.keepTalk = Date.now() + 2600; if (name === 'drop') place(); set('rest', f[0]); talk(f[1](), 2400); ding(); }
@@ -2870,7 +2882,7 @@ const PIG = (() => {
     if (tapN === 3) return run('spin');
     if (tapN === 5) return run('shy');
     if (tapN === 8) return run('dizzy');
-    if (tapN < 3) run('pet');
+    if (tapN < 3) run('pet'); else if (!P.mad) say('♥');
   }
   // ---- 按住拎起來：腳晃晃、跟著手指走；放手掉下來 ----
   let lp = null;
@@ -2878,6 +2890,7 @@ const PIG = (() => {
     if (e.button > 0 || P.feeding) return;
     lp = {sx:e.clientX, sy:e.clientY, id:e.pointerId, on:false};
     if (!RM.matches) lp.t = setTimeout(liftOn, 420);
+    else lp.t = setTimeout(() => { if (lp) { noTap = Date.now() + 500; talk('我乖乖待在這裡就好', 1800); } }, 600);   // 減少動態效果：不拎起來，說一句
   });
   function liftOn(){
     if (!lp || !yard || !el.isConnected) return;
@@ -2952,7 +2965,9 @@ const PIG = (() => {
       near(on){ svg.toggleAttribute('data-mouth', on); svg.dataset.eye = on ? 'happy' : 'surprise'; },
       end(ok, txt, miss){ P.feeding = false; delete svg.dataset.mouth; P.held = false; if (ok) { P.arg = txt; run('eat'); } else { run(pick()); if (miss) talk('差一點～', 1500); } }
     },
-    dong(){ P.held = false; if (RM.matches) { playDong(); return run('pet'); } run('dong'); },
+    dong(){ P.held = false;
+      if ((D.entries || []).length >= 3 && !localStorage.getItem('plinky.hintFeed')) setTimeout(() => { if (!P.lift && !P.feeding && !document.querySelector('.sheet.on') && once('plinky.hintFeed')) talk('把分類拖給我，也可以記一筆', 3200); }, RM.matches ? 1500 : 2700);   // 第一次提示「餵牠」（只講一次）
+      if (RM.matches) { playDong(); return run('pet'); } run('dong'); },
     el, land(txt){ P.held = false; P.landTxt = txt; if (RM.matches) { talk(txt); run('rest'); } else run('land'); },
     say(txt, ms){ talk(txt, ms); },
     soundOn, playDong, setSound(on){ localStorage.setItem(SOUND_KEY, on ? '1' : '0'); }
@@ -4507,7 +4522,7 @@ const COIN = '<svg viewBox="-50 -50 100 100"><circle r="46" fill="#F2B544"/><cir
 // 存錢頁的撲滿小豬（第三版會動：眨眼、搖尾巴、轉頭、跳一下、晚上打瞌睡；有事會轉過去看；戴著衣櫃選的衣服）
 const potPigSVG = () => `<svg viewBox="40 -60 440 520" aria-hidden="true"><g class="pp-flip"><g class="pp-body"><rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/><path class="pp-tail" d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/><ellipse cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/><path d="M296 204 l34 -58 l30 74z" fill="#E995A9"/><ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/>`
   + `<g class="pp-e pp-e-open"><ellipse cx="324" cy="268" rx="13" ry="17" fill="#4A2E0E"/><circle cx="328" cy="261" r="5" fill="#fff"/></g><g class="pp-e pp-e-closed"><path d="M306 266 q18 18 36 0" fill="none" stroke="#4A2E0E" stroke-width="9" stroke-linecap="round"/></g><g class="pp-e pp-e-happy"><path d="M306 274 q18 -24 36 0" fill="none" stroke="#4A2E0E" stroke-width="11" stroke-linecap="round"/></g>`
-  + `<g class="pp-e pp-e-sad"><ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M304 248 q18 -12 38 2" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/><path d="M330 296 q-6 14 0 20 q6 -6 0 -20z" fill="#7FB3E8"/></g><g class="pp-e pp-e-surprise"><circle cx="324" cy="266" r="16" fill="#4A2E0E"/><circle cx="329" cy="259" r="6" fill="#fff"/></g>`
+  + `<g class="pp-e pp-e-sad"><ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M304 248 q18 -12 38 2" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/></g><g class="pp-e pp-e-surprise"><circle cx="324" cy="266" r="16" fill="#4A2E0E"/><circle cx="329" cy="259" r="6" fill="#fff"/></g>`
   + `<ellipse cx="318" cy="322" rx="22" ry="12" fill="#F08A8A" opacity=".7"/><rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/>${pigAccSVG()}</g></g></svg>`;
 const STAR = '<svg viewBox="-10 -10 20 20" fill="#F2B544"><path d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10Z"/></svg>';
 
@@ -4733,9 +4748,10 @@ function saveAfter(v, b, tabChanged){
   }
 }
 // 每月想存的銅板滑桿：每多 1,000 一枚銅板飛進撲滿小豬，少 1,000 飛出來；狀態變了、放開滑桿、點小豬時說一句；儲存時三枚銅板「咚」進去
-const SP_LINES = {ok:['存起來囉', '錢錢進來囉', '這樣剛剛好'], tight:['每天會少一點喔', '有點緊，但做得到'], bad:['這樣會餓肚子…', '存太多啦'], no:['日常沒有錢可以花了']};
+const SP_LINES = {ok:['存起來囉', '錢錢進來囉', '這樣剛剛好'], tight:['每天會少一點喔', '有點緊，但做得到'], bad:['這樣會餓肚子…', '每天會很緊喔'], no:['日常沒有錢可以花了']};
 const spPick = a => a[Math.random() * a.length | 0];
 const spPigEl = () => document.querySelector('#v-save .potpig');
+const spEye = lv => lv === 'ok' ? 'happy' : lv === 'tight' ? 'open' : 'sad';   // 滑桿時小豬的表情跟著「合不合理」走，不是跟著銅板方向（sad 是皺眉擔心，沒有眼淚）
 const spLevel = () => spPlan(spDraft ?? (D.savePlan || 0)).level;
 let spLastV = null, spLastLv = null;
 function spSay(txt, ms = 2600){
@@ -4752,9 +4768,10 @@ SPFX = {
   input(r){
     const pig = spPigEl(), v = +r.value; if (spLastV == null) spLastV = D.savePlan || 0;
     if (pig) { ppHold(1800); ppFace(pig, true); if (pig.dataset.eye === 'closed' || pig.dataset.eye === 'open') ppEye(pig, 'surprise'); }
-    if (pig && v - spLastV >= 1000) { spLastV = v; if (rm()) ppEye(pig, 'happy'); else flyCoin(spThumb(r), spMouth(pig), {ms:520, lift:60, size:18}).then(() => { squash(pig); ppEye(pig, 'happy'); }); }
-    else if (pig && spLastV - v >= 1000) { spLastV = v; ppEye(pig, 'sad'); if (!rm()) { flyCoin(spMouth(pig), spThumb(r), {ms:480, lift:50, size:18}); wobble(pig); } }
     const lv = spPlan(v).level;
+    if (pig && v - spLastV >= 1000) { spLastV = v; if (!rm()) flyCoin(spThumb(r), spMouth(pig), {ms:520, lift:60, size:18}).then(() => squash(pig)); }
+    else if (pig && spLastV - v >= 1000) { spLastV = v; if (!rm()) flyCoin(spMouth(pig), spThumb(r), {ms:480, lift:50, size:18}); }
+    if (pig) ppEye(pig, spEye(lv));
     if (lv !== spLastLv) { if (spLastLv) spSay(spPick(SP_LINES[lv] || SP_LINES.ok)); if ((lv === 'bad' || lv === 'no') && pig && !rm()) wobble(pig); spLastLv = lv; }
   },
   talk(){ spSay(spPick(SP_LINES[spLevel()] || SP_LINES.ok)); const p = spPigEl(); if (p) { ppHold(1500); ppBack(p, 1600); } },
