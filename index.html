@@ -25,6 +25,8 @@
   --primary:#2F5FD0; --primary-press:#2550B8; --on-primary:#FFFFFF; --primary-soft:#E7EEFC; --primary-ink:#2449A8;
   --ok:#047857; --ok-soft:#D7F5E7; --warn:#B45309; --warn-soft:#FDF0D2; --bad:#C2261D; --bad-soft:#FDE3E1;
   --amber:#B45309; --amber-soft:#FDF0D2; --amber-ink:#7A4210;
+  /* 出遊：橘色（只用在出遊相關的地方）；淡色、邊線、背景都從 --trip 混出來，深色模式只要換 --trip */
+  --trip:#B4571F; --trip-soft:color-mix(in srgb,var(--trip) 14%,var(--surface)); --trip-line:color-mix(in srgb,var(--trip) 34%,var(--surface)); --trip-bg:color-mix(in srgb,var(--trip) 6%,var(--bg));
   --toast-bg:#1E2533; --toast-fg:#F1F5F9; --toast-link:#93B4FF; --scrim:rgba(15,23,42,.38);
   --sheet-shadow:0 -8px 30px rgba(15,23,42,.14);
   --font:"Huninn",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -39,7 +41,7 @@
   --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
   --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
-  --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B;
+  --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B;
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
@@ -49,7 +51,7 @@
   --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
   --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
-  --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B;
+  --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B;
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
@@ -298,6 +300,82 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .dayhead{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:10px 0 2px;border-bottom:1px solid var(--line)}
 .empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
 
+
+/* ===== 出遊（設計稿 設計稿/出遊花費/）===== */
+.st-trip{--st:var(--trip);--st-soft:var(--trip-soft)}
+.hero.st-trip{border-color:var(--trip-line);cursor:pointer}
+.hero.canflip{cursor:pointer}
+#v-today{transition:background-color .45s}
+#v-today.tripv{background:var(--trip-bg)}
+#v-today.tripv .rcat .amtsm{color:var(--trip);font-weight:600}
+.tripflip{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:30px;max-width:48%;padding:0 10px 0 8px;border:0;border-radius:999px;background:var(--trip-soft);color:var(--trip);font-size:12.5px;font-weight:600;white-space:nowrap}
+.tripflip span{overflow:hidden;text-overflow:ellipsis}
+.tripflip small{font-size:11.5px;font-weight:400;opacity:.85}
+.tripflip .ico{width:15px;height:15px}
+.tripflip + .rvchip{margin-left:6px}
+.herotop:has(.rvchip) .tripflip small{display:none}
+.tripend{margin-left:auto;min-height:32px;padding:0 13px;border:0;border-radius:999px;background:var(--trip);color:var(--surface);font-size:12.5px;font-weight:600;white-space:nowrap}
+.bar.road{background:repeating-linear-gradient(90deg,var(--trip-line) 0 12px,transparent 12px 20px)}
+.tripback{border:0;background:none;padding:0;color:var(--trip);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.hintrow.trip,.linkbtn.trip{color:var(--trip)}
+.tag.trip{background:var(--trip-soft);color:var(--trip)}
+.tripopt{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:13.5px;text-align:left;width:100%}
+.tripopt .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--hint);display:grid;place-content:center;flex:none;color:transparent}
+.tripopt .box .ico{width:14px;height:14px;stroke-width:3}
+.tripopt .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tripopt small{margin-left:auto;font-size:12px;opacity:.9;white-space:nowrap}
+.tripopt[aria-pressed="true"]{border-color:var(--trip-line);background:var(--trip-soft);color:var(--trip);font-weight:600}
+.tripopt[aria-pressed="true"] small{font-weight:400}
+.tripopt[aria-pressed="true"] .box{background:var(--trip);border-color:var(--trip);color:var(--surface)}
+.tripic{background:var(--trip-soft);color:var(--trip)}
+.triprow,.tripnow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--text);min-height:58px}
+.triprow:last-child{border-bottom:0}
+.triprow .cic,.tripnow .cic{width:34px;height:34px;border-radius:11px;display:grid;place-content:center;flex:none}
+.triprow .cic .ico,.tripnow .cic .ico{width:18px;height:18px}
+.triprow .n,.tripnow .n{flex:1;min-width:0;display:grid;gap:1px;line-height:1.35}
+.triprow .n b,.tripnow .n b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.triprow .n b small{font-weight:400;font-size:12px;color:var(--muted)}
+.triprow .n>span,.tripnow .n>span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbar{display:block;height:4px;border-radius:2px;background:var(--track);margin-top:5px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--trip);border-radius:2px;opacity:.7}
+.triprow .a,.tripnow .a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14.5px}
+.triprow>.ico,.tripnow>.ico{width:16px;height:16px;color:var(--hint)}
+.tripnow{border:1.5px solid var(--trip-line);border-radius:16px;background:var(--surface);padding:10px 12px;margin:4px 0 4px}
+.tripnow .a{color:var(--trip)}
+.triplist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 12px}
+.tripyear{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 4px 4px;font-size:13px;color:var(--muted);font-weight:600;min-height:44px;text-align:left}
+.tripyear b{color:var(--text);font-variant-numeric:tabular-nums}
+.tripyear .ico{width:16px;height:16px;flex:none}
+.triptools{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.triptools .seg button{padding:0 11px;white-space:nowrap;font-size:13px}
+#v-today.tripv .rcat .amtsm.z{color:var(--muted);font-weight:400}
+.tripempty{display:grid;justify-items:center;gap:6px;text-align:center;padding:40px 16px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.tripempty>.ico{width:36px;height:36px;color:var(--trip);stroke-width:1.6}
+.tripempty b{color:var(--text);font-size:15.5px}
+.tripempty .btn{margin-top:10px}
+.tripsum2{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:8px}
+.tsrange{font-size:12.5px;color:var(--muted)}
+.tsbig{font-size:34px;font-weight:700;line-height:1.1;color:var(--trip);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tsbig small{font-size:15px;margin-right:3px;letter-spacing:0}
+.tthree{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tthree div{background:var(--surface-2);border-radius:12px;padding:7px 10px;font-size:11.5px;color:var(--muted)}
+.tthree b{display:block;color:var(--text);font-size:15.5px;font-variant-numeric:tabular-nums}
+.tbars{display:grid;gap:7px;margin-top:2px}
+.tbars div{display:grid;grid-template-columns:62px 1fr 58px;align-items:center;gap:8px;font-size:12.5px}
+.tbars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbars i{height:9px;border-radius:5px;background:var(--cc);width:var(--w);min-width:4px}
+.tbars em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.tripsay{display:flex;align-items:center;gap:10px}
+.tripsay .tsp{width:54px;height:54px;flex:none}
+.tripsay .tsp svg{width:100%;height:100%}
+.tripsay p{margin:0;padding:8px 12px;border-radius:14px;background:#FCE9EE;border:1.5px solid #F6C6D2;color:#6B2A3C;font-size:13.5px;line-height:1.5}
+:root[data-theme="dark"] .tripsay p{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tripsay p{background:#3A2530;border-color:#7A4A5C;color:#FFD9E3}}
+.tgroup{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:12px 0 2px;border-bottom:1px solid var(--line)}
+.tgroup b{color:var(--text);font-weight:600}
+.trippage .acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.trippage .acts .btn.tripgo{background:var(--trip);color:var(--surface)}
+
 /* ===== 分頁列 ===== */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 0 max(10px,env(safe-area-inset-bottom,0px))}
 .tabs button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--muted);border:0;background:none;min-height:48px}
@@ -465,7 +543,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .pg-bub span{position:absolute;left:0;opacity:0;animation:pgFloat 1.8s ease-out forwards}
 @keyframes pgFloat{0%{opacity:0;transform:translate(0,8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-34px) scale(1.1)}}
 .pg-bub span.low{animation-name:pgFloatLow}   /* 小豬正上方有字（今天額度那行）：往旁邊飄、只升一點點 */
-@keyframes pgFloatLow{0%{opacity:0;transform:translate(0,14px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-2px) scale(1)}}
+@keyframes pgFloatLow{0%{opacity:0;transform:translate(6px,30px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(32px,20px) scale(1)}}
 .pg-coin{position:absolute;left:0;top:0;width:18px;height:18px;display:none;pointer-events:none;will-change:transform;z-index:2}
 .pg-coin svg{width:100%;height:100%;display:block}
 .pig .pg-e,.pig .pg-f{display:none}
@@ -1136,6 +1214,7 @@ const ICON = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   study:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
   travel:'<path d="M21 4L3 11l6 2.5L11.5 20z"/><path d="M9 13.5L21 4"/>',
+  bag:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16"/>',
   beauty:'<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15v5M16 17.5h5"/>',
   gift:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5-4-5-1.5S10 9 12 9zm0 0c1.5-3.5 5-4 5-1.5S14 9 12 9z"/>',
   tech:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
@@ -1311,9 +1390,31 @@ function sortedItems(){
   return D.items.map((x, i) => ({...x, i})).sort((a, b) => (cnt[b.n] || 0) - (cnt[a.n] || 0) || a.i - b.i);
 }
 
+
+/* ===== 出遊（設計稿 設計稿/出遊花費/）=====
+   出遊只是幫帳貼標籤：支出 e.trip＝那一趟的 id。D.trips＝[{id, n 名字, from 開始那天, end 最後一天（null＝還在出遊）}]，同時只會有一趟在進行。
+   金額、預算、報告都照舊算；結束了也不鎖，隨時能補一筆、改、拿掉。跟著設定一起同步（META_KEYS 的 trips）。 */
+const trips = () => Array.isArray(D.trips) ? D.trips : (D.trips = []);
+const tripNow = () => trips().find(t => !t.end) || null;
+const tripById = id => trips().find(t => t.id === id) || null;
+const tripRecent = () => tripNow() ? null : trips().filter(t => t.end && t.end <= todayStr() && Math.round((parseYmd(todayStr()) - parseYmd(t.end)) / 864e5) <= 7).sort((a, b) => b.end.localeCompare(a.end))[0] || null;   // 7 天內結束的那一趟
+const tripList = t => D.entries.filter(e => e.trip === t.id && e.type === 'out');
+const tripDays = t => Math.max(1, Math.round((parseYmd(t.end || todayStr()) - parseYmd(t.from)) / 864e5) + 1);
+const tripRange = t => t.end ? (t.end === t.from ? md(t.from) : `${md(t.from)}–${md(t.end)}`) : `${md(t.from)} 出發`;
+const tripsByNew = () => trips().slice().sort((a, b) => b.from.localeCompare(a.from));
+function tripStat(t){
+  const l = tripList(t), total = sum(l), days = tripDays(t), by = {};
+  l.forEach(e => by[e.c] = (by[e.c] || 0) + e.a);
+  return {l, total, n:l.length, days, avg:total / days, cats:Object.entries(by).sort((a, b) => b[1] - a[1])};
+}
+function tripNth(t){   // 同名的出遊：「台南 · 第 2 次」
+  const same = trips().filter(x => x.n === t.n).sort((a, b) => a.from.localeCompare(b.from));
+  return same.length > 1 ? `<small> · 第 ${same.indexOf(t) + 1} 次</small>` : '';
+}
+
 /* ===== 畫面狀態（不存檔）===== */
 const N0 = new Date();
-const S = {tab:'today', listOpen:false, entry:null, listY:N0.getFullYear(), listM:N0.getMonth(), listQ:'', listF:'all', ob:null, editId:null, fx:null, itEdit:null};
+const S = {tab:'today', listOpen:false, entry:null, listY:N0.getFullYear(), listM:N0.getMonth(), listQ:'', listF:'all', ob:null, editId:null, fx:null, itEdit:null, tripSide:false};
 
 /* ===== 疊層與提示 ===== */
 const $ = id => document.getElementById(id);
@@ -1330,6 +1431,7 @@ function openSheet(html, focusFirst = true){
 }
 function closeSheet(){
   if (S.entry) dimRing(null);
+  S.tripAdd = null;
   S.entry = null; sheet.classList.remove('on'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); PIG.hold(false);
   if (S.rv) { S.rv = null; rvRefreshChip(); }   // 晚上回顧關掉：做完的話入口換成「回顧好了」
   const r = returnFocus; returnFocus = null; if (r && document.contains(r)) setTimeout(() => r.focus({preventScroll:true}), 0);
@@ -1345,7 +1447,7 @@ full.addEventListener('transitionend', e => {
   if (e.target !== full || !full.classList.contains('on')) return;
   full.style.display = 'none'; void full.offsetHeight; full.style.display = '';
 });
-function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; S.sub = null; S.stStack = null; }
+function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; S.sub = null; S.stStack = null; S.tripPage = null; }
 let toastTimer, toastAct = null;
 function toast(msg, act, label = '復原', ms = 4500){
   $('toast-msg').textContent = msg;
@@ -1358,9 +1460,9 @@ function hideToast(){ clearTimeout(toastTimer); $('toast').classList.remove('sho
 const head = t => `<div class="sheet-head"><h2>${t}</h2><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>`;
 
 /* ===== 共用：一筆紀錄 ===== */
-function rowHTML(e, button){
-  const c = catOf(e.c);
-  const tag = e.fixedId ? '<span class="tag">固定</span>' : e.spread ? '<span class="tag">分攤</span>' : '';
+function rowHTML(e, button, noTrip){
+  const c = catOf(e.c), tr = !noTrip && e.trip && tripById(e.trip);
+  const tag = (e.fixedId ? '<span class="tag">固定</span>' : e.spread ? '<span class="tag">分攤</span>' : '') + (tr ? `<span class="tag trip">${esc(tr.n)}</span>` : '');
   const sub = [c.n, e.note, e.time].filter(Boolean).map(esc).join(' · ');
   const inner = `<span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span>
     <span class="n"><b>${esc(e.n)}${tag}</b><span>${sub}</span></span>
@@ -1399,9 +1501,9 @@ function slotHTML(k){
 }
 /* 圓環和分類旁的金額都包含固定支出（房租等）。固定的部分畫成同色的淡色段，跟每天花的錢分得出來。
    「今天還能花」不受影響：固定支出月初就先扣了。 */
-function ringData(){
+function ringData(list){   // list：要畫的帳（沒給就是這個月的支出；出遊翻面時是這一趟的）
   const n = new Date(), mk = monthKey(n.getFullYear(), n.getMonth()), tot = {}, fx = {};
-  D.entries.filter(e => e.type === 'out' && e.date.startsWith(mk)).forEach(e => {
+  (list || D.entries.filter(e => e.type === 'out' && e.date.startsWith(mk))).forEach(e => {
     tot[e.c] = (tot[e.c] || 0) + e.a; if (e.fixedId) fx[e.c] = (fx[e.c] || 0) + e.a; });
   const total = Object.values(tot).reduce((a, b) => a + b, 0), fixed = Object.values(fx).reduce((a, b) => a + b, 0);
   const r = 52, C = 2 * Math.PI * r; let off = 0;
@@ -1420,9 +1522,22 @@ function ringData(){
   return {tot, fx, total, fixed, rest:restTot, svg:`<svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--track)" stroke-width="15"/>${segs}</svg>`};
 }
 function todayHTML(){
-  const k = calc(), n = new Date();
+  const k = calc(), n = new Date(), T = tripNow();
+  if (!T) S.tripSide = false;
+  const TS = T && S.tripSide, TST = TS ? tripStat(T) : null;
   let hero;
-  if (!k) hero = `<div class="hero st-none"><div class="herotop"><span class="lbl">今天還能花</span></div><div class="big"><small>NT$</small>—</div><div class="sub">還沒設定月預算</div><div class="yard noline"></div></div>`;
+  if (TS) {   // 出遊翻面：大卡片換成這一趟花了多少（點卡片翻回來）
+    const d = TST.days, left = k ? (k.left < 0 ? `今天超支 NT$ ${fmt(-k.left)}` : `今天還能花 NT$ ${fmt(k.left)}`) : '';
+    hero = `<div class="hero st-trip" data-act="trip-flip">
+      <div class="herotop"><span class="lbl">${esc(T.n)} · 這趟花了</span><span class="pill">第 ${d} 天</span><button type="button" class="tripend" data-act="trip-end">結束出遊</button></div>
+      <div class="big"><small>NT$</small><span>${fmt(TST.total)}</span></div>
+      <div class="quota num">${md(T.from)} 出發 · 平均一天 ${fmt(TST.avg)} · 記了 ${TST.n} 筆</div>
+      <div class="yard"><div class="bar road" aria-hidden="true"></div></div>
+      <div class="sub num"><button type="button" class="tripback" data-act="trip-flip">翻回來</button>${left ? ` · ${left}` : ''}</div>
+      ${d > 14 ? `<div class="recover">出遊 ${d} 天了，玩完了記得按「結束出遊」</div>` : ''}
+    </div>`;
+  }
+  else if (!k) hero = `<div class="hero st-none"><div class="herotop"><span class="lbl">今天還能花</span></div><div class="big"><small>NT$</small>—</div><div class="sub">還沒設定月預算</div><div class="yard noline"></div></div>`;
   else {
     const big = k.left < 0 ? `<small>超支 NT$</small><span data-big>${fmt(-k.left)}</span>` : `<small>NT$</small><span data-big>${fmt(k.left)}</span>`;
     const pct = Math.max(0, Math.min(100, Math.round(k.today / Math.max(k.daily, 1) * 100)));
@@ -1435,8 +1550,8 @@ function todayHTML(){
       else if (k.daysLeft === 1) over = `今天是這個月最後一天，這個月超過 NT$ ${fmt(-k.left)}`;
       else over = `這個月已經超過 NT$ ${fmt(-k.monthLeft)}，接下來幾天盡量不花`;
     }
-    hero = `<div class="hero st-${k.st}">
-      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span>${rvChipHTML()}</div>
+    hero = `<div class="hero st-${k.st}${T ? ' canflip' : ''}"${T ? ' data-act="trip-flip"' : ''}>
+      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span>${T ? `<button type="button" class="tripflip" data-act="trip-flip" aria-label="出遊中：${esc(T.n)}，翻面看這趟花了多少">${ico('bag')}<span>${esc(T.n)}</span><small>· 翻面</small></button>` : ''}${rvChipHTML()}</div>
       <div class="big">${big}</div>
       <div class="quota num">${quota}</div>
       <div class="yard"><div class="bar" role="img" aria-label="今天的額度已用 ${pct}%"><i style="width:${pct}%"></i></div></div>
@@ -1444,19 +1559,22 @@ function todayHTML(){
       ${over ? `<div class="recover">${over}</div>` : ''}
     </div>`;
   }
-  const R = ringData(), t = todayStr();
+  const R = ringData(TS ? TST.l : null), t = todayStr();
   const cats = D.home.map((id, i) => { const [cx, cy] = POS[i];
     if (!id) return `<button type="button" class="rcat empty" data-slot="${i}" style="grid-column:${cx};grid-row:${cy}" aria-label="空的格子，放一個分類"><span class="dot">${ico('plus')}</span>放分類</button>`;
     const c = catOf(id), a = fmt(R.tot[id] || 0), f = R.fx[id] || 0;
-    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="${esc(c.n)} ${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}，記一筆">${dotHTML(c)}${esc(c.n)}<span class="amtsm">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
+    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="${esc(c.n)} ${TS ? '這趟 ' : ''}${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}，記一筆">${dotHTML(c)}${esc(c.n)}<span class="amtsm${TS && !R.tot[id] ? ' z' : ''}">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
   const todays = D.entries.filter(e => e.date === t).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
   <div class="topbar"><span class="date">${n.getMonth() + 1}月${n.getDate()}日 週${WD[n.getDay()]}</span><button type="button" class="iconbtn" data-act="settings" aria-label="設定">${ico('gear')}</button></div>
   ${SY.uid && !navigator.onLine ? '<p class="offbar">沒有網路，記的帳先存在手機，連上網會自動同步</p>' : ''}
   ${hero}
-  <div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button></div>
-  <div class="ringwrap">${cats}<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)}${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div></div>
+  ${TS ? `<div class="hintrow trip">點分類記一筆，會算進「${esc(T.n)}」 · <button type="button" class="linkbtn trip" data-act="all-cats">全部分類</button></div>`
+    : `<div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button>${T ? '' : ' · <button type="button" class="linkbtn trip" data-act="trip-start">出遊</button>'}</div>`}
+  <div class="ringwrap">${cats}${TS
+    ? `<div class="center" data-act="trip-page" data-tid="${T.id}" role="button" tabindex="0" aria-label="${esc(T.n)}這趟支出 ${fmt(R.total)}，看這趟的每一筆">${R.svg}<div class="ringtxt"><span>這趟支出</span><b>${fmt(R.total)}</b><span>${TST.days} 天 · ${TST.n} 筆</span></div></div>`
+    : `<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)}${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div>`}</div>
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
@@ -1476,10 +1594,18 @@ function entrySheetHTML(){
     ${E.type === 'out' ? `<div class="chips" role="group" aria-label="常用項目">${E.adding
       ? `<span class="chip newitem"><input id="newitem" type="text" maxlength="8" autocomplete="off" placeholder="項目名稱" aria-label="新的常用項目名稱"><button type="button" data-act="item-add-ok" aria-label="加入">${ico('check')}</button></span>`
       : `<button type="button" class="chip additem" data-act="item-add">${ico('plus')}新增</button>`}${items.map(i => `<button type="button" class="chip item" data-item="${esc(i.n)}" aria-pressed="${E.item === i.n}">${esc(i.n)}</button>`).join('')}</div>` : ''}
+    ${E.type === 'out' ? tripOptHTML(E) : ''}
     ${E.type === 'out' ? spreadRowHTML(E.spread, +E.amount, 'spread') : ''}
     <div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','del'].map(x => `<button type="button" data-key="${x}" aria-label="${x === 'del' ? '刪除一位' : x}">${x === 'del' ? ico('del') : x}</button>`).join('')}</div>
     <button type="button" class="save" data-act="save" ${ok ? '' : 'disabled'}>${ok ? '記一筆' : '輸入金額'}</button>
   </div>`;
+}
+/* 記一筆：出遊中多一行「算進○○」（預設打勾）；結束 7 天內是「算進剛回來的○○」（預設不勾）；從那一趟的頁面「補一筆」則預設打勾 */
+function tripOptHTML(E){
+  const t = E.tripC && tripById(E.tripC); if (!t) return '';
+  const on = E.trip === t.id, a = +E.amount || 0, tot = on ? tripStat(t).total : 0;
+  const sm = on ? (a ? `這趟 ${fmt(tot)} → ${fmt(tot + a)}` : `這趟 NT$ ${fmt(tot)}`) : t.end ? `${md(t.end)} 結束的` : '這筆跟出遊無關';
+  return `<button type="button" class="tripopt" data-act="trip-opt" aria-pressed="${on}"><span class="box">${ico('check')}</span><span class="tt">算進${t.end && !E.tripPick ? '剛回來的' : ''}「${esc(t.n)}」</span><small>${sm}</small></button>`;
 }
 /* 「算今天／分攤到這個月」：記一筆和修改紀錄共用。attr 是按鈕的 data 名稱 */
 function spreadRowHTML(on, amount, attr){
@@ -1501,7 +1627,8 @@ function renderEntry(focusNote){
 }
 function openEntry(type, cat){
   hideToast();   // 上一筆的「已記下｜復原」會壓在數字鍵上，容易誤按復原
-  S.entry = {type, cat, item:null, amount:'', note:'', spread:false, spreadManual:false, adding:false};
+  const tp = type === 'out' && S.tripAdd && tripById(S.tripAdd), tc = type === 'out' ? (tp || tripNow() || tripRecent()) : null;
+  S.entry = {type, cat, item:null, amount:'', note:'', spread:false, spreadManual:false, adding:false, tripC:tc ? tc.id : null, trip:tc && (tp || !tc.end) ? tc.id : null, tripPick:!!tp};
   openSheet(entrySheetHTML(), false); dimRing(type === 'out' ? cat : null);
   setTimeout(() => { const k = sheet.querySelector('.keys button'); k && k.focus({preventScroll:true}); }, 80);
 }
@@ -1517,6 +1644,7 @@ function updateAmount(){
   if (!val || !btn) return renderEntry();
   val.textContent = `NT$ ${ok ? fmt(+E.amount) : '0'}`; val.classList.toggle('zero', !ok);
   btn.disabled = !ok; btn.textContent = ok ? '記一筆' : '輸入金額';
+  const to = sheet.querySelector('.tripopt'); if (to) to.outerHTML = tripOptHTML(E);
   const hint = sheet.querySelector('.spreadrow .spreadhint');
   if (hint && E.type === 'out') { const t = document.createElement('div'); t.innerHTML = spreadRowHTML(E.spread, +E.amount, 'spread'); hint.textContent = t.querySelector('.spreadhint').textContent; }
 }
@@ -1543,11 +1671,12 @@ function saveEntry(){
   const note = E.item ? word.replace(E.item, '').trim() : '';
   const e = {id:uid(), date:todayStr(), time:nowTime(), type:E.type, c:E.cat, n:E.item || word || catOf(E.cat).n, note, a:+E.amount, createdAt:Date.now()};
   if (E.type === 'out' && E.spread) e.spread = true;
+  if (E.type === 'out' && E.trip && tripById(E.trip)) e.trip = E.trip;
   // 常用項目記住手動選過的「算今天／分攤」，下次點這個項目就照這樣
   if (E.item && E.spreadManual) { const it = D.items.find(x => x.n === E.item); if (it) it.spread = !!E.spread; }
   D.entries.push(e); save();
   closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out') PIG.dong();
-  toast(`已記下「${e.n}」NT$ ${fmt(e.a)}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
+  toast(`已記下「${e.n}」NT$ ${fmt(e.a)}${e.trip ? `，算進「${tripById(e.trip).n}」` : ''}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
   if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }
   if (e.type === 'out') chOnEntry(e);   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
 }
@@ -1562,7 +1691,9 @@ function animateBig(from, to){
 }
 
 /* ===== 明細 ===== */
+const listSegHTML = () => `<div class="seg listseg" role="group" aria-label="觀看方式"><button type="button" data-listmode="list" aria-pressed="${D.listMode !== 'cal' && D.listMode !== 'trip'}">清單</button><button type="button" data-listmode="cal" aria-pressed="${D.listMode === 'cal'}">月曆</button><button type="button" data-listmode="trip" aria-pressed="${D.listMode === 'trip'}">出遊</button></div>`;
 function listHTML(){
+  if (D.listMode === 'trip') return `<div class="topbar"><h2>明細</h2></div><div class="pad">${listSegHTML()}${tripListHTML()}</div>`;
   const y = S.listY, m = S.listM, mk = monthKey(y, m), q = S.listQ.trim();
   let list = D.entries.filter(e => e.date.startsWith(mk));
   const outM = sum(list.filter(e => e.type === 'out')), inM = sum(list.filter(e => e.type === 'in'));
@@ -1575,7 +1706,7 @@ function listHTML(){
   return `<div class="topbar"><h2>明細</h2>
     <div class="monthnav"><button type="button" class="iconbtn" data-act="m-prev" aria-label="上個月">${ico('back')}</button><b>${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月</b><button type="button" class="iconbtn" data-act="m-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div></div>
   <div class="pad">
-    <div class="seg listseg" role="group" aria-label="觀看方式"><button type="button" data-listmode="list" aria-pressed="${D.listMode !== 'cal'}">清單</button><button type="button" data-listmode="cal" aria-pressed="${D.listMode === 'cal'}">月曆</button></div>
+    ${listSegHTML()}
     <div class="summary"><span>支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
     ${D.listMode === 'cal' ? calHTML(y, m) : `<label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label>
     ${stListLink(q)}
@@ -1639,10 +1770,119 @@ function editSheet(id){
     <label class="field">分類<select id="ed-c">${list.map(c => `<option value="${c.id}" ${c.id === e.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
     <label class="field">備註<input id="ed-note" type="text" value="${esc(e.note)}"></label>
+    ${e.type === 'out' && trips().length ? `<label class="field">出遊<select id="ed-trip"><option value="">不算</option>${tripsByNew().map(t => `<option value="${t.id}" ${e.trip === t.id ? 'selected' : ''}>${esc(t.n)}（${tripRange(t)}）</option>`).join('')}</select></label>` : ''}
     ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread') : ''}
     ${e.worth || e.why ? `<p class="rvans">晚上回顧問過：<b>${rvAnswer(e)}</b></p>` : ''}
     ${e.fixedId ? '<p class="note-p">這筆是固定收支自動記的。改金額只改這一期；刪掉就是跳過這一期，不會再自動補記。</p>' : ''}
     <div class="acts"><button type="button" class="btn" data-act="edit-save">儲存</button><button type="button" class="btn danger" data-act="edit-del">刪除這筆</button></div>`);
+}
+
+
+/* ===== 出遊的畫面：明細的出遊分頁、一趟的頁面、開始／結束／修改 ===== */
+function tripListHTML(){
+  const all = trips(), now = tripNow(), q = (S.tripQ || '').trim();
+  if (!all.length) return `<div class="tripempty">${ico('bag')}<b>還沒有出遊紀錄</b><span>出門前在首頁按「出遊」，之後記的帳都會算進那一趟，回來就知道總共花了多少。</span><button type="button" class="btn" data-act="trip-start">開始出遊</button></div>`;
+  const st = new Map(all.map(t => [t.id, tripStat(t)])), max = Math.max(1, ...[...st.values()].map(x => x.total));
+  let done = all.filter(t => t.end);
+  const many = done.length > 10, byMax = many && S.tripSort === 'max';
+  if (many && q) done = done.filter(t => t.n.includes(q));
+  done.sort((a, b) => byMax ? st.get(b.id).total - st.get(a.id).total : b.from.localeCompare(a.from));
+  const row = t => { const x = st.get(t.id);
+    return `<button type="button" class="triprow" data-trip="${t.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(t.n)}${tripNth(t)}</b><span>${tripRange(t)} · ${x.days} 天 · ${x.n} 筆</span><i class="tbar"><i style="width:${Math.max(3, x.total / max * 100).toFixed(1)}%"></i></i></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; };
+  let html = '';
+  if (now) { const x = st.get(now.id);
+    html += `<button type="button" class="tripnow" data-trip="${now.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(now.n)}<span class="tag trip">出遊中</span></b><span>${md(now.from)} 出發 · 第 ${x.days} 天 · ${x.n} 筆</span></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; }
+  if (many) html += `<div class="triptools"><label class="search">${ico('search')}<input id="tripq" type="search" placeholder="搜尋出遊，例如 日本" value="${esc(S.tripQ || '')}" aria-label="搜尋出遊"></label>
+    <div class="seg" role="group" aria-label="排序"><button type="button" data-tripsort="new" aria-pressed="${!byMax}">最新</button><button type="button" data-tripsort="max" aria-pressed="${byMax}">花最多</button></div></div>`;
+  if (!done.length) return html + (q ? `<div class="empty">找不到「${esc(q)}」</div>` : '<p class="center-note">結束的出遊會排在這裡</p>');
+  if (byMax || q) return html + `<div class="triplist">${done.map(row).join('')}</div>`;
+  // 照年份分組：今年（沒有的話最近那一年）打開，其他年份收起來，點標題展開
+  const yrs = [...new Set(done.map(t => t.from.slice(0, 4)))], cy = todayStr().slice(0, 4), def = yrs.includes(cy) ? cy : yrs[0];
+  S.tripOpen = S.tripOpen || {};
+  yrs.forEach(y => {
+    const ts = done.filter(t => t.from.startsWith(y)), open = S.tripOpen[y] ?? y === def, tot = ts.reduce((a, t) => a + st.get(t.id).total, 0);
+    html += `<button type="button" class="tripyear" data-tripyear="${y}" aria-expanded="${open}"><span>${y} 年 · ${ts.length} 趟 · <b>NT$ ${fmt(tot)}</b></span>${ico(open ? 'up' : 'down')}</button>${open ? `<div class="triplist">${ts.map(row).join('')}</div>` : ''}`;
+  });
+  return html;
+}
+const tripPigSVG = () => rvPigSVG('happy').replace('</svg>', `<g transform="translate(0 6)">${PIG_STRAW}</g></svg>`);
+function tripPage(id, animate = true){
+  const t = tripById(id); if (!t) { S.tripPage = null; return closeFull(); }
+  const keep = !animate && full.classList.contains('on') ? (full.querySelector('.view') || {}).scrollTop || 0 : 0;
+  S.tripPage = id;
+  const x = tripStat(t), mx = x.cats.length ? x.cats[0][1] : 1, top = x.cats.slice(0, 5), rest = x.cats.slice(5).reduce((a, c) => a + c[1], 0);
+  const bars = [...top.map(([c, a]) => [catOf(c).n, a, COL(c)]), ...(rest ? [['其他分類', rest, 'var(--c-rest)']] : [])];
+  // 每一筆照日子分組：出發前、第幾天、回來後；每組有小計
+  const gk = e => e.date < t.from ? '0' : t.end && e.date > t.end ? '2' : '1' + e.date, groups = {};
+  x.l.forEach(e => (groups[gk(e)] = groups[gk(e)] || []).push(e));
+  const gl = k => k === '0' ? '出發前' : k === '2' ? '回來後' : (() => { const d = k.slice(1), dd = parseYmd(d); return `第 ${Math.round((dd - parseYmd(t.from)) / 864e5) + 1} 天 · ${md(d)}（${WD[dd.getDay()]}）`; })();
+  const list = Object.keys(groups).sort().map(k => { const es = groups[k].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.createdAt - b.createdAt);
+    return `<div class="day"><div class="tgroup"><b>${gl(k)}</b><span class="num">${es.length} 筆 · NT$ ${fmt(sum(es))}</span></div>${es.map(e => rowHTML(e, true, true)).join('')}</div>`; }).join('');
+  const body = `<div class="pad trippage">
+    <div class="tripsum2">
+      <div class="tsrange">${t.end ? `${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(t.end)}（${WD[parseYmd(t.end).getDay()]}）` : `${md(t.from)} 出發 · 出遊中`}</div>
+      <div class="tsbig"><small>NT$</small>${fmt(x.total)}</div>
+      <div class="tthree"><div>${t.end ? '玩了' : '已經'}<b>${x.days} 天</b></div><div>平均一天<b>${fmt(x.avg)}</b></div><div>記了<b>${x.n} 筆</b></div></div>
+      ${bars.length ? `<div class="tbars">${bars.map(([n, a, c]) => `<div><span>${esc(n)}</span><i style="--w:${(a / mx * 100).toFixed(1)}%;--cc:${c}"></i><em>${fmt(a)}</em></div>`).join('')}</div>` : ''}
+    </div>
+    <div class="acts"><button type="button" class="btn ghost" data-act="trip-add">${ico('plus')}補一筆</button>${t.end ? '' : '<button type="button" class="btn tripgo" data-act="trip-end">結束出遊</button>'}</div>
+    ${list || '<div class="empty">這趟還沒有記帳</div>'}
+    <p class="center-note">想把其他的帳算進來或拿掉：在明細點開那一筆，選「出遊」。</p>
+  </div>`;
+  openFull(esc(t.n), body, true, animate, `<button type="button" class="iconbtn" data-act="trip-edit" aria-label="改這趟的名字或日期">${ico('pen')}</button>`);
+  if (keep) { const v = full.querySelector('.view'); if (v) v.scrollTop = keep; }
+}
+function tripStartSheet(){
+  if (tripNow()) return toast('已經在出遊了');
+  const names = [...new Set(tripsByNew().map(t => t.n))].slice(0, 6);
+  openSheet(`${head('開始出遊')}
+    <p class="note-p">從出發那天起記的每一筆，都會算進這一趟。出遊時點首頁的大卡片，就能翻面看這趟花了多少；回來再按「結束出遊」。</p>
+    <label class="field">這趟叫什麼<input id="tr-n" type="text" maxlength="12" autocomplete="off" placeholder="例如 台南、日本"></label>
+    ${names.length ? `<div class="chips" role="group" aria-label="上次用過的名字">${names.map(n => `<button type="button" class="chip" data-tripname="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label>
+    <p class="note-p" id="tr-hint">${tripStartHint(todayStr())}</p>
+    <button type="button" class="btn" data-act="trip-go">出發</button>`);
+}
+function tripStartHint(from){   // 開始那天到今天已經記的帳，也會一起算進來
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from > todayStr()) return '';
+  const n = D.entries.filter(e => e.type === 'out' && !e.fixedId && !e.trip && e.date >= from).length;
+  return n ? `${from === todayStr() ? '今天' : md(from) + ' 到今天'}已經記的 ${n} 筆也會算進來，不是的話之後在明細拿掉就好。` : '';
+}
+function tripEndSheet(date){
+  const t = tripNow(); if (!t) return;
+  const last = tripList(t).map(e => e.date).filter(d => d >= t.from && d <= todayStr()).sort().pop();
+  const end = date || (last && last < todayStr() ? last : todayStr()), x = tripStat({...t, end}), top = x.cats.slice(0, 4), mx = top.length ? top[0][1] : 1;
+  const line = x.n ? `${esc(t.n)}玩了 ${x.days} 天～${top.length ? `花最多的是${esc(catOf(top[0][0]).n)}！` : ''}` : `${esc(t.n)}玩回來了～`;
+  const html = `${head(`${esc(t.n)}玩回來了`)}
+    <div class="tsrange">${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(end)}（${WD[parseYmd(end).getDay()]}）</div>
+    <div class="tsbig"><small>NT$</small>${fmt(x.total)}</div>
+    <div class="tthree"><div>玩了<b>${x.days} 天</b></div><div>平均一天<b>${fmt(x.avg)}</b></div><div>記了<b>${x.n} 筆</b></div></div>
+    ${top.length ? `<div class="tbars">${top.map(([c, a]) => `<div><span>${esc(catOf(c).n)}</span><i style="--w:${(a / mx * 100).toFixed(1)}%;--cc:${COL(c)}"></i><em>${fmt(a)}</em></div>`).join('')}</div>` : ''}
+    <div class="tripsay"><span class="tsp">${tripPigSVG()}</span><p>${line}<br>還有錢要跟朋友算的話，之後記帳時勾一下就好</p></div>
+    <label class="field">最後一天<input id="tr-end" type="date" value="${end}" min="${t.from}" max="${todayStr()}"></label>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">還在玩</button><button type="button" class="btn" data-act="trip-end-ok">結束出遊</button></div>`;
+  if (sheet.classList.contains('on') && date) { sheet.innerHTML = `<div class="grab"></div>${html}`; const i = $('tr-end'); if (i) i.focus({preventScroll:true}); }
+  else openSheet(html, false);
+}
+function tripEditSheet(){
+  const t = tripById(S.tripPage); if (!t) return;
+  openSheet(`${head('改這趟')}
+    <label class="field">名字<input id="te-n" type="text" maxlength="12" autocomplete="off" value="${esc(t.n)}"></label>
+    <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : ''}</div>
+    <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，在明細點開那一筆選「出遊」。</p>
+    <div class="acts"><button type="button" class="btn" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
+}
+function tripFlip(){   // 首頁大卡片翻面：平常那面 ↔ 這一趟花了多少
+  if (!tripNow() || S.flipBusy) return;
+  const h = views.today.querySelector('.hero'), go = () => { S.tripSide = !S.tripSide; render(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !h) return go();
+  S.flipBusy = true;
+  h.animate([{transform:'perspective(900px) rotateY(0)'}, {transform:'perspective(900px) rotateY(90deg)'}], {duration:190, easing:'ease-in', fill:'forwards'}).onfinish = () => {
+    go(); S.flipBusy = false;
+    const v = views.today, h2 = v.querySelector('.hero');
+    if (h2) h2.animate([{transform:'perspective(900px) rotateY(-90deg)'}, {transform:'perspective(900px) rotateY(0)'}], {duration:360, easing:'cubic-bezier(.16,1,.3,1)'});
+    v.querySelectorAll('.rcat .amtsm').forEach((a, i) => a.animate([{opacity:0, transform:'translateY(5px)'}, {opacity:1, transform:'none'}], {duration:300, delay:120 + i * 30, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+  };
 }
 
 /* ===== 這個月總覽（點首頁圓環中間）=====
@@ -1998,13 +2238,14 @@ function helpPage(){
       <li>設定裡打開「搖一搖手機」，在首頁搖手機，牠會說存錢筒有多少。</li>
       <li>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件衣服（設定 → 小豬衣櫃），解鎖了就不會收回；連續記帳 7 天會戴皇冠。</li>
       <li>手機開了「減少動態效果」，小豬只換表情和說話。</li></ul></section>
+    <section><h3>出遊</h3><p>出門前在首頁「點分類記一筆」那一行按「出遊」，取個名字，之後記的每一筆都會算進這一趟（記一筆時可以取消勾選），首頁小豬會戴草帽。出遊時點首頁的大卡片就會翻面：大數字、分類金額和中間的圓環都換成這一趟的，再點一下翻回來。回來後按「結束出遊」看總結。結束後 7 天內記帳，還能勾「剛回來的那一趟」，例如朋友算好錢之後轉給他的那筆；之後也隨時能在「明細 → 出遊」補一筆，或在明細點開任何一筆選要算進哪一趟。出遊只是幫帳分組，預算和今天還能花都照常算。</p></section>
     <section><h3>明細的月曆</h3><p>每一格是那天的日常花費（不含固定支出，分攤的那筆照分攤後的金額算），跟當天額度比：綠色是沒超過，琥珀色是用到八成以上，紅色是超過。當天額度 = 這個月可以花 ÷ 這個月的天數。小圓點代表那天有固定支出或收入。</p></section>
   </div>`);
 }
 function exportCSV(){
-  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支','分攤到整個月','值不值得','為什麼花']];
+  const rows = [['日期','時間','收支','分類','項目','備註','金額','固定收支','分攤到整個月','值不值得','為什麼花','出遊']];
   D.entries.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(e =>
-    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '', e.spread ? '是' : '', rvLabel(RV_WORTH, e.worth), rvLabel(RV_WHY, e.why)]));
+    rows.push([e.date, e.time, e.type === 'in' ? '收入' : '支出', catOf(e.c).n, e.n, e.note, e.a, e.fixedId ? '是' : '', e.spread ? '是' : '', rvLabel(RV_WORTH, e.worth), rvLabel(RV_WHY, e.why), (tripById(e.trip) || {}).n || '']));
   const csv = '﻿' + rows.map(r => r.map(v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = `咚咚豬-${todayStr()}.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -2317,7 +2558,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -2519,7 +2760,8 @@ function render(opts = {}){
   Object.entries(views).forEach(([k, el]) => el.hidden = k !== S.tab);
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   v.scrollTop = opts.resetScroll ? 0 : sc;
-  if (S.tab === 'today') { const k = calc(); if (k) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k ? k.st : 'ok', D.entries.filter(e => e.date === todayStr() && e.type === 'out').length);
+  views.today.classList.toggle('tripv', !!(S.tripSide && tripNow()));
+  if (S.tab === 'today') { const k = calc(), ts = S.tripSide && tripNow(); if (k && !ts) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k && !ts ? k.st : 'ok', D.entries.filter(e => e.date === todayStr() && e.type === 'out').length);
     if (pigBoot && D.setupDone) { const nw = wearCheck(); if (nw) PIG.queue('unlock', nw[1]); } }
   if (opts.focus) { const el = $(opts.focus); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
@@ -2539,6 +2781,7 @@ const PIG_ACC = {
   hat:'<g class="pa-hat"><path d="M210 186 q40 -10 110 0 l-14 -60 q-40 -16 -80 0z" fill="#8E6A9E"/><rect x="190" y="176" width="150" height="16" rx="8" fill="#6F4F80"/><circle cx="268" cy="118" r="12" fill="#F2B544"/></g>',
   glasses:'<g class="pa-glasses"><rect x="296" y="250" width="44" height="32" rx="10" fill="#1E2533"/><path d="M340 262 h22" stroke="#1E2533" stroke-width="7"/><rect x="304" y="256" width="12" height="6" rx="3" fill="#fff" opacity=".5"/></g>'
 };
+const PIG_STRAW = '<g class="pa-straw" transform="rotate(-6 266 184)"><ellipse cx="266" cy="184" rx="94" ry="18" fill="#E7B95C"/><path d="M212 182 q4 -62 54 -62 q50 0 54 62z" fill="#F1CB72"/><path d="M214 168 q52 13 104 0 l2 13 q-54 13 -108 0z" fill="#C9545F"/></g>';   // 出遊時首頁小豬戴的草帽（蓋過衣櫃的帽子，結束就拿掉）
 const PIG_CROWN = '<path d="M214 186 l-6 -62 l34 30 l26 -46 l26 46 l34 -30 l-6 62z" fill="#F2B544" stroke="#D99129" stroke-width="7" stroke-linejoin="round"/><circle cx="268" cy="166" r="9" fill="#EE6F8F"/>';
 const WEAR = [   // [代號, 名稱, 存錢筒要到多少, 衣櫃小圖]
   ['bow', '蝴蝶結', 10000, '<path d="M14 12 l-9 -6 v12z M14 12 l9 -6 v12z" fill="#F08A8A"/><circle cx="14" cy="12" r="3" fill="#D96B7E"/>'],
@@ -2640,7 +2883,16 @@ const PIG = (() => {
   // ---- 金幣：彈出來、滾、飛回去 ----
   const ground = () => H() - Math.max(4, Math.round(6 * SIZE / 72));
   const CR = Math.max(6, Math.round(9 * SIZE / 72)); coin.style.width = coin.style.height = CR * 2 + 'px';
-  const coinPos = () => { coin.style.transform = `translate(${P.cx - CR}px, ${P.cy - CR * 2}px) rotate(${Math.round(P.cx * 7)}deg)`; };
+  function ceilAt(x0, x1){   // 院子裡 x0～x1 這一段，金幣最高能到哪（院子座標）：正上方有大數字、今天額度那行字的話，不能高過字的底
+    const h = yard && yard.closest('.hero'); if (!h) return -1e9;
+    const yr = yard.getBoundingClientRect(), r = document.createRange(); let c = -1e9;
+    for (const sel of ['.big', '.quota']) { const e = h.querySelector(sel); if (!e) continue; r.selectNodeContents(e);
+      for (const b of r.getClientRects()) if (b.width && b.right - yr.left + 3 > x0 && b.left - yr.left - 3 < x1) c = Math.max(c, b.bottom - yr.top + 2); }
+    return c;
+  }
+  const coinPos = () => {   // 金幣碰到上面的字就像撞到天花板：停在字的下面，往上的速度反彈
+    const c = ceilAt(P.cx - CR, P.cx + CR); if (P.cy - CR * 2 < c) { P.cy = c + CR * 2; if (P.cvy < 0) P.cvy = -P.cvy * .4; }
+    coin.style.transform = `translate(${P.cx - CR}px, ${P.cy - CR * 2}px) rotate(${Math.round(P.cx * 7)}deg)`; };
   const slot = () => ({x: P.x + (P.dir < 0 ? 1 - .468 : .468) * SIZE, y: H() - 1 - SIZE * .6});
   const hideCoin = () => { coin.style.display = 'none'; P.coinOn = false; };
   async function coinFly(tk){
@@ -2706,6 +2958,8 @@ const PIG = (() => {
   function hit(x){ const d = document.createElement('i'); d.className = 'pg-hit'; d.style.left = x + 'px'; yard.appendChild(d); setTimeout(() => d.remove(), 500); }
   async function coinArc(x, y, ms, lift, tk){   // 從現在位置畫弧線飛到 (x, y)
     const sx = P.cx, sy = P.cy, t0 = performance.now();
+    const c = ceilAt(Math.min(sx, x) - CR, Math.max(sx, x) + CR);   // 上面有字：弧線壓低，不飛進字裡
+    if (c > -1e8) lift = Math.max(0, Math.min(lift, (Math.min(sy, y) - CR * 2 - c) * 72 / SIZE));
     for (;;) { if (tk !== P.token) throw new Stop(); await frame(); const p = Math.min((performance.now() - t0) / ms, 1);
       P.cx = sx + (x - sx) * p; P.cy = sy + (y - sy) * p - Math.sin(p * Math.PI) * lift * SIZE / 72; coinPos(); if (p >= 1) break; }
   }
@@ -2751,8 +3005,8 @@ const PIG = (() => {
       d.animate([{transform:'translateY(0) rotate(0)'}, {transform:`translate(${(Math.random() - .5) * 60}px,${hh + 20}px) rotate(${Math.random() * 720}deg)`}], {duration:1400 + Math.random() * 900, delay:Math.random() * 300, easing:'cubic-bezier(.3,.6,.6,1)', fill:'both'}); }
   }
   function look(){   // 戴什麼、有沒有皇冠：每次首頁重畫都對一次
-    const k = pigWear(); if (k !== P.acc) { P.acc = k; accG.innerHTML = PIG_ACC[k] || ''; }
-    svg.toggleAttribute('data-crown', crownOn());
+    const k = tripNow() ? '_trip' : pigWear(); if (k !== P.acc) { P.acc = k; accG.innerHTML = k === '_trip' ? PIG_STRAW : PIG_ACC[k] || ''; }
+    svg.toggleAttribute('data-crown', crownOn() && !tripNow());
   }
   const sr = document.createElement('div'); sr.className = 'sr-only'; sr.setAttribute('role', 'status'); sr.setAttribute('aria-live', 'polite'); document.body.appendChild(sr);
   const once = k => { try { if (localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); return true; } catch (e) { return false; } };   // 第一次才講的提示
@@ -4092,6 +4346,10 @@ app.addEventListener('click', ev => {
   if (d.tab) { S.tab = d.tab; closeFull(); return render({resetScroll:true}); }
   if (d.goal) return goalSheet(d.goal);
   if (d.listmode) { D.listMode = d.listmode; saveLocal(); return render(); }
+  if (d.trip) return tripPage(d.trip);
+  if (d.tripyear) { S.tripOpen = S.tripOpen || {}; const y = d.tripyear; S.tripOpen[y] = t.getAttribute('aria-expanded') !== 'true'; return render(); }
+  if (d.tripsort) { S.tripSort = d.tripsort; return render(); }
+  if (d.tripname) { const i = $('tr-n'); if (i) { i.value = d.tripname; i.focus(); } return; }
   if (d.calday) { S.calDay = d.calday; return render(); }
   if (d.key) return pressKey(d.key);
   if (d.pick) return openEntry('out', d.pick);
@@ -4156,6 +4414,44 @@ app.addEventListener('click', ev => {
     case 'rv-done': closeSheet(); return;
     case 'rv-hour': { const hs = [20, 21, 22, 23]; D.rvHour = hs[(hs.indexOf(rvHour()) + 1) % hs.length]; save(); rvRefreshChip(); return refreshSettings(); }
     case 'save': return saveEntry();
+    case 'trip-start': return tripStartSheet();
+    case 'trip-flip': return tripFlip();
+    case 'trip-page': return tripPage(d.tid || (tripNow() || {}).id);
+    case 'trip-end': return tripEndSheet();
+    case 'trip-opt': { const E = S.entry; if (!E) return; E.trip = E.trip ? null : E.tripC; const o = sheet.querySelector('.tripopt'); if (o) { o.outerHTML = tripOptHTML(E); const n = sheet.querySelector('.tripopt'); n && n.focus({preventScroll:true}); } return; }
+    case 'trip-add': { S.tripAdd = S.tripPage; allCatsSheet(false); return toast(`點分類記一筆，會算進「${(tripById(S.tripPage) || {}).n}」`, null, '', 2600); }
+    case 'trip-edit': return tripEditSheet();
+    case 'trip-go': {
+      const n = $('tr-n').value.trim(), from = $('tr-from').value;
+      if (!n) return toast('幫這趟取個名字');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from > todayStr()) return toast('開始那天不能是未來');
+      if (tripNow()) return toast('已經在出遊了');
+      const tr = {id:uid(), n, from, end:null}; trips().push(tr);
+      const tagged = D.entries.filter(e => e.type === 'out' && !e.fixedId && !e.trip && e.date >= from); tagged.forEach(e => e.trip = tr.id);
+      save(); closeSheet(); S.tripSide = false; render(); setTimeout(() => PIG.say(`${n}，出發囉～`, 2600), 450);
+      return toast(tagged.length ? `開始出遊「${n}」，已把 ${tagged.length} 筆算進來` : `開始出遊「${n}」，點首頁大卡片可以翻面`, () => { D.trips = trips().filter(x => x !== tr); tagged.forEach(e => delete e.trip); save(); render(); });
+    }
+    case 'trip-end-ok': {
+      const tr = tripNow(); if (!tr) return closeSheet();
+      const end = $('tr-end').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(end) || end < tr.from || end > todayStr()) return toast('最後一天要在開始那天和今天之間');
+      tr.end = end; const tot = tripStat(tr).total; save(); closeSheet(); S.tripSide = false; render(); setTimeout(() => PIG.say(`${tr.n}玩回來了～`, 2600), 450);
+      return toast(`「${tr.n}」結束了，總共 NT$ ${fmt(tot)}`, () => { tr.end = null; save(); render(); });
+    }
+    case 'trip-edit-save': {
+      const tr = tripById(S.tripPage); if (!tr) return closeSheet();
+      const n = $('te-n').value.trim(), from = $('te-f').value, ee = $('te-e'), end = ee ? ee.value : null;
+      if (!n) return toast('名字不能空白');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from > todayStr()) return toast('開始那天不能是未來');
+      if (ee && (!/^\d{4}-\d{2}-\d{2}$/.test(end) || end < from || end > todayStr())) return toast('最後一天要在開始那天和今天之間');
+      Object.assign(tr, {n, from}); if (ee) tr.end = end; save(); closeSheet(); render(); return toast('已儲存');
+    }
+    case 'trip-del': {
+      const tr = tripById(S.tripPage); if (!tr) return closeSheet();
+      const ix = trips().indexOf(tr), es = D.entries.filter(e => e.trip === tr.id);
+      trips().splice(ix, 1); es.forEach(e => delete e.trip); save(); closeSheet(); closeFull(); render();
+      return toast(`刪掉「${tr.n}」了，那些帳都還在`, () => { trips().splice(ix, 0, tr); es.forEach(e => e.trip = tr.id); save(); render(); });
+    }
     case 'item-add': S.entry.adding = true; return renderEntry();
     case 'item-add-ok': return addItemInline();
     case 'add-income': return openEntry('in', 'salary');
@@ -4200,6 +4496,7 @@ app.addEventListener('click', ev => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayStr()) return toast('日期不能是未來');
       Object.assign(e, {a, n, date, c:$('ed-c').value, note:$('ed-note').value.trim()});
       if (e.type === 'out' && !e.fixedId) { if (S.edSpread) e.spread = true; else delete e.spread; }
+      const tr = $('ed-trip'); if (tr) { if (tr.value) e.trip = tr.value; else delete e.trip; }
       save(); closeSheet(); render(); return toast(`已修改「${n}」`);
     }
     case 'edit-del': {
@@ -4358,6 +4655,9 @@ function onInput(e){
   if ((e.target.id === 'sp-a' || e.target.id === 'sp-sal') && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(...spInputs());
   if (e.target.matches && e.target.matches('[data-spr]')) return spSlide(e.target);
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
+  if (e.target.id === 'tripq') { S.tripQ = e.target.value; render({focus:'tripq'}); }
+  if (e.target.id === 'tr-from' && $('tr-hint')) $('tr-hint').textContent = tripStartHint(e.target.value);
+  if (e.target.id === 'tr-end' && tripNow() && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) && e.target.value >= tripNow().from && e.target.value <= todayStr()) tripEndSheet(e.target.value);
   if (e.target.id === 'cf-n' && S.cf) {
     const d = S.cf.d; d.n = e.target.value; const n = d.n.trim(), dup = activeCats().some(c => c.n === n && c.id !== d.id);
     $('cf-dup').hidden = !dup; $('cf-save').disabled = !n || dup;
@@ -4373,7 +4673,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); S.entry.adding = false; return renderEntry(); }
   }
   if (e.key === 'Escape') { if (sheet.classList.contains('on')) closeSheet(); else if (full2.classList.contains('on')) closeCatForm(); else if (full.classList.contains('on') && !S.ob) { closeFull(); render(); } return; }
-  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('.ringwrap .center')) { e.preventDefault(); const n = new Date(); S.ovY = n.getFullYear(); S.ovM = n.getMonth(); return overviewSheet(); }
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('.ringwrap .center')) { e.preventDefault(); return document.activeElement.click(); }
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('.pig')) { e.preventDefault(); return PIG.tap(); }
   // 編輯首頁：用鍵盤在分類上按 Enter 或空白鍵，跟點一下一樣（選起來／交換）
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches?.('.eslot.filled')) { e.preventDefault(); const i = +document.activeElement.dataset.eslot; tapSlot(i); setTimeout(() => document.querySelector(`.eslot[data-eslot="${i}"]`)?.focus(), 0); return; }
@@ -4386,7 +4686,8 @@ document.addEventListener('keydown', e => {
 });
 // 從背景回來（可能已經過了午夜或到了扣款日）：補記固定收支、重算
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible') return;
+  if (document.visibilityState !== 'visible') { S.hidAt = Date.now(); return; }
+  if (S.hidAt && Date.now() - S.hidAt > 10 * 60e3) S.tripSide = false;   // 隔一陣子再打開：先顯示平常那面
   const added = runFixed(); rpGenerate(); if (!S.entry) render();
   if (added.length) toast(`已自動記下「${added[0].n}」NT$ ${fmt(added[0].a)}${added.length > 1 ? ` 等 ${added.length} 筆` : ''}`);
 });
@@ -4609,6 +4910,7 @@ render = function(opts = {}){
   const before = snapshot();
   _render(opts);
   try { after(before, opts); } catch (e) { console.warn('動態', e); }
+  if (S.tripPage && full.classList.contains('on')) tripPage(S.tripPage, false);   // 一趟的頁面開著：帳改了跟著更新
 };
 const outLine = () => {   // 拿錢出來時小豬說的話：不評斷，有寫用途就帶進去（「拿出來：旅行」→「好，拿去用在旅行吧」）
   const w = (D.pot || []).filter(p => p.kind === 'withdraw').pop(), u = w && (w.note || '').replace(/^拿出來：?/, '').trim();
@@ -4651,6 +4953,7 @@ function todayAfter(v, b, tabChanged){
   // 狀態換了（充裕／偏緊／超支）：標籤翻一下換色，進度條顏色慢慢變；進度條從舊的長度長過去
   const h = v.querySelector('.hero'); if (!h) return;
   const bar = h.querySelector('.bar i'), pill = h.querySelector('.pill'), stNow = (h.className.match(/st-(\w+)/) || [])[1];
+  if (stNow === 'trip' || b.st === 'trip') return;   // 出遊翻面：卡片自己翻，不另外動標籤和進度條
   if (bar && b.barW != null && !tabChanged) bar.animate([{width:b.barW, backgroundColor:b.barC}, {width:bar.style.width, backgroundColor:getComputedStyle(bar).backgroundColor}], {duration:600, delay:coinPending ? 300 : 0, easing:EZ, fill:'backwards'});
   if (bar && tabChanged) bar.animate([{width:'0%'}, {width:bar.style.width}], {duration:600, delay:150, easing:EZ, fill:'backwards'});
   if (pill && b.st && stNow !== b.st && !tabChanged) {
@@ -4663,7 +4966,7 @@ const _saveEntry = saveEntry;
 saveEntry = function(){
   const E = S.entry; if (!E || !(+E.amount > 0)) return _saveEntry();
   const amt = sheet.querySelector('.amt'), from = amt ? center(amt) : {x:innerWidth / 2, y:innerHeight * .6}, cat = E.cat, type = E.type;
-  coinPending = type === 'out' && S.tab === 'today' && !rm() ? {cat, from} : null;
+  coinPending = type === 'out' && S.tab === 'today' && !rm() && !full.classList.contains('on') ? {cat, from} : null;
   _saveEntry();
   const cp = coinPending; coinPending = null;
   if (!cp) return;
