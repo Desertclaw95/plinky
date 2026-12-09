@@ -817,6 +817,111 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .rvans b{font-weight:500;color:var(--text)}
 @media (prefers-reduced-motion: reduce){.rvchip.pop,.rvchip.pop .rv-moon,.rvchip.pop::after,.rvchip.draw path,.rvbody.in{animation:none}.rvbody.in{animation:rv-fade .2s both}}
 @keyframes rv-fade{from{opacity:0}to{opacity:1}}
+
+/* ===== 回顧分頁、週報告、月報告、挑戰（設計稿/週報告月報告/）===== */
+:root{--am-ink:#7A4210;--say-bg:#FCE9EE;--say-ink:#5B2D3B}
+:root[data-theme="dark"]{--am-ink:#F3C57E;--say-bg:#3A2530;--say-ink:#FFD9E3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--am-ink:#F3C57E;--say-bg:#3A2530;--say-ink:#FFD9E3}}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.tabs button{position:relative}
+.tabs button.has-new::after{content:"";position:absolute;top:3px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#F2B544;border:2px solid var(--surface);animation:rp-dot 2.6s ease-in-out infinite}
+@keyframes rp-dot{0%,72%,100%{transform:scale(1)}82%{transform:scale(1.4)}}
+.slot.am{background:var(--warn-soft);border-color:transparent}
+.slot.am .badge{background:var(--warn);color:#fff}
+.slot.am .t span{color:var(--am-ink)}
+.slot.am>.ico{color:var(--am-ink)}
+.slot .badge .ico{width:19px;height:19px}
+.pips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pips i{width:20px;height:5px;border-radius:3px;background:var(--track)}
+.pips i.u{background:var(--text)}.pips i.x{background:var(--muted)}
+.chbar{height:5px;border-radius:3px;background:var(--track);margin-top:6px;overflow:hidden}
+.chbar i{display:block;height:100%;background:var(--text);border-radius:3px}
+/* 回顧分頁 */
+.rvwtop{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 4px}
+.rvwtop h2{margin:0;font-size:22px}
+.minipig{position:relative;width:46px;height:40px;border:0;background:none;padding:0}
+.minipig svg{width:100%;height:100%;overflow:visible}
+.minisay{position:absolute;right:52px;top:6px;max-width:230px;background:var(--say-bg);color:var(--say-ink);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:14px 14px 4px 14px;opacity:0;transform:translateX(6px) scale(.9);transition:opacity .2s,transform .3s var(--ease);pointer-events:none;text-align:left;white-space:normal;width:max-content}
+.minisay.on{opacity:1;transform:none}
+.rvwseg{display:flex;margin:6px 18px 4px}.rvwseg button{flex:1}
+.rplbl{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin:14px 22px 6px}
+.rplist{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 14px;padding:0 12px 0 14px;display:grid}
+.rprow{display:flex;align-items:center;gap:12px;padding:11px 0;min-height:60px;border:0;background:none;width:100%;text-align:left;color:var(--text)}
+.rprow+.rprow{border-top:1px solid var(--line)}
+.rpic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--warn-soft);color:var(--warn)}
+.rpic.gray{background:var(--surface-2);color:var(--text)}
+.rpic .ico{width:19px;height:19px}
+.rprow .t{flex:1;min-width:0}.rprow .t b{display:block;font-size:15px;font-weight:600}.rprow .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rprow .new{width:8px;height:8px;border-radius:50%;background:#F2B544;flex:none;animation:rp-dot 2.6s ease-in-out infinite}
+.rprow>.ico{width:18px;height:18px;color:var(--hint);flex:none}
+.rpres{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);white-space:nowrap;flex:none}
+.rpres.y{background:var(--text);color:var(--surface)}
+.rpempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 30px 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.rpempty svg{width:92px;height:92px}
+.rpempty b{color:var(--text);font-size:16px}
+.rpnote{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.rpfoot{margin:12px 22px 20px}
+/* 報告頁 */
+.rp{padding:0 0 28px}
+.rphead{margin:4px 18px 2px;display:flex;gap:12px;align-items:center}
+.rphead .minipig{width:62px;height:56px;flex:none}
+.rpsay{margin:0;font-size:14.5px;line-height:1.55;color:var(--say-ink);background:var(--say-bg);border-radius:16px 16px 16px 4px;padding:9px 12px;flex:1}
+.rpsec{margin:16px 14px 0}
+.rpsec>h4{margin:0 8px 8px;font-size:16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rpsec>h4 small{font-size:12.5px;color:var(--muted);font-weight:400}
+.rppanel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.rpbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rpbig b{font-size:24px;font-variant-numeric:tabular-nums}
+.rpdelta{font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 10px}
+.rpmini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rpmini div{background:var(--surface-2);border-radius:12px;padding:8px 10px}
+.rpmini span{display:block;font-size:11.5px;color:var(--muted)}.rpmini b{font-size:16px;font-variant-numeric:tabular-nums}
+.rpwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:88px;margin-top:14px}
+.rpwk div{display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--muted);height:100%;align-content:end}
+.rpwk i{display:block;width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--c-blue,#5B7DB1) 35%,var(--surface));transform-origin:bottom}
+.rpwk i.hi{background:color-mix(in srgb,var(--c-blue,#5B7DB1) 75%,var(--surface))}
+.rpwk i.z{height:3px!important;background:var(--track)}
+.rpbars{display:grid;gap:10px}
+.rpbar{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.rpbar .cic{width:32px;height:32px;border-radius:10px;display:grid;place-content:center}.rpbar .cic .ico{width:15px;height:15px}
+.rpbar .tr{display:grid;gap:4px;min-width:0}
+.rpbar .tr .nm{font-size:13.5px;font-weight:600}
+.rpbar .tr em{display:block;height:8px;border-radius:4px;transform-origin:left}
+.rpbar .v{font-variant-numeric:tabular-nums;text-align:right;min-width:88px}
+.rpbar .v small{display:block;font-size:11.5px;color:var(--muted)}
+.rpan{display:grid;gap:7px}
+.rpan+.rpan{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.rpan .k{font-size:12px;color:var(--muted);letter-spacing:1px}
+.rpan .v{font-size:15px;line-height:1.6}
+.rpan em,.rptbl em{font-style:normal;color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.rpsg{background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-top:2px}
+.rpsg p{margin:0;flex:1;font-size:14px;line-height:1.5}
+.rpbtn{min-height:40px;padding:0 14px;border-radius:14px;border:0;background:var(--primary);color:var(--on-primary);font:600 14px var(--font);white-space:nowrap;flex:none;position:relative}
+.rpbtn.done{background:var(--primary-soft);color:var(--primary-ink)}
+.rpbtn:disabled{background:var(--surface-2);color:var(--muted);font-weight:500;opacity:1}
+.rpch{display:flex;align-items:center;gap:12px}
+.rpch+.rpch{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rpch .t{flex:1;min-width:0}.rpch .t b{display:block;font-size:15px;font-weight:600}.rpch .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.rpch .rpres{position:relative}
+.rpstack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 10px;gap:2px}
+.rpstack i{display:block;transform-origin:left}
+.rplg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-soft)}
+.rplg span{display:flex;align-items:center;gap:6px}.rplg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--k)}
+.rplg b{font-variant-numeric:tabular-nums}
+.rpgoal{margin-top:12px}.rpgoal .gt{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.rpgoal .gb{height:8px;border-radius:5px;background:var(--track);margin-top:6px;overflow:hidden}.rpgoal .gb i{display:block;height:100%;background:color-mix(in srgb,var(--primary) 45%,var(--surface));transform-origin:left}
+.rpach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.rpach div{background:var(--surface-2);border-radius:14px;padding:10px 4px}
+.rpach b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.rpach span{font-size:12px;color:var(--muted)}
+.rptbl div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;font-size:14px}.rptbl div+div{border-top:1px solid var(--line)}
+.rptbl span{color:var(--muted)}.rptbl b{font-variant-numeric:tabular-nums;text-align:right}
+.rptbl small{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
+.rptbl .hl{background:var(--bg);border-radius:10px;margin:0 -8px;padding:9px 8px}
+.rptbl .hl+div{border-top:0}
+.rpstar{position:absolute;width:14px;height:14px;pointer-events:none}
+.rpsec.pre{opacity:0;transform:translateY(14px)}
+.rpsec.vis{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .5s var(--ease)}
+@media (prefers-reduced-motion: reduce){.rpsec.pre{opacity:1;transform:none}.tabs button.has-new::after,.rprow .new{animation:none}}
 </style>
 </head>
 <body>
@@ -857,10 +962,12 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
   <h1 class="sr-only">咚咚豬</h1>
   <main class="view" id="v-today" aria-label="今天"></main>
   <main class="view" id="v-list" aria-label="明細" hidden></main>
+  <main class="view" id="v-review" aria-label="回顧" hidden></main>
   <main class="view" id="v-save" aria-label="存錢" hidden></main>
   <nav class="tabs" aria-label="分頁">
     <button type="button" data-tab="today" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11" cy="13.2" rx="7.6" ry="5.9"/><path d="M18.4 11.5h2v3.4h-2M8.2 7.8l1.4-3 2.1 2.5M7.8 18.6v2M14.2 18.6v2M9.2 9.6h3.6M14.9 12.3h.01"/></svg>今天</button>
     <button type="button" data-tab="list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>明細</button>
+    <button type="button" data-tab="review"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>回顧</button>
     <button type="button" data-tab="save"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8h3.8a1.4 1.4 0 0 1 0 2.8h-2.6a1.4 1.4 0 0 0 0 2.8h3.9"/></svg>存錢</button>
   </nav>
   <div class="scrim" id="scrim"></div>
@@ -1158,6 +1265,7 @@ function slotHTML(k){
   if (sg) return `<div class="slot tall"><span class="badge">${dotHTML(sg.out)}</span><span class="t"><b>${esc(sg.out.n)}最近很常記</b><span>這兩週記了 ${sg.times} 次，比首頁上的「${esc(sg.inn.n)}」常用。要換上首頁嗎？</span>
     <span class="acts2"><button type="button" class="btn" data-act="sug-yes" data-sid="${sg.out.id}" data-sslot="${sg.slot}">換上去</button><button type="button" class="btn ghost" data-act="sug-no" data-sid="${sg.out.id}">不用</button></span></span></div>`;
   if (!k) return `<button type="button" class="slot" data-act="budget"><span class="badge">${ico('wallet')}</span><span class="t"><b>先設定每個月的預算</b><span>設好才算得出今天還能花多少</span></span>${ico('chev')}</button>`;
+  const rp = rpSlotHTML(); if (rp) return rp;
   const y = nextYearlyNotice();
   if (y) return `<div class="slot"><span class="badge">${ico('calendar')}</span><span class="t"><b>提醒</b><span>${y}</span></span></div>`;
   return '';
@@ -1313,7 +1421,8 @@ function saveEntry(){
   D.entries.push(e); save();
   closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out') PIG.dong();
   toast(`已記下「${e.n}」NT$ ${fmt(e.a)}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
-  if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
+  if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }
+  if (e.type === 'out') chOnEntry(e);   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
 }
 let shownBig = null;
 function animateBig(from, to){
@@ -2052,7 +2161,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -2243,12 +2352,14 @@ window.addEventListener('online', () => { if (SY.uid && !SC.auth) fbInit().catch
 window.addEventListener('offline', syncUI);
 
 /* ===== 繪製 ===== */
-const views = {today:$('v-today'), list:$('v-list'), save:$('v-save')};
+const views = {today:$('v-today'), list:$('v-list'), review:$('v-review'), save:$('v-save')};
 function render(opts = {}){
   const v = views[S.tab], sc = v.scrollTop;
   if (S.tab === 'today') v.innerHTML = todayHTML();
   if (S.tab === 'list') v.innerHTML = listHTML();
   if (S.tab === 'save') v.innerHTML = saveHTML();
+  if (S.tab === 'review') v.innerHTML = reviewHTML();
+  rpTabDot();
   Object.entries(views).forEach(([k, el]) => el.hidden = k !== S.tab);
   document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   v.scrollTop = opts.resetScroll ? 0 : sc;
@@ -2514,6 +2625,7 @@ const PIG = (() => {
     tap(){ P.held = false; run('pet'); },
     dong(){ P.held = false; if (RM.matches) { playDong(); return run('pet'); } run('dong'); },
     el, land(txt){ P.held = false; P.landTxt = txt; if (RM.matches) { talk(txt); run('rest'); } else run('land'); },
+    say(txt, ms){ talk(txt, ms); },
     soundOn, playDong, setSound(on){ localStorage.setItem(SOUND_KEY, on ? '1' : '0'); }
   };
 })();
@@ -2568,7 +2680,7 @@ function rvRefreshChip(){   // 只換入口，不重畫整個首頁（到了晚�
   const old = top.querySelector('.rvchip'); if (old) old.remove();
   top.insertAdjacentHTML('beforeend', rvChipHTML());
 }
-setInterval(() => { if (!sheet.classList.contains('on')) rvRefreshChip(); }, 30000);
+setInterval(() => { if (sheet.classList.contains('on')) return; rvRefreshChip(); if (typeof rpGenerate === 'function' && rpGenerate() && !full.classList.contains('on')) { render(); if (S.tab === 'today' && rpUnseen()) PIG.say('週報告好了喔', 3000); } }, 30000);
 
 /* ---- 第三步：抽一筆來問 ----
    每隔 2～4 天抽 1 筆最近 3 天內的支出（一個月大約 8～10 筆）；只抽「想花才花」的分類和「要留意」的項目，
@@ -2703,9 +2815,11 @@ function rvFact(k){
   let f = L.fact && F.find(x => x.key === L.fact);
   if (!f) {
     f = F.filter(x => x.key === 'today' || !(r.last[x.key] && dayDiff(r.last[x.key], t) < 5)).sort((a, b) => b.score - a.score)[0];
-    L.fact = f.key; r.last[f.key] = t; r.n[f.key] = (r.n[f.key] || 0) + 1; save();
+    L.fact = f.key; r.last[f.key] = t; r.n[f.key] = (r.n[f.key] || 0) + 1;
   }
-  return {...f, find:f.find[((r.n[f.key] || 1) - 1) % f.find.length], rookie};
+  const out = {...f, find:f.find[((r.n[f.key] || 1) - 1) % f.find.length], rookie};
+  if (L.ft !== out.find || L.fi !== out.impact) { L.ft = out.find; L.fi = out.impact || ''; L.fk = out.k2 || ''; save(); }   // 存下來，回顧分頁看得到以前的晚上回顧
+  return out;
 }
 
 /* ---- 面板 ---- */
@@ -2775,6 +2889,7 @@ function rvFinish(){   // 走到收尾就算做完（按晚安或叉叉都一樣
   const r = rvData(), t = todayStr(), s = r.streak || {};
   r.streak = {n:s.d === addDays(t, -1) ? s.n + 1 : s.d === t ? s.n : 1, d:t};
   L.done = true; rvJustDone = true;
+  const k = calc(); if (k) { L.sp = Math.round(sum(rvOuts().filter(e => e.date === t))); L.dq = Math.max(k.daily, 0); L.left = k.left; L.tm = rvTomorrow(k); }
   Object.keys(r.log).forEach(d => { if (dayDiff(d, t) > 14) delete r.log[d]; });   // 回顧內容只留 14 天
   Object.keys(r.last).forEach(x => { if (dayDiff(r.last[x], t) > 14) { delete r.last[x]; } });
   save();
@@ -2833,6 +2948,436 @@ function rvConfirm(){   // 「都記了」：每一行依序打勾，打完到�
   setTimeout(() => S.rv && S.rv.step === 1 && rvStep(2), ticks.length * 90 + 380);
 }
 
+/* ===== 回顧分頁：週報告、月報告、挑戰（第三版；設計稿 設計稿/週報告月報告/）=====
+   週報告：週日晚上（跟晚上回顧同一個時間）產生，週一以後打開也會補最近一週。
+   月報告：新月份第一次打開、上個月結算完就產生。產生時把數字存起來（D.reports，跟著設定同步，各留 12 份），之後補記帳不改舊報告。
+   報告好了，首頁卡片位置出現琥珀色的卡片，回顧分頁和它的圖示有小金點；看過就收起來。
+   挑戰（D.challenges）：報告裡的建議按「接受挑戰」就開始，一週最多 2 個，用項目名稱或分類自動算進度；
+   那一週過完就判定「做到了／差一點」，下一份週報告告訴你結果。放棄的不算失敗、報告不提。
+   建議只從你覺得不值得、衝動的錢和重複的小錢來；省多少用保守的算法；目標從你上週的實際數字減一半。 */
+Object.assign(ICON, {
+  report:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'
+});
+const weekStart = s => { const d = parseYmd(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymd(d); };   // 那週的週一
+const wkLabel = k => `${md(k)}–${md(addDays(k, 6))}`;
+const prevKey = k => { const [y, m] = k.split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`; };
+const chs = () => D.challenges || [];
+const rpAll = () => ({w:(D.reports && D.reports.w) || {}, m:(D.reports && D.reports.m) || {}});
+// 一段日子裡的日常花費（不含固定收支）：分攤的那筆照分攤後每天的金額
+function rpPieces(from, to){
+  const out = [];
+  rvOuts().forEach(e => {
+    if (!e.spread) { if (e.date >= from && e.date <= to) out.push({d:e.date, c:e.c, a:e.a}); return; }
+    const d0 = parseYmd(e.date), last = daysIn(d0.getFullYear(), d0.getMonth()), n = last - d0.getDate() + 1;
+    for (let i = d0.getDate(); i <= last; i++) { const ds = e.date.slice(0, 8) + pad(i); if (ds >= from && ds <= to) out.push({d:ds, c:e.c, a:e.a / n}); }
+  });
+  return out;
+}
+const byCat = list => { const o = {}; list.forEach(p => o[p.c] = (o[p.c] || 0) + p.a); return o; };
+// 有存錢目標：多存的錢讓目標提早多久（沒有目標或估不出來就 null）
+function rpGoalEarlier(perYear){
+  const g = goalRows().find(x => x.got < x.target); if (!g) return null;
+  let avg = avgSaved(); if (avg == null && D.savePlan > 0) avg = D.savePlan;
+  if (!(avg > 0) || !(perYear > 0)) return null;
+  const need = g.target - g.got, diff = need / avg - need / (avg + perYear / 12);
+  if (diff < .25) return null;
+  return `「${esc(g.name)}」可以提早 <em>${diff >= 1 ? Math.round(diff) + ' 個月' : Math.max(1, Math.round(diff * 4.3)) + ' 週'}</em>達成`;
+}
+const rpSaveLine = (perYear, lead = '少一半，') => { const g = rpGoalEarlier(perYear); return g ? `${lead}${g}。` : `${lead}存錢筒一年多 NT$ ${fmt(r100(perYear))}。`; };
+
+/* ---- 挑戰 ---- */
+function chUsed(ch, upto = todayStr()){   // 那一週到今天（或到週日）：次數或金額
+  const end = addDays(ch.wk, 6), to = upto < end ? upto : end;
+  if (ch.k === 'item') return rvOuts().filter(e => e.date >= ch.wk && e.date <= to && e.n === ch.n).length;
+  return Math.round(sum(rpPieces(ch.wk, to).filter(p => p.c === ch.c)));
+}
+const chTitle = (ch, past) => ch.k === 'item' ? `${esc(ch.n)} ${past ? '一週' : '這週'}最多 ${ch.max} 次` : `${esc(catOf(ch.c).n)} ${past ? '一週' : '這週'} ${fmt(ch.max)} 以內`;
+const chIcon = ch => catIco(ch.c);
+const chOn = () => chs().filter(c => c.st === 'on');
+const chSlots = () => chOn().filter(c => addDays(c.wk, 6) > todayStr()).length;   // 佔名額的（今天就結束的不算，週日晚上可以接下週的）
+// 「重複的小錢」：想花才花的分類，或是要留意的項目；幾乎天天買的（午餐、通勤）不算
+const smallRepeat = (n, c, perWeek) => { const it = D.items.find(x => x.n === n); return (it && it.watch) || (catOf(c).w && perWeek < 5.5); };
+function chSettle(){   // 過完的那一週：判定做到了沒
+  const t = todayStr(); let changed = false;
+  chs().forEach(c => { if (c.st === 'on' && addDays(c.wk, 6) < t) { c.got = chUsed(c, addDays(c.wk, 6)); c.st = c.got <= c.max ? 'done' : 'miss'; changed = true; } });
+  return changed;
+}
+function chSub(c){   // 進行中：已經幾次、還剩幾天
+  const t = todayStr();
+  if (c.wk > t) return `${md(c.wk)} 週一開始`;
+  const used = chUsed(c), left = dayDiff(t, addDays(c.wk, 6)) + 1;
+  return c.k === 'item' ? `已經 ${used} 次 · 還剩 ${left} 天` : `已花 NT$ ${fmt(used)} / ${fmt(c.max)} · 還剩 ${left} 天`;
+}
+function chMeter(c){   // 次數格（次數）或細長條（金額）
+  const used = c.wk > todayStr() ? 0 : chUsed(c);
+  if (c.k === 'item' && c.max <= 7) return `<span class="pips" aria-hidden="true">${Array.from({length:Math.max(c.max, used)}, (_, i) => `<i class="${i < used ? (i >= c.max ? 'x' : 'u') : ''}"></i>`).join('')}</span>`;
+  const max = c.k === 'item' ? c.max : c.max || 1;
+  return `<span class="chbar" aria-hidden="true"><i style="width:${Math.min(100, used / max * 100)}%"></i></span>`;
+}
+function chResText(c){
+  const unit = c.k === 'item' ? n => `${n} 次` : n => `NT$ ${fmt(n)}`;
+  const diff = c.base != null && c.got < c.base ? `，比之前少${c.k === 'item' ? ` ${c.base - c.got} 次` : ` NT$ ${fmt(c.base - c.got)}`}` : '';
+  return `${md(c.wk)}–${md(addDays(c.wk, 6))} · ${unit(c.got)}${diff}`;
+}
+
+/* ---- 產生週報告 ---- */
+function rpWeekSug(wk, end, exclude){
+  const es = rvOuts().filter(e => e.date >= wk && e.date <= end), out = [], since = addDays(end, -29);
+  const items = {};
+  es.filter(e => e.n !== catOf(e.c).n).forEach(e => { const o = items[e.n] || (items[e.n] = {n:e.n, c:e.c, cnt:0, s:0, bad:0}); o.cnt++; o.s += e.a; if (e.worth === 'bad' || e.why === 'impulse') o.bad++; });
+  Object.values(items).forEach(o => {
+    if (o.cnt < 3 || exclude.has('i:' + o.n) || !smallRepeat(o.n, o.c, o.cnt)) return;
+    const target = Math.max(1, Math.floor(o.cnt / 2)), save = Math.round((o.cnt - target) * o.s / o.cnt), yr = r100(o.s / 7 * 365), it = D.items.find(x => x.n === o.n), nm = esc(o.n);
+    out.push({score:o.cnt * 5 + (it && it.watch ? 20 : 0) + o.bad * 15 + o.s / 50,
+      find:`這週${nm}買了 <em>${o.cnt} 次</em>，一共 NT$ ${fmt(o.s)}${o.bad ? `，其中 ${o.bad} 次你抽查時覺得不值得或是衝動買的` : ''}。`,
+      impact:`照這樣一年大約 <em>NT$ ${fmt(yr)}</em>；${rpSaveLine(yr / 2, '少買一半，')}`,
+      sg:`下週試試只買 ${target} 次，可以省 NT$ ${fmt(save)}。`, ch:{k:'item', n:o.n, c:o.c, max:target, base:o.cnt}});
+  });
+  const asked = {}; rvOuts().filter(e => e.worth && e.date >= since && e.date <= end).forEach(e => { const o = asked[e.c] || (asked[e.c] = {n:0, bad:0}); o.n++; if (e.worth === 'bad' || e.why === 'impulse') o.bad++; });
+  const wc = byCat(rpPieces(wk, end));
+  Object.entries(asked).forEach(([c, o]) => {
+    const ws = Math.round(wc[c] || 0);
+    if (o.bad < 2 || o.bad * 2 < o.n || ws < 300 || exclude.has('c:' + c)) return;
+    const max = r100(ws * .7), save = ws - max, cn = esc(catOf(c).n);
+    out.push({score:40 + o.bad * 10, find:`這週${cn}花了 <em>NT$ ${fmt(ws)}</em>；最近抽查的${cn}，有 ${o.bad} 筆你覺得不值得或是衝動買的。`,
+      impact:`照這樣一個月大約 NT$ ${fmt(r100(ws * 30 / 7))}；少花三成，${rpGoalEarlier(save * 52) || `一年多存 <em>NT$ ${fmt(r100(save * 52))}</em>`}。`,
+      sg:`下週${cn}控制在 ${fmt(max)} 以內，可以省 NT$ ${fmt(save)}。`, ch:{k:'cat', c, max, base:ws}});
+  });
+  return out.sort((a, b) => b.score - a.score).slice(0, 2).map(({score, ...x}) => x);
+}
+function rpWeekly(wk){
+  const end = addDays(wk, 6), t = todayStr(), start = D.startDate || t, from = wk < start ? start : wk, to = end < t ? end : t;
+  const P = rpPieces(wk, end), total = Math.round(sum(P));
+  const hasPrev = start <= addDays(wk, -1), PP = hasPrev ? rpPieces(addDays(wk, -7), addDays(wk, -1)) : [], prev = hasPrev ? Math.round(sum(PP)) : null;
+  const days = Array.from({length:7}, (_, i) => Math.round(sum(P.filter(p => p.d === addDays(wk, i)))));
+  let zero = 0; for (let d = from; d <= to; d = addDays(d, 1)) if (!rvOuts().some(e => e.date === d && !e.spread)) zero++;
+  const used = Math.max(1, dayDiff(from, to) + 1), topDay = days.indexOf(Math.max(...days));
+  const cw = byCat(P), cp = byCat(PP);
+  const top = Object.entries(cw).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, a]) => ({c, a:Math.round(a), d:hasPrev ? Math.round(a - (cp[c] || 0)) : null}));
+  const rookie = rvRecDays() < 14;
+  const on = chOn(), exclude = new Set(on.map(c => c.k === 'item' ? 'i:' + c.n : 'c:' + c.c));
+  const sug = rookie ? [] : rpWeekSug(wk, end, exclude);
+  // 這週做的挑戰：結果；沒做到的提議調簡單一點
+  const res = chs().filter(c => c.wk === wk && (c.st === 'done' || c.st === 'miss' || c.st === 'on')).map(c => {
+    const got = c.st === 'on' ? chUsed(c, end) : c.got, st = got <= c.max ? 'done' : 'miss', x = {id:c.id, t:chTitle(c, true), st, txt:chResText({...c, got}), k:c.k, ic:chIcon(c)};
+    if (st === 'miss' && !chOn().some(o => o.id !== c.id && o.wk > c.wk && (c.k === 'item' ? o.n === c.n : o.c === c.c))) {
+      const easier = c.k === 'item' ? c.max + 1 : r100(c.max * 1.2);
+      x.retry = {sg:`${c.base != null && got < c.base ? '比之前少了，已經很好。' : ''}下週改成${c.k === 'item' ? `最多 ${easier} 次` : ` ${fmt(easier)} 以內`}試試？`, ch:{k:c.k, n:c.n, c:c.c, max:easier, base:got}};
+    }
+    return x;
+  });
+  const d = prev == null ? null : total - prev, done = res.filter(r => r.st === 'done').length;
+  let line = rookie ? `第一段週報告。再記 ${14 - rvRecDays()} 天，就能找出可以省的地方。`
+    : d == null ? `這週花了 ${fmt(total)}。` : d < 0 ? `這週比上週少花 ${fmt(-d)}。` : d > 0 ? `這週比上週多花 ${fmt(d)}。` : '這週跟上週花得一樣多。';
+  if (!rookie && sug.length) line += `${sug.map(s => s.ch.k === 'item' ? esc(s.ch.n) : esc(catOf(s.ch.c).n)).join('和')}還可以再省一點。`;
+  if (done) line += `上週的挑戰做到了${done > 1 ? ` ${done} 個` : ''}。`;
+  return {kind:'w', k:wk, total, prev, days, zero, avg:Math.round(total / used), topDay:Math.max(...days) > 0 ? topDay : -1, top, rest:Math.round(total - top.reduce((s, x) => s + x.a, 0)),
+    rookie, sug, res, line, cnt:rvOuts().filter(e => e.date >= wk && e.date <= end).length, at:t, seen:false};
+}
+
+/* ---- 產生月報告 ---- */
+function rpMonthly(k){
+  const [y, mo] = k.split('-').map(Number), m = mo - 1, days = daysIn(y, m), from = `${k}-01`, to = `${k}-${pad(days)}`, start = D.startDate || from;
+  const P = rpPieces(from, to), spent = Math.round(sum(P)), fixed = Math.round(sum(D.entries.filter(e => e.type === 'out' && e.fixedId && e.date.startsWith(k))));
+  const pot = (D.pot || []).filter(p => potMonth(p) === k), plan = Math.round(sum(pot.filter(p => p.kind === 'plan'))), settle = Math.round(sum(pot.filter(p => p.kind === 'settle')));
+  const allow = monthAllow(k), carry = D.carry && D.carry.m === nextKey(k) ? D.carry.a : 0;
+  const left = allow == null ? null : Math.round(allow - fixed - spent);
+  const g = goalRows().find(x => x.got < x.target) || (D.goals || []).length && goalRows()[0];
+  const goal = g ? {name:g.name, got:g.got, target:g.target, eta:goalETA(g)} : null;
+  // 錢花去哪：跟上個月比，變化最大的點出來
+  const pk = prevKey(k), hasPrev = D.startMonth && D.startMonth <= pk, cw = byCat(P), cp = hasPrev ? byCat(rpPieces(`${pk}-01`, `${pk}-31`)) : {};
+  const all = Object.entries(cw).sort((a, b) => b[1] - a[1]).map(([c, a]) => ({c, a:Math.round(a), d:hasPrev ? Math.round(a - (cp[c] || 0)) : null}));
+  const big = hasPrev && all.length ? all.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0] : null;
+  let catNote = '';
+  if (big && Math.abs(big.d) >= 500) { const e = rvOuts().filter(x => x.date.startsWith(k) && x.c === big.c).sort((a, b) => b.a - a.a)[0]; if (e) catNote = `${esc(catOf(big.c).n)}最大的一筆是 ${md(e.date)} 的${esc(e.n)}，NT$ ${fmt(e.a)}。`; }
+  const cats = all.slice(0, 4), rest = all.slice(4).reduce((s, x) => s + x.a, 0), restN = Math.max(0, all.length - 4);
+  // 值不值得、為什麼花（抽查答案）
+  const ans = rvOuts().filter(e => e.date.startsWith(k) && (e.worth || e.why));
+  const worth = {good:0, meh:0, bad:0}; ans.forEach(e => { if (e.worth) worth[e.worth]++; });
+  const wn = worth.good + worth.meh + worth.bad, bads = ans.filter(e => e.worth === 'bad');
+  const topC = list => { const o = {}; list.forEach(e => o[e.c] = (o[e.c] || 0) + 1); const s = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return s ? {c:s[0], n:s[1]} : null; };
+  const bc = topC(bads);
+  const worthNote = bads.length ? `不值得的 ${bads.length} 筆${bc.n === bads.length ? `都是${esc(catOf(bc.c).n)}` : `大多是${esc(catOf(bc.c).n)}`}，一共 NT$ ${fmt(sum(bads))}。` : '抽查過的都還不錯，沒有你覺得不值得的。';
+  const why = RV_WHY.map(([v, l]) => { const es = ans.filter(e => e.why === v); return {v, l, n:es.length, a:sum(es)}; }).filter(x => x.n);
+  const imp = ans.filter(e => e.why === 'impulse'), ic = topC(imp);
+  const whyNote = imp.length ? `「衝動」的 ${imp.length} 筆${ic.n === imp.length ? `都是${esc(catOf(ic.c).n)}` : `大多是${esc(catOf(ic.c).n)}`}。` : '';
+  // 如果不花：不值得、衝動、被揪的錢，加上重複的小錢（一個月 4 次以上、平均一次 300 以內）
+  const ids = new Set(), parts = [];
+  ans.filter(e => e.worth === 'bad' || e.why === 'impulse' || e.why === 'peer').forEach(e => ids.add(e.id));
+  if (ids.size) parts.push('不值得、衝動的錢');
+  const cnt = {}; rvOuts().filter(e => e.date.startsWith(k) && e.n !== catOf(e.c).n).forEach(e => { const o = cnt[e.n] || (cnt[e.n] = []); o.push(e); });
+  const rep = Object.entries(cnt).filter(([n, es]) => es.length >= 4 && sum(es) / es.length <= 300 && smallRepeat(n, es[0].c, es.length / (days / 7))).sort((a, b) => b[1].length - a[1].length);
+  rep.forEach(([, es]) => es.forEach(e => ids.add(e.id)));
+  if (rep.length) parts.push(`重複的小錢（${rep.slice(0, 3).map(([n]) => esc(n)).join('、')}）`);
+  const ifnot = Math.round(sum(rvOuts().filter(e => ids.has(e.id))));
+  // 這個月做到的事
+  const doneN = chs().filter(c => c.st === 'done' && (c.wk.startsWith(k) || addDays(c.wk, 6).startsWith(k))).length;
+  let zero = 0, streak = 0, best = 0;
+  const fd = monthFirstDay(y, m), q = allow == null ? null : (allow - monthFixedOut(y, m)) / (days - fd + 1), byDay = {};
+  P.forEach(p => byDay[p.d] = (byDay[p.d] || 0) + p.a);
+  for (let d = Math.max(fd, 1); d <= days; d++) { const ds = `${k}-${pad(d)}`; if (ds < start) continue;
+    if (!rvOuts().some(e => e.date === ds && !e.spread)) zero++;
+    if (q != null && Math.round(byDay[ds] || 0) <= q) { streak++; best = Math.max(best, streak); } else streak = 0; }
+  // 下個月可以試試：重複最多的項目、抽查不值得集中的分類
+  const weeks = days / 7, sug = [];
+  rep.concat(Object.entries(cnt).filter(([n, es]) => es.length >= 6 && !rep.some(r => r[1] === es) && smallRepeat(n, es[0].c, es.length / (days / 7)))).slice(0, 2).forEach(([n, es]) => {
+    const avg = es.length / weeks, target = Math.max(1, Math.round(avg * .6));
+    if (target < avg && sug.length < 2) sug.push({t:`${esc(n)} 一週最多 ${target} 次`, sub:`${mo} 月平均一週 ${Math.round(avg * 10) / 10} 次，一共 NT$ ${fmt(sum(es))}`, ch:{k:'item', n, c:es[0].c, max:target, base:Math.round(avg)}});
+  });
+  if (bc && bads.length >= 2 && sug.length < 2) { const ws = (cw[bc.c] || 0) / weeks, max = r100(ws * .7);
+    if (max > 0) sug.push({t:`${esc(catOf(bc.c).n)} 一週 ${fmt(max)} 以內`, sub:`${mo} 月平均一週 NT$ ${fmt(ws)}，抽查有 ${bads.length} 筆不值得`, ch:{k:'cat', c:bc.c, max, base:Math.round(ws)}}); }
+  const net = plan + settle, over = left != null && left < 0, nm = mo === 12 ? 1 : mo + 1;
+  let line = over ? `${mo} 月超出 ${fmt(-left)}。${plan ? `先從計畫存的扣，存錢筒還${net >= 0 ? `加了 ${fmt(net)}` : `少了 ${fmt(-net)}`}。` : ''}`
+    : `${mo} 月存下 ${fmt(net)}${plan && settle > 0 ? `，比計畫多 ${fmt(settle)}` : ''}。`;
+  if (doneN) line += `完成了 ${doneN} 個挑戰。`;
+  return {kind:'m', k, mo, spent, fixed, plan, settle, net, left, carry, over, goal, cats, rest, restN, big:big && Math.abs(big.d) >= 500 ? big.c : null, catNote, hasPrev,
+    worth, wn, worthNote, why, whyN:why.reduce((s, x) => s + x.n, 0), whyNote, ifnot, parts, ifYear:r100(ifnot * 12 / 2), ifGoal:rpGoalEarlier(ifnot * 12 / 2),
+    doneN, zero, best, sug, line, nm, recover:over && q != null ? `${nm} 月照首頁的額度花，就會回到正軌。` : '', at:todayStr(), seen:false};
+}
+function rpGenerate(){
+  if (!D.setupDone || D.budget == null || !D.startDate) return false;
+  let changed = chSettle();
+  const R = D.reports || (D.reports = {w:{}, m:{}}); R.w = R.w || {}; R.m = R.m || {};
+  const n = new Date(), ws = weekStart(todayStr()), wk = n.getDay() === 0 && n.getHours() >= rvHour() ? ws : addDays(ws, -7);
+  if (addDays(wk, 6) >= D.startDate && !R.w[wk]) { R.w[wk] = rpWeekly(wk); changed = true; }
+  const pk = prevKey(curKey());
+  if (D.startMonth && pk >= D.startMonth && D.settled && D.settled >= pk && !R.m[pk]) { R.m[pk] = rpMonthly(pk); changed = true; }
+  ['w', 'm'].forEach(x => Object.keys(R[x]).sort().slice(0, -12).forEach(k => delete R[x][k]));   // 各留 12 份
+  if (changed) save();
+  return changed;
+}
+const rpList = () => { const R = rpAll(); return [...Object.values(R.w), ...Object.values(R.m)].sort((a, b) => (b.at + b.kind).localeCompare(a.at + a.kind)); };
+const rpUnseen = () => rpList().find(r => !r.seen);
+const rpTitle = r => r.kind === 'm' ? `${+r.k.slice(5)} 月報告` : r.k === weekStart(addDays(todayStr(), new Date().getDay() === 0 ? 0 : -7)) ? `這週報告 · ${wkLabel(r.k)}` : `週報告 · ${wkLabel(r.k)}`;
+const rpSub = r => r.kind === 'm' ? (r.over ? `超出 NT$ ${fmt(-r.left)}` : `存下 NT$ ${fmt(r.net)}`) + (r.doneN ? ` · 完成 ${r.doneN} 個挑戰` : '')
+  : `NT$ ${fmt(r.total)}` + (r.prev != null && r.total !== r.prev ? ` · 比上週${r.total < r.prev ? '少' : '多'} ${fmt(Math.abs(r.total - r.prev))}` : '');
+
+/* ---- 首頁卡片位置：報告好了、進行中的挑戰 ---- */
+function rpSlotHTML(){
+  const r = rpUnseen();
+  if (r) return `<button type="button" class="slot am" data-act="rp-open" data-rk="${r.kind}:${r.k}"><span class="badge">${ico(r.kind === 'm' ? 'calendar' : 'report')}</span><span class="t"><b>${r.kind === 'm' ? `${+r.k.slice(5)} 月報告好了` : '這週報告好了'}</b><span>${rpSub(r)}</span></span>${ico('chev')}</button>`;
+  const t = todayStr(), on = chOn().filter(c => c.wk <= t);
+  const c = on.sort((a, b) => chUsed(b) / b.max - chUsed(a) / a.max)[0] || chOn()[0];
+  if (c) return `<button type="button" class="slot" data-act="ch-go" data-chid="${c.id}"><span class="badge">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`;
+  return '';
+}
+
+/* ---- 小豬（回顧分頁和報告頁）---- */
+function miniPig(eye, act, line){ return `<button type="button" class="minipig" data-act="${act}" aria-label="小豬，點一下${line ? '' : '聽牠說話'}">${rvPigSVG(eye)}</button>`; }
+function pigHop(el, big){
+  if (!el || rvRM()) return;
+  el.animate(big ? [{transform:'none'}, {transform:'translateY(-14px) rotate(-6deg)', offset:.35}, {transform:'translateY(0) scale(1.1,.88)', offset:.7}, {transform:'none'}]
+    : [{transform:'none'}, {transform:'translateY(-6px)', offset:.4}, {transform:'none'}], {duration:big ? 620 : 380, easing:'ease-out'});
+}
+function sayIn(bubble, txt){
+  if (!bubble) return; bubble.innerHTML = txt; bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on');
+  clearTimeout(bubble._t); if (bubble.classList.contains('minisay')) bubble._t = setTimeout(() => bubble.classList.remove('on'), 3200);
+}
+function burst(el, n = 6){   // 在元素周圍冒星星
+  if (!el || rvRM()) return;
+  const r = el.getBoundingClientRect(), box = el.offsetParent || el.parentElement, br = box.getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'rpstar'; s.innerHTML = STAR_RV;
+    s.style.left = (r.left - br.left + r.width / 2 - 7) + 'px'; s.style.top = (r.top - br.top + r.height / 2 - 7) + 'px'; box.appendChild(s);
+    const a = Math.PI * 2 * i / n + Math.random() * .5, d = 26 + Math.random() * 14;
+    s.animate([{transform:'scale(.2)', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(1) rotate(90deg)`, opacity:0}], {duration:700, delay:i * 25, easing:'cubic-bezier(.16,1,.3,1)'}).onfinish = () => s.remove();
+  }
+}
+const REV_LINES = () => {
+  const on = chOn(), r = rpList()[0], t = todayStr(), out = [];
+  on.forEach(c => { if (c.wk > t) return; const u = chUsed(c), left = c.max - u;
+    out.push(c.k === 'item' ? (left > 0 ? `${esc(c.n)}這週還可以 ${left} 次` : left === 0 ? `${esc(c.n)}這週剛好用完了` : `${esc(c.n)}超過了，下週再來`) : (left >= 0 ? `${esc(catOf(c.c).n)}這週還有 ${fmt(left)}` : `${esc(catOf(c.c).n)}這週超過 ${fmt(-left)}`)); });
+  if (r) out.push(r.kind === 'w' ? `上一份週報告：${rpSub(r)}` : `${+r.k.slice(5)} 月：${rpSub(r)}`);
+  const n = new Date(), toSun = (7 - n.getDay()) % 7;
+  out.push(toSun === 0 ? (n.getHours() >= rvHour() ? '這週報告好了喔' : `今天晚上 ${rvHour() - 12} 點有週報告`) : toSun === 1 ? '明天晚上有週報告' : `再 ${toSun} 天有週報告`);
+  if (!on.length) out.push('報告裡的建議可以變成挑戰');
+  out.push('一起慢慢存', '我會幫你記著');
+  return out;
+};
+
+/* ---- 回顧分頁 ---- */
+function reviewHTML(){
+  const seg = S.rvTab || 'rp', list = rpList(), t = todayStr();
+  const top = `<div class="rvwtop"><h2>回顧</h2><span style="position:relative">${miniPig('happy', 'rv-pig')}<span class="minisay" id="rvw-say"></span></span></div>
+    <div class="seg rvwseg" role="group" aria-label="回顧"><button type="button" data-rvtab="rp" aria-pressed="${seg === 'rp'}">報告</button><button type="button" data-rvtab="ch" aria-pressed="${seg === 'ch'}">挑戰${chOn().length ? ` ${chOn().length}` : ''}</button></div>`;
+  if (seg === 'ch') {
+    const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
+    return `${top}<div class="rplbl">進行中 · ${on.length}/2</div>
+      ${on.length ? `<div class="rplist">${on.map(c => `<button type="button" class="rprow" data-chid="${c.id}" data-act="ch-sheet"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`).join('')}</div>`
+        : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b>週報告裡的建議按「接受挑戰」，就會出現在這裡。一週最多 2 個。</div>`}
+      ${past.length ? `<div class="rplbl">做過的</div><div class="rplist">${past.map(c => `<div class="rprow"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c, true)}</b><span>${chResText(c)}</span></span><span class="rpres ${c.st === 'done' ? 'y' : ''}">${c.st === 'done' ? '做到了' : '差一點'}</span></div>`).join('')}</div>` : ''}
+      <p class="rpnote rpfoot">App 用項目名稱和分類自動算，不用自己打勾。做到了，首頁的小豬會替你高興。</p>`;
+  }
+  const days = Object.entries((D.rv && D.rv.log) || {}).filter(([d, v]) => v.done && d <= t).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
+  const strip = h => String(h || '').replace(/<[^>]+>/g, '');
+  const n = new Date(), toSun = (7 - n.getDay()) % 7, nextSun = addDays(t, toSun);
+  return `${top}
+    ${list.length ? `<div class="rplbl">報告</div><div class="rplist">${list.map(r => `<button type="button" class="rprow" data-act="rp-open" data-rk="${r.kind}:${r.k}"><span class="rpic">${ico(r.kind === 'm' ? 'calendar' : 'report')}</span><span class="t"><b>${rpTitle(r)}</b><span>${rpSub(r)}</span></span>${r.seen ? '' : '<span class="new" aria-label="還沒看"></span>'}${ico('chev')}</button>`).join('')}</div>`
+      : `<div class="rpempty">${rvPigSVG('happy')}<b>第一份週報告在 ${md(nextSun)} 週日晚上</b>${rvHour() - 12} 點以後出現，把這一週收起來看：錢花去哪、哪些可以省。月報告在新的月份第一次打開時出現。</div>`}
+    ${days.length ? `<div class="rplbl">每天的晚上回顧</div><div class="rplist">${days.map(([d, v]) => `<button type="button" class="rprow" data-act="rv-day" data-day="${d}"><span class="rpic gray">${ico('moon')}</span><span class="t"><b>${md(d)} 週${WD[parseYmd(d).getDay()]}</b><span>${esc(strip(v.ft)) || '回顧好了'}</span></span>${ico('chev')}</button>`).join('')}</div>` : ''}
+    <p class="rpnote rpfoot">報告各留 12 份，每天的晚上回顧留 14 天。</p>`;
+}
+function rvDayPage(d){
+  const v = (D.rv && D.rv.log && D.rv.log[d]) || {}, e = v.ask && D.entries.find(x => x.id === v.ask);
+  openFull(`${md(d)} 的晚上回顧`, `<div class="rp">
+    ${v.sp != null ? `<div class="rpsec"><div class="rppanel rptbl"><div><span>那天花了</span><b>NT$ ${fmt(v.sp)}</b></div><div><span>額度</span><b>NT$ ${fmt(v.dq)}</b></div>${v.tm != null ? `<div><span>隔天起每天可以花</span><b>NT$ ${fmt(v.tm)}</b></div>` : ''}</div></div>` : ''}
+    ${v.ft ? `<div class="rpsec"><h4>那天的一件事</h4><div class="rppanel rpan"><div class="k">發現</div><div class="v">${v.ft}</div>${v.fi ? `<div class="k">${v.fk || '如果一直這樣'}</div><div class="v">${v.fi}</div>` : ''}</div></div>` : ''}
+    ${e ? `<div class="rpsec"><h4>問了一筆</h4><div class="rppanel"><div class="rpch"><span class="rpic gray">${ico(catIco(e.c))}</span><span class="t"><b>${esc(e.n)} NT$ ${fmt(e.a)}</b><span>${md(e.date)} ${e.time}</span></span><span class="rpres">${rvAnswer(e) || (e.rvSkip ? '跳過' : '沒回答')}</span></div></div></div>` : ''}
+    <p class="rpnote rpfoot">每天的晚上回顧保留 14 天，只能看，不能重做。</p></div>`);
+  rpFx(full);
+}
+
+/* ---- 報告頁 ---- */
+const rpGet = rk => { const [kind, k] = rk.split(':'); return rpAll()[kind][k]; };
+const chAccepted = s => s.acc && chs().some(c => c.id === s.acc && c.st !== 'quit');
+function rpSugBtn(s, i){
+  if (chAccepted(s)) return `<button type="button" class="rpbtn done" data-act="rp-acc" data-i="${i}" aria-pressed="true">已接受 ✓</button>`;
+  return chSlots() >= 2 ? '<button type="button" class="rpbtn" disabled>已經 2 個了</button>' : `<button type="button" class="rpbtn" data-act="rp-acc" data-i="${i}">接受挑戰</button>`;
+}
+function rpWeekHTML(r){
+  const later = rvOuts().filter(e => e.date >= r.k && e.date <= addDays(r.k, 6)).length - r.cnt, mx = Math.max(...r.days, 1);
+  const delta = r.prev == null ? '' : r.total === r.prev ? '跟上週一樣' : `比上週${r.total < r.prev ? '少' : '多'} <span data-count="${Math.abs(r.total - r.prev)}">${fmt(Math.abs(r.total - r.prev))}</span>`;
+  return `<div class="rp">
+    <div class="rphead">${miniPig(r.rookie ? 'open' : 'happy', 'rp-pig')}<p class="rpsay" id="rp-say">${r.line}</p></div>
+    <div class="rpsec"><h4>這週花了</h4><div class="rppanel">
+      <div class="rpbig"><b>NT$ <span data-count="${r.total}">${fmt(r.total)}</span></b>${delta ? `<span class="rpdelta">${delta}</span>` : ''}</div>
+      <div class="rpwk" role="img" aria-label="每天花多少：${r.days.map((a, i) => `週${WD[(i + 1) % 7]} ${a}`).join('、')}">${r.days.map((a, i) => `<div><i class="${a ? '' : 'z'} ${i === r.topDay ? 'hi' : ''}" style="height:${a ? Math.max(4, a / mx * 62) : 3}px"></i>${WD[(i + 1) % 7]}</div>`).join('')}</div>
+      <div class="rpmini"><div><span>平均每天</span><b data-count="${r.avg}">${fmt(r.avg)}</b></div><div><span>花最多</span><b>${r.topDay >= 0 ? '週' + WD[(r.topDay + 1) % 7] : '—'}</b></div><div><span>零支出</span><b>${r.zero} 天</b></div></div>
+      <p class="rpnote">不含固定支出。分攤到這個月的那幾筆，照分攤後每天的金額算。${later > 0 ? `報告產生後這週又補記了 ${later} 筆，沒有算進來。` : ''}</p></div></div>
+    ${r.top.length ? `<div class="rpsec"><h4>錢花去哪 <small>前 ${r.top.length} 個分類</small></h4><div class="rppanel"><div class="rpbars">
+      ${r.top.map(x => `<div class="rpbar"><span class="cic" style="--cc:${COL(x.c)}">${ico(catIco(x.c))}</span><span class="tr"><span class="nm">${esc(catOf(x.c).n)}</span><em data-grow style="width:${Math.max(3, x.a / r.top[0].a * 100)}%;background:${COL(x.c)}"></em></span><span class="v">NT$ <span data-count="${x.a}">${fmt(x.a)}</span>${x.d != null ? `<small>比上週 ${x.d > 0 ? '+' : x.d < 0 ? '−' : '±'}${fmt(Math.abs(x.d))}</small>` : ''}</span></div>`).join('')}
+      </div>${r.rest > 0 ? `<p class="rpnote">其他分類一共 NT$ ${fmt(r.rest)}。</p>` : ''}</div></div>` : ''}
+    ${r.sug.length ? `<div class="rpsec"><h4>可以省的地方 <small>只從你覺得不值得、重複的小錢來</small></h4><div class="rppanel">${r.sug.map((s, i) => `<div class="rpan"><div class="k">發現</div><div class="v">${s.find}</div><div class="k">如果一直這樣</div><div class="v">${s.impact}</div><div class="rpsg"><p>${s.sg}</p>${rpSugBtn(s, i)}</div></div>`).join('')}</div></div>`
+      : r.rookie ? '' : `<div class="rpsec"><h4>可以省的地方</h4><div class="rppanel"><p class="rpnote" style="margin:0">這週沒有重複買很多次的小東西，也沒有你覺得不值得的錢。保持下去就好。</p></div></div>`}
+    ${r.res.length ? `<div class="rpsec"><h4>這週的挑戰</h4><div class="rppanel">${r.res.map((x, i) => `<div class="rpch"><span class="rpic gray">${ico(x.ic)}</span><span class="t"><b>${x.t}</b><span>${x.txt}</span></span><span class="rpres ${x.st === 'done' ? 'y' : ''}" data-stamp="${x.st}">${x.st === 'done' ? '做到了' : '差一點'}</span></div>
+      ${x.retry ? `<div class="rpsg"><p>${x.retry.sg}</p>${rpSugBtn(x.retry, 'r' + i)}</div>` : ''}`).join('')}</div></div>` : ''}
+    ${r.rookie ? '<p class="rpnote rpfoot">新手期的週報告只有兩段。記滿 14 天以後，會告訴你哪些可以省，還能接受挑戰。</p>' : ''}
+  </div>`;
+}
+function rpMonthHTML(r){
+  const wkC = {good:'color-mix(in srgb,var(--c-blue) 70%,var(--surface))', meh:'color-mix(in srgb,var(--c-blue) 30%,var(--surface))', bad:'var(--muted)'};
+  const gp = r.goal ? Math.min(100, Math.round(r.goal.got / r.goal.target * 100)) : 0;
+  return `<div class="rp">
+    <div class="rphead">${miniPig(r.over ? 'open' : 'happy', 'rp-pig')}<p class="rpsay" id="rp-say">${r.line}</p></div>
+    <div class="rpsec"><h4>① 這個月成績</h4><div class="rppanel">
+      <div class="rptbl"><div><span>日常花了</span><b>NT$ <span data-count="${r.spent}">${fmt(r.spent)}</span></b></div>${r.fixed ? `<div><span>固定支出</span><b>NT$ ${fmt(r.fixed)}</b></div>` : ''}
+      ${r.over ? `<div><span>比可以花的多</span><b>NT$ <span data-count="${-r.left}">${fmt(-r.left)}</span></b></div>` : ''}<div><span>存錢筒${r.net >= 0 ? '加了' : '少了'}</span><b>NT$ <span data-count="${Math.abs(r.net)}">${fmt(Math.abs(r.net))}</span></b></div></div>
+      ${r.plan > 0 && r.net > 0 ? `<div class="rpstack" aria-hidden="true"><i data-grow style="flex:${r.plan};background:color-mix(in srgb,var(--primary) 45%,var(--surface))"></i>${r.settle > 0 ? `<i data-grow style="flex:${r.settle};background:color-mix(in srgb,var(--primary) 22%,var(--surface))"></i>` : ''}</div>
+        <div class="rplg"><span style="--k:color-mix(in srgb,var(--primary) 45%,var(--surface))">計畫存的 <b>${fmt(r.plan)}</b></span>${r.settle > 0 ? `<span style="--k:color-mix(in srgb,var(--primary) 22%,var(--surface))">預算省下 <b>${fmt(r.settle)}</b></span>` : r.settle < 0 ? `<span style="--k:var(--muted)">超支扣掉 <b>${fmt(-r.settle)}</b></span>` : ''}</div>` : ''}
+      ${r.goal ? `<div class="rpgoal"><div class="gt"><span>${esc(r.goal.name)}</span><span>NT$ ${fmt(r.goal.got)} / ${fmt(r.goal.target)}</span></div><div class="gb"><i data-grow style="width:${gp}%"></i></div><p class="rpnote" style="margin-top:6px">${r.goal.eta}</p></div>` : ''}
+      ${r.recover ? `<p class="rpnote">${r.recover}${r.carry > 0 ? `存錢筒不夠扣的 NT$ ${fmt(r.carry)} 會從 ${r.nm} 月預算扣。` : ''}</p>` : ''}</div></div>
+    ${r.cats.length ? `<div class="rpsec"><h4>② 錢花去哪 ${r.hasPrev ? '<small>跟上個月比</small>' : ''}</h4><div class="rppanel"><div class="rptbl">
+      ${r.cats.map(x => `<div class="${x.c === r.big ? 'hl' : ''}"><span>${esc(catOf(x.c).n)}${x.c === r.big ? ' · 變化最大' : ''}</span><b>NT$ ${fmt(x.a)}${x.d != null ? `<small>${x.d > 0 ? '+' : x.d < 0 ? '−' : '±'}${fmt(Math.abs(x.d))}</small>` : ''}</b></div>`).join('')}
+      ${r.restN ? `<div><span>其他 ${r.restN} 個分類</span><b>NT$ ${fmt(r.rest)}</b></div>` : ''}</div>${r.catNote ? `<p class="rpnote">${r.catNote}</p>` : ''}</div></div>` : ''}
+    <div class="rpsec"><h4>③ 值不值得 ${r.wn >= 3 ? `<small>抽查了 ${r.wn} 筆</small>` : ''}</h4><div class="rppanel">${r.wn >= 3
+      ? `<div class="rpstack" role="img" aria-label="值得 ${r.worth.good}、普通 ${r.worth.meh}、不值得 ${r.worth.bad}">${['good', 'meh', 'bad'].filter(v => r.worth[v]).map(v => `<i data-grow style="flex:${r.worth[v]};background:${wkC[v]}"></i>`).join('')}</div>
+        <div class="rplg">${RV_WORTH.map(([v, l]) => `<span style="--k:${wkC[v]}">${l} <b>${r.worth[v]}</b></span>`).join('')}</div><p class="rpnote">${r.worthNote}</p>`
+      : `<p class="rpnote" style="margin:0">這個月只回答了 ${r.wn} 次抽查。再回答幾次晚上回顧的問題，這裡就會告訴你哪些錢你覺得不值得。</p>`}</div></div>
+    ${r.whyN >= 3 ? `<div class="rpsec"><h4>④ 為什麼花</h4><div class="rppanel"><div class="rptbl">${r.why.map(x => `<div><span>${x.l}</span><b>${x.n} 筆 · NT$ ${fmt(x.a)}</b></div>`).join('')}</div>${r.whyNote ? `<p class="rpnote">${r.whyNote}</p>` : ''}</div></div>` : ''}
+    ${r.ifnot > 0 ? `<div class="rpsec"><h4>⑤ 如果不花</h4><div class="rppanel rpan"><div class="v">${r.parts.join('，加上')}，這個月一共 <em data-count="${r.ifnot}">NT$ ${fmt(r.ifnot)}</em>。</div><div class="v">少一半，一年大約多存 <em>NT$ ${fmt(r.ifYear)}</em>${r.ifGoal ? `，${r.ifGoal}` : ''}。</div></div></div>` : ''}
+    <div class="rpsec"><h4>⑥ 這個月做到的事</h4><div class="rppanel"><div class="rpach"><div><b data-count="${r.doneN}">${r.doneN}</b><span>完成挑戰</span></div><div><b data-count="${r.zero}">${r.zero}</b><span>零支出日</span></div><div><b data-count="${r.best}">${r.best}</b><span>最長沒超支天數</span></div></div></div></div>
+    ${r.sug.length ? `<div class="rpsec"><h4>⑦ ${r.nm} 月可以試試</h4><div class="rppanel">${r.sug.map((s, i) => `<div class="rpch"><span class="rpic gray">${ico(catIco(s.ch.c))}</span><span class="t"><b>${s.t}</b><span>${s.sub}</span></span>${rpSugBtn(s, i).replace('接受挑戰', '接受')}</div>`).join('')}</div></div>` : ''}
+  </div>`;
+}
+function rpOpen(rk){
+  const r = rpGet(rk); if (!r) return;
+  S.rpk = rk;
+  const first = !r.seen;
+  if (!r.seen) { r.seen = true; save(); }
+  openFull(r.kind === 'm' ? `${r.mo} 月報告` : '週報告', r.kind === 'm' ? rpMonthHTML(r) : rpWeekHTML(r), true, true, r.kind === 'w' ? `<span class="count" style="padding-right:10px">${wkLabel(r.k)}</span>` : '');
+  rpFx(full, first);
+  rpTabDot();
+}
+function rpRefreshBtns(){   // 接受／取消挑戰之後，只換按鈕（不重畫整頁，捲動位置和動畫不受影響）
+  const r = S.rpk && rpGet(S.rpk); if (!r || !full.classList.contains('on')) return;
+  const sugs = rpSugs(r);
+  full.querySelectorAll('.rpbtn').forEach((b, j) => { const s = sugs[j]; if (!s) return; const t = document.createElement('div'); t.innerHTML = rpSugBtn(s.s, s.i); const nb = t.firstChild; if (r.kind === 'm') nb.textContent = nb.textContent.replace('接受挑戰', '接受'); b.replaceWith(nb); });
+}
+const rpSugs = r => r.kind === 'w' ? [...r.sug.map((s, i) => ({s, i:String(i)})), ...r.res.map((x, i) => x.retry ? {s:x.retry, i:'r' + i} : null).filter(Boolean)] : r.sug.map((s, i) => ({s, i:String(i)}));
+function rpAccept(i, btn){
+  const r = rpGet(S.rpk); if (!r) return;
+  const s = i[0] === 'r' ? r.res[+i.slice(1)].retry : r.sug[+i];
+  if (!s) return;
+  if (chAccepted(s)) {   // 再按一次＝取消
+    const c = chs().find(x => x.id === s.acc); if (c && c.st === 'on') c.st = 'quit';
+    delete s.acc; save(); rpRefreshBtns(); return toast('取消這個挑戰了');
+  }
+  if (chSlots() >= 2) return toast('一週最多 2 個挑戰');
+  const t = todayStr(), nextMon = addDays(weekStart(t), 7);
+  // 週報告的建議給下週（週日晚上接受就從明天開始）；月報告、或週一以後才看的週報告，從這週開始
+  const wk = r.kind === 'w' && r.k === weekStart(t) ? nextMon : weekStart(t);
+  const c = {id:uid(), ...s.ch, wk, st:'on', at:t}; D.challenges = [...chs(), c]; s.acc = c.id; save();
+  const mid = el => { const q = el.getBoundingClientRect(); return {x:q.left + q.width / 2, y:q.top + q.height / 2}; };
+  const from = btn ? mid(btn) : null; rpRefreshBtns();
+  const nb = full.querySelector(`[data-act="rp-acc"][data-i="${i}"]`); if (nb && !rvRM()) { nb.animate([{transform:'scale(.8)'}, {transform:'scale(1.12)', offset:.5}, {transform:'none'}], {duration:360, easing:'ease-out'}); burst(nb, 5); }
+  const pig = full.querySelector('.rphead .minipig'), say = $('rp-say');
+  const go = () => { pigHop(pig, true); sayIn(say, `好，${chTitle(c)}，${wk > t ? '下週一開始' : '從今天開始'}。我會幫你算。`); };
+  if (from && pig && !rvRM() && typeof flyCoin === 'function') { const pr = pig.getBoundingClientRect(); if (pr.bottom > 0) flyCoin(from, mid(pig), {ms:520, lift:70, size:18}).then(go); else go(); } else go();
+  toast(`挑戰開始：${chTitle(c).replace(/&amp;/g, '&')}`, () => { const x = chs().find(y => y.id === c.id); if (x) x.st = 'quit'; delete s.acc; save(); rpRefreshBtns(); });
+}
+function chSheet(id){
+  const c = chs().find(x => x.id === id); if (!c) return;
+  S.chId = id;
+  openSheet(`${head(chTitle(c))}
+    <div class="rpch"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chSub(c)}</b><span>${c.base != null ? `訂目標時是${c.k === 'item' ? ` ${c.base} 次` : ` NT$ ${fmt(c.base)}`}，目標減掉一些` : ''}</span>${chMeter(c)}</span></div>
+    <p class="note-p">${c.k === 'item' ? `記帳時項目是「${esc(c.n)}」的都會算進來。` : `記在「${esc(catOf(c.c).n)}」分類的日常支出都會算進來。`}週日過完會告訴你結果，放棄的不算失敗，報告也不會提。</p>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">好</button><button type="button" class="btn danger" data-act="ch-quit">放棄這個挑戰</button></div>`);
+}
+
+/* ---- 動態：數字跑上去、長條長出來、段落浮上來、做到了蓋章 ---- */
+function rpFx(root, first){
+  if (rvRM()) return;
+  const secs = [...root.querySelectorAll('.rpsec, .rplist, .rpempty')];
+  const play = el => {
+    el.querySelectorAll('[data-count]').forEach(n => { const v = +n.dataset.count; if (v > 0) { if (n.children.length) return; rvCount(n, 0, v, 750); } });
+    el.querySelectorAll('[data-grow]').forEach((g, i) => g.animate([{transform:'scaleX(0)'}, {transform:'none'}], {duration:650, delay:120 + i * 90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+    el.querySelectorAll('.rpwk i').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:520, delay:100 + i * 60, easing:'cubic-bezier(.34,1.4,.64,1)', fill:'backwards'}));
+    el.querySelectorAll('.rpach b').forEach((b, i) => b.animate([{transform:'rotateX(90deg)'}, {transform:'none'}], {duration:420, delay:200 + i * 120, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+    el.querySelectorAll('.pips i.u, .pips i.x').forEach((p, i) => p.animate([{transform:'scaleX(0)'}, {transform:'none'}], {duration:300, delay:200 + i * 80, easing:'ease-out', fill:'backwards'}));
+    el.querySelectorAll('[data-stamp]').forEach((s, i) => {
+      s.animate([{transform:'scale(1.9) rotate(-14deg)', opacity:0}, {transform:'scale(1) rotate(-4deg)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:460, delay:350 + i * 200, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'});
+      if (s.dataset.stamp === 'done') setTimeout(() => { burst(s, 6); pigHop(root.querySelector('.rphead .minipig'), true); }, 650 + i * 200);
+    });
+    el.querySelectorAll('.rprow').forEach((r, i) => r.animate([{opacity:0, transform:'translateX(18px)'}, {opacity:1, transform:'none'}], {duration:360, delay:60 + i * 55, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+  };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add('vis'); play(x.target); }), {threshold:.15}) : null;
+  secs.forEach((s, i) => { if (!io || i < 2) { s.classList.add('pre'); requestAnimationFrame(() => setTimeout(() => { s.classList.add('vis'); play(s); }, i * 90)); } else { s.classList.add('pre'); io.observe(s); } });
+  const head = root.querySelector('.rphead');
+  if (head) {
+    const pig = head.querySelector('.minipig'), say = head.querySelector('.rpsay');
+    pig.animate([{transform:'translateY(16px) scale(.6)', opacity:0}, {transform:'translateY(-8px) scale(1.05)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:560, delay:150, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+    say.animate([{opacity:0, transform:'translateX(-8px) scale(.94)'}, {opacity:1, transform:'none'}], {duration:420, delay:480, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+    if (first) setTimeout(() => PIG.playDong(), 700);
+  }
+}
+function reviewAfter(v, tabChanged){
+  if (rvRM()) return;
+  if (tabChanged || S.rvSegAnim) { rpFx(v); S.rvSegAnim = false; }
+  const pig = v.querySelector('.rvwtop .minipig'); if (tabChanged && pig) pig.animate([{transform:'translateY(-30px) rotate(-12deg)', opacity:0}, {transform:'translateY(3px) scale(1.08,.9)', opacity:1, offset:.7}, {transform:'none'}], {duration:620, delay:120, easing:'ease-out', fill:'backwards'});
+}
+// 首頁的報告卡片：第一次出現時從下面滑上來、紙張圖示晃一下；挑戰卡片的次數格一格格長出來
+function rpHomeFx(v, tabChanged){
+  if (rvRM()) return;
+  const am = v.querySelector('.slot.am');
+  if (am && S.rpCardFx !== am.dataset.rk) {
+    S.rpCardFx = am.dataset.rk;
+    am.animate([{opacity:0, transform:'translateY(24px) scale(.96)'}, {opacity:1, transform:'none'}], {duration:520, delay:300, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+    const b = am.querySelector('.badge'); b.animate([{transform:'none'}, {transform:'rotate(-14deg) scale(1.1)', offset:.3}, {transform:'rotate(10deg)', offset:.6}, {transform:'none'}], {duration:700, delay:820});
+  }
+  if (tabChanged) v.querySelectorAll('.slot .pips i.u, .slot .pips i.x, .slot .chbar i').forEach((p, i) => p.animate([{transform:'scaleX(0)', transformOrigin:'left'}, {transform:'none', transformOrigin:'left'}], {duration:360, delay:250 + i * 90, easing:'ease-out', fill:'backwards'}));
+}
+function rpTabDot(){ const b = document.querySelector('.tabs [data-tab="review"]'); if (b) b.classList.toggle('has-new', !!rpUnseen()); }
+// 記一筆時算到進行中的挑戰：首頁小豬說一句
+function chOnEntry(e){
+  const t = todayStr(), c = chOn().find(x => x.wk <= t && (x.k === 'item' ? x.n === e.n : x.c === e.c)); if (!c) return;
+  const u = chUsed(c), left = c.max - u;
+  const txt = c.k === 'item' ? (left > 0 ? `${c.n}第 ${u} 次，還有 ${left} 次` : left === 0 ? `${c.n}這週剛好用完` : '超過挑戰了，沒關係') : (left >= 0 ? `這週還有 ${fmt(left)}` : '超過挑戰了，沒關係');
+  setTimeout(() => PIG.say && PIG.say(txt, 3000), 3300);
+  setTimeout(() => { const pip = document.querySelector('#v-today .slot .pips i.u:last-of-type, #v-today .slot .pips i.x:last-of-type'); if (pip && !rvRM()) pip.animate([{transform:'scaleY(1)'}, {transform:'scaleY(2.2)', offset:.4}, {transform:'none'}], {duration:420}); }, 600);
+}
+
 /* ===== 互動 ===== */
 const app = $('app');
 app.addEventListener('click', ev => {
@@ -2876,10 +3421,20 @@ app.addEventListener('click', ev => {
   if (d.cfcolor) { S.cf.d.c = d.cfcolor; return renderCatForm(); }
   if (d.cficon) { S.cf.d.i = d.cficon; return renderCatForm(); }
   if (d.cfkind) { S.cf.d.w = d.cfkind === 'want'; return renderCatForm(); }
+  if (d.rvtab) { S.rvTab = d.rvtab; S.rvSegAnim = true; return render(); }
   if (d.rvworth) return rvAskPick('w', d.rvworth, t);
   if (d.rvwhy) return rvAskPick('y', d.rvwhy, t);
   switch (d.act) {
     case 'rv-open': return rvOpen();
+    case 'rp-open': return rpOpen(d.rk);
+    case 'rp-acc': return rpAccept(d.i, t);
+    case 'rp-pig': { const r = rpGet(S.rpk) || {}, lines = [r.line, ...(r.kind === 'w' ? [r.sug && r.sug.length ? '按「接受挑戰」，我幫你算次數' : '這週表現不錯', `平均每天花 ${fmt(r.avg || 0)}`] : [r.over ? '下個月照額度花就好' : '存錢筒又變重了', r.goal ? `${esc(r.goal.name)}已經 ${Math.min(100, Math.round(r.goal.got / r.goal.target * 100))}%` : '可以設一個存錢目標喔'])].filter(Boolean);
+      S.rpPig = ((S.rpPig || 0) + 1) % lines.length; pigHop(t, true); return sayIn($('rp-say'), lines[S.rpPig]); }
+    case 'rv-pig': { const ls = REV_LINES(); S.rvPig = ((S.rvPig ?? -1) + 1) % ls.length; pigHop(t, true); return sayIn($('rvw-say'), ls[S.rvPig]); }
+    case 'rv-day': return rvDayPage(d.day);
+    case 'ch-go': S.tab = 'review'; S.rvTab = 'ch'; closeFull(); return render({resetScroll:true});
+    case 'ch-sheet': return chSheet(d.chid);
+    case 'ch-quit': { const c = chs().find(x => x.id === S.chId); if (!c) return closeSheet(); c.st = 'quit'; save(); closeSheet(); render(); return toast('放棄這個挑戰了，不算失敗', () => { c.st = 'on'; save(); render(); }); }
     case 'rv-yes': return rvConfirm();
     case 'rv-zero': rvToday().zero = true; save(); return rvStep(2);
     case 'rv-more': closeSheet(); S.rvBack = true; return toast('點分類記一筆，記完會回到晚上回顧', null, '', 3500);
@@ -3102,7 +3657,7 @@ document.addEventListener('keydown', e => {
 // 從背景回來（可能已經過了午夜或到了扣款日）：補記固定收支、重算
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
-  const added = runFixed(); if (!S.entry) render();
+  const added = runFixed(); rpGenerate(); if (!S.entry) render();
   if (added.length) toast(`已自動記下「${added[0].n}」NT$ ${fmt(added[0].a)}${added.length > 1 ? ` 等 ${added.length} 筆` : ''}`);
 });
 
@@ -3217,7 +3772,9 @@ if (D.budget != null) D.budgetLog = {...(D.budgetLog || {}), [curKey()]: (D.budg
 if (D.savePlan != null) D.savePlanLog = {...(D.savePlanLog || {}), [curKey()]: (D.savePlanLog || {})[curKey()] ?? D.savePlan};
 const settled0 = D.setupDone ? settlePending() : [];
 if (settled0.length) save();
+const rpNew0 = rpGenerate();   // 週日晚上的週報告、新月份的月報告
 render();
+if (rpNew0 && rpUnseen()) splashDone.then(() => setTimeout(() => S.tab === 'today' && PIG.say(rpUnseen().kind === 'm' ? '月報告好了喔' : '週報告好了喔', 3000), settled0.length ? 4200 : 1800));
 if (!D.setupDone) { S.ob = {step:1, salary:0, payday:5, savings:0, budget:0}; onboard(); }
 // 結算／自動記帳的提示等開場動畫結束再跳，不然會被蓋住看不到
 else if (settled0.length) splashDone.then(() => toast(settleLine(settled0[settled0.length - 1])));
@@ -3279,6 +3836,7 @@ function flyCoin(from, to, {ms = 560, lift = 90, size = 22, delay = 0} = {}){   
   });
 }
 const center = el => { const r = el.getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top + r.height / 2, r}; };
+window.flyCoin = flyCoin;   // 回顧分頁接受挑戰時也用得到
 
 /* ---------- 重畫前後 ---------- */
 let lastTab = null, lastMonth = null, lastMode = null, lastCalDay = null, coinPending = null;
@@ -3309,6 +3867,8 @@ function after(b, opts){
   if (S.tab === 'today') todayAfter(v, b, tabChanged);
   if (S.tab === 'list') listAfter(v, b, {tabChanged, monthDir, modeChanged, calChanged});
   if (S.tab === 'save') saveAfter(v, b, tabChanged);
+  if (S.tab === 'review') reviewAfter(v, tabChanged);
+  if (S.tab === 'today') rpHomeFx(v, tabChanged);
   if (tabChanged) tabPop();
   lastMonth = monthKey2; lastMode = D.listMode; lastCalDay = S.calDay;
 }
