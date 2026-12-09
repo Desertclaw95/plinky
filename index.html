@@ -278,6 +278,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .trpickhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .trpicklist{display:grid;gap:6px}
 .trpicklist .tgroup{padding:6px 0 0;border:0}
+.trpickmore{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:40px}
+.trpickmore .ico{width:15px;height:15px}
 .spreadrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spreadrow .seg{flex:none}
 .spreadrow .seg button{white-space:nowrap}
@@ -1880,7 +1882,7 @@ function tripStartSheet(){
     ${names.length ? `<div class="chips" role="group" aria-label="上次用過的名字">${names.map(n => `<button type="button" class="chip" data-tripname="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
     <div class="field2"><label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label><label class="field">哪天回來（可不填）<input id="tr-back" type="date" min="${todayStr()}" aria-describedby="tr-bad"></label></div>
     <p class="note-p" id="tr-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>
-    <div id="tr-pick">${(S.trPick = new Set(), tripPickHTML(todayStr()))}</div>
+    <div id="tr-pick">${(S.trPick = new Set(), S.trPickMore = false, tripPickHTML(todayStr()))}</div>
     <button type="button" class="btn" id="tr-go" data-act="trip-go">出發</button>`);
 }
 /* 開始那天到今天已經記的帳：列出來自己勾，預設都不勾 */
@@ -1889,14 +1891,26 @@ function tripPickList(from){
   return D.entries.filter(e => e.type === 'out' && !e.fixedId && !e.trip && e.date >= from && e.date <= todayStr())
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.createdAt - b.createdAt);
 }
+/* 有填「哪天回來」：清單只列出遊那幾天的帳；回來以後的收在「還有 N 筆」裡，要的話再展開來勾 */
+function tripPickBack(from){ const b = $('tr-back'), v = b && b.value; return /^\d{4}-\d{2}-\d{2}$/.test(v || '') && v >= from && v < todayStr() ? v : null; }
+function tripPickVisible(from){
+  const l = tripPickList(from), back = tripPickBack(from);
+  return {l, back, inR: back ? l.filter(e => e.date <= back) : l, after: back ? l.filter(e => e.date > back) : []};
+}
 function tripPickHTML(from){
-  const l = tripPickList(from); if (!l.length) return '';
+  const {l, back, inR, after} = tripPickVisible(from); if (!l.length) return '';
   const ids = new Set(l.map(e => e.id)); S.trPick = new Set([...S.trPick].filter(id => ids.has(id)));
-  const n = S.trPick.size, all = n === l.length, days = {};
-  l.forEach(e => (days[e.date] = days[e.date] || []).push(e));
-  return `<div class="trpick"><div class="trpickhead"><p class="note-p">${from === todayStr() ? '今天' : md(from) + ' 到今天'}已經記的 ${l.length} 筆，要算進這趟的打勾${n ? `（已勾 ${n} 筆 · NT$ ${fmt(sum(l.filter(e => S.trPick.has(e.id))))}）` : ''}</p><button type="button" class="linkbtn trip" data-trpickall="${all ? '0' : '1'}">${all ? '全不選' : '全選'}</button></div>
-    <div class="trpicklist">${Object.keys(days).map(dt => `${from === todayStr() ? '' : `<div class="tgroup"><b>${md(dt)}（${WD[parseYmd(dt).getDay()]}）${dt === todayStr() ? ' 今天' : ''}</b></div>`}${days[dt].map(e => { const on = S.trPick.has(e.id);
-      return `<button type="button" class="tripopt" data-trpick="${e.id}" aria-pressed="${on}"><span class="box">${ico('check')}</span><span class="tt">${esc(e.n)}${e.note ? ` · ${esc(e.note)}` : ''}</span><small>NT$ ${fmt(e.a)}</small></button>`; }).join('')}`).join('')}</div></div>`;
+  const more = !!S.trPickMore && after.length, shown = more ? inR.concat(after) : inR;
+  if (!more) after.forEach(e => S.trPick.delete(e.id));   // 收起來的不算：看得到勾的才算進去
+  const n = S.trPick.size, all = shown.length && shown.every(e => S.trPick.has(e.id));
+  const days = {}; shown.forEach(e => (days[e.date] = days[e.date] || []).push(e));
+  const range = back ? (back === from ? md(from) : `${md(from)}–${md(back)}`) + ' ' : from === todayStr() ? '今天' : md(from) + ' 到今天';
+  const row = e => `<button type="button" class="tripopt" data-trpick="${e.id}" aria-pressed="${S.trPick.has(e.id)}"><span class="box">${ico('check')}</span><span class="tt">${esc(e.n)}${e.note ? ` · ${esc(e.note)}` : ''}</span><small>NT$ ${fmt(e.a)}</small></button>`;
+  const gh = dt => from === todayStr() && !back ? '' : `<div class="tgroup"><b>${md(dt)}（${WD[parseYmd(dt).getDay()]}）${dt === todayStr() ? ' 今天' : ''}${back && dt > back ? ' · 回來後' : ''}</b></div>`;
+  const moreBtn = after.length ? `<button type="button" class="linkbtn trip trpickmore" data-trpickmore="${more ? '0' : '1'}" aria-expanded="${!!more}">${more ? `收起回來後的 ${after.length} 筆` : `還有 ${md(addDays(back, 1))} 以後記的 ${after.length} 筆，展開來看`}${ico(more ? 'up' : 'down')}</button>` : '';
+  return `<div class="trpick"><div class="trpickhead"><p class="note-p">${range}記的 ${inR.length} 筆，要算進這趟的打勾${n ? `（已勾 ${n} 筆 · NT$ ${fmt(sum(l.filter(e => S.trPick.has(e.id))))}）` : ''}</p>${shown.length ? `<button type="button" class="linkbtn trip" data-trpickall="${all ? '0' : '1'}">${all ? '全不選' : '全選'}</button>` : ''}</div>
+    ${inR.length ? '' : `<p class="note-p">${range}沒有記帳。</p>`}
+    <div class="trpicklist">${Object.keys(days).map(dt => gh(dt) + days[dt].map(row).join('')).join('')}</div>${moreBtn}</div>`;
 }
 function tripPickRefresh(focusSel){
   const box = $('tr-pick'), fr = $('tr-from'); if (!box || !fr) return;
@@ -4436,7 +4450,8 @@ app.addEventListener('click', ev => {
   if (d.pick) return openEntry('out', d.pick);
   if (d.edate) return setEntryDate(d.edate);
   if (d.trpick) { S.trPick.has(d.trpick) ? S.trPick.delete(d.trpick) : S.trPick.add(d.trpick); return tripPickRefresh(`[data-trpick="${d.trpick}"]`); }
-  if (d.trpickall) { const ids = tripPickList($('tr-from').value).map(e => e.id); S.trPick = new Set(d.trpickall === '1' ? ids : []); return tripPickRefresh(`[data-trpickall]`); }
+  if (d.trpickall) { const v = tripPickVisible($('tr-from').value), ids = (S.trPickMore ? v.inR.concat(v.after) : v.inR).map(e => e.id); ids.forEach(id => d.trpickall === '1' ? S.trPick.add(id) : S.trPick.delete(id)); return tripPickRefresh(`[data-trpickall]`); }
+  if (d.trpickmore) { S.trPickMore = d.trpickmore === '1'; return tripPickRefresh('[data-trpickmore]'); }
   if (d.incat) { S.entry.cat = d.incat; renderEntry(); if (S.entry.type === 'out') dimRing(S.entry.cat); return; }
   if (d.item) {
     const E = S.entry; E.item = E.item === d.item ? null : d.item;
@@ -4751,7 +4766,7 @@ function onInput(e){
   if (e.target.matches && e.target.matches('[data-spr]')) return spSlide(e.target);
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
   if (e.target.id === 'tripq') { S.tripQ = e.target.value; render({focus:'tripq'}); }
-  if (e.target.id === 'tr-from' && $('tr-pick')) tripPickRefresh();
+  if ((e.target.id === 'tr-from' || e.target.id === 'tr-back') && $('tr-pick')) tripPickRefresh();
   if (e.target.id === 'tr-from' || e.target.id === 'tr-back') tripBackCheck('tr-from', 'tr-back', 'tr-bad', 'tr-go');
   if (e.target.id === 'te-f' || e.target.id === 'te-b') tripBackCheck('te-f', 'te-b', 'te-bad', 'te-save');
   if (e.target.id === 'tr-end' && tripNow() && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) && e.target.value >= tripNow().from && e.target.value <= todayStr()) tripEndSheet(e.target.value);
