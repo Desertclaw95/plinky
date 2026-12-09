@@ -922,6 +922,63 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .rpsec.pre{opacity:0;transform:translateY(14px)}
 .rpsec.vis{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .5s var(--ease)}
 @media (prefers-reduced-motion: reduce){.rpsec.pre{opacity:1;transform:none}.tabs button.has-new::after,.rprow .new{animation:none}}
+/* ===== 回顧分頁的圖表 ===== */
+.stmon{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px;font-size:15px;font-weight:600}
+.stmon button{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;padding:0}
+.stmon button .ico{width:16px;height:16px}.stmon button:disabled{opacity:.35}
+.stdonut{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:center}
+.stdonut .ctr{position:relative;width:128px;height:128px}
+.stdonut svg{width:128px;height:128px;transform:rotate(-90deg);display:block}
+.stdonut .ctr div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.3}
+.stdonut .ctr span{font-size:11px;color:var(--muted)}.stdonut .ctr b{font-size:18px;font-variant-numeric:tabular-nums}
+.stleg{display:grid;gap:1px;min-width:0}
+.stleg button,.stleg .rest{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font:inherit;font-size:13.5px;color:var(--text);padding:5px 6px;border:0;background:none;border-radius:9px;text-align:left;min-height:32px}
+.stleg button:active{background:var(--surface-2)}
+.stleg i{width:10px;height:10px;border-radius:3px}
+.stleg b{font-variant-numeric:tabular-nums;font-weight:600}
+.stleg .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stleg small{color:var(--muted);font-size:11.5px;margin-left:4px}
+.stchart{position:relative}
+.stchart svg{display:block;width:100%;height:auto;overflow:visible}
+.stchart text{font-family:var(--font);font-size:11px;fill:var(--muted)}
+.stchart text.on{fill:var(--text);font-weight:600}
+.stchart [data-act]{cursor:pointer}
+.stchart .stbar,.stchart .stpt{transform-box:fill-box;transform-origin:50% 100%}
+.stchart .stpt{transform-origin:50% 50%}
+.stkey{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.stkey span{display:flex;align-items:center;gap:5px}.stkey span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--k)}
+.stkey span.ln::before{height:0;border-top:2px dashed var(--k);border-radius:0;background:none}
+.sttip{position:absolute;background:var(--text);color:var(--surface);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:3;pointer-events:none;transform:translateY(-100%);animation:st-tip .22s var(--ease)}
+.sttip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--text)}
+@keyframes st-tip{from{opacity:0;transform:translateY(-88%) scale(.94)}}
+.stlb{font-size:13px;color:var(--muted)}
+.strank button{display:grid;grid-template-columns:18px 32px minmax(0,1fr) auto 16px;gap:10px;align-items:center;padding:9px 0;width:100%;border:0;background:none;font:inherit;color:var(--text);text-align:left;min-height:52px}
+.strank button+button{border-top:1px solid var(--line)}
+.strank em{font-style:normal;color:var(--hint);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.strank .cic,.sthd .cic{display:grid;place-content:center;flex:none}
+.strank .cic{width:32px;height:32px;border-radius:10px}.strank .cic .ico{width:16px;height:16px}
+.strank b{display:block;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strank small{display:block;color:var(--muted);font-size:12px}
+.strank .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.strank button>.ico{width:16px;height:16px;color:var(--hint)}
+.sthd{display:flex;align-items:center;gap:12px;margin:6px 18px 8px}
+.sthd .cic{width:48px;height:48px;border-radius:16px}.sthd .cic .ico{width:24px;height:24px}
+.sthd b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}.sthd>div>span{font-size:13px;color:var(--muted)}
+.stwd{display:grid;gap:6px;align-items:end;height:84px}
+.stwd div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--muted);height:100%}
+.stwd i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--c-blue) 35%,var(--surface));transform-origin:bottom}
+.stwd i.hi{background:color-mix(in srgb,var(--c-blue) 75%,var(--surface))}
+.stwd i.z{background:var(--track)}
+.sttod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.sttod div{border-radius:12px;padding:8px 2px;background:var(--surface-2)}
+.sttod div.hi{background:var(--primary-soft);color:var(--primary-ink)}
+.sttod b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.sttod span{font-size:11.5px;color:var(--muted)}
+.sttod div.hi span{color:var(--primary-ink)}
+.stempty{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6;padding:4px}
+.stempty svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.listsum{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:var(--text);text-align:left}
+.listsum .t{flex:1;min-width:0}.listsum b{display:block;font-size:14.5px;color:var(--primary-ink)}.listsum .t span{font-size:12.5px;color:var(--muted)}
+.listsum>.ico{width:18px;height:18px;color:var(--hint)}
+@media (prefers-reduced-motion: reduce){.sttip{animation:none}}
 </style>
 </head>
 <body>
@@ -1218,7 +1275,7 @@ full.addEventListener('transitionend', e => {
   if (e.target !== full || !full.classList.contains('on')) return;
   full.style.display = 'none'; void full.offsetHeight; full.style.display = '';
 });
-function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; S.sub = null; }
+function closeFull(){ full.classList.remove('on'); full.setAttribute('aria-hidden', 'true'); S.homeEdit = false; S.sub = null; S.stStack = null; }
 let toastTimer, toastAct = null;
 function toast(msg, act, label = '復原', ms = 4500){
   $('toast-msg').textContent = msg;
@@ -1451,6 +1508,7 @@ function listHTML(){
     <div class="seg listseg" role="group" aria-label="觀看方式"><button type="button" data-listmode="list" aria-pressed="${D.listMode !== 'cal'}">清單</button><button type="button" data-listmode="cal" aria-pressed="${D.listMode === 'cal'}">月曆</button></div>
     <div class="summary"><span>支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
     ${D.listMode === 'cal' ? calHTML(y, m) : `<label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label>
+    ${stListLink(q)}
     <div class="chips" role="group" aria-label="篩選">${[['all','全部'],['out','支出'],['in','收入'],['fixed','固定收支']].map(([v, l]) => `<button type="button" class="chip" data-listf="${v}" aria-pressed="${S.listF === v}">${l}</button>`).join('')}</div>
     ${days.length ? days.map(d => {
       const es = list.filter(e => e.date === d).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
@@ -3200,8 +3258,9 @@ const REV_LINES = () => {
 /* ---- 回顧分頁 ---- */
 function reviewHTML(){
   const seg = S.rvTab || 'rp', list = rpList(), t = todayStr();
-  const top = `<div class="rvwtop"><h2>回顧</h2><span style="position:relative">${miniPig('happy', 'rv-pig')}<span class="minisay" id="rvw-say"></span></span></div>
-    <div class="seg rvwseg" role="group" aria-label="回顧"><button type="button" data-rvtab="rp" aria-pressed="${seg === 'rp'}">報告</button><button type="button" data-rvtab="ch" aria-pressed="${seg === 'ch'}">挑戰${chOn().length ? ` ${chOn().length}` : ''}</button></div>`;
+  const top = `<div class="rvwtop"><h2>回顧</h2>${seg === 'st' ? '' : `<span style="position:relative">${miniPig('happy', 'rv-pig')}<span class="minisay" id="rvw-say"></span></span>`}</div>
+    <div class="seg rvwseg" role="group" aria-label="回顧"><button type="button" data-rvtab="rp" aria-pressed="${seg === 'rp'}">報告</button><button type="button" data-rvtab="ch" aria-pressed="${seg === 'ch'}">挑戰${chOn().length ? ` ${chOn().length}` : ''}</button><button type="button" data-rvtab="st" aria-pressed="${seg === 'st'}">圖表</button></div>`;
+  if (seg === 'st') return `${top}${statsHTML()}`;
   if (seg === 'ch') {
     const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
     return `${top}<div class="rplbl">進行中 · ${on.length}/2</div>
@@ -3340,6 +3399,7 @@ function rpFx(root, first){
       s.animate([{transform:'scale(1.9) rotate(-14deg)', opacity:0}, {transform:'scale(1) rotate(-4deg)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:460, delay:350 + i * 200, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'});
       if (s.dataset.stamp === 'done') setTimeout(() => { burst(s, 6); pigHop(root.querySelector('.rphead .minipig'), true); }, 650 + i * 200);
     });
+    stPlay(el);
     el.querySelectorAll('.rprow').forEach((r, i) => r.animate([{opacity:0, transform:'translateX(18px)'}, {opacity:1, transform:'none'}], {duration:360, delay:60 + i * 55, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
   };
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add('vis'); play(x.target); }), {threshold:.15}) : null;
@@ -3376,6 +3436,284 @@ function chOnEntry(e){
   const txt = c.k === 'item' ? (left > 0 ? `${c.n}第 ${u} 次，還有 ${left} 次` : left === 0 ? `${c.n}這週剛好用完` : '超過挑戰了，沒關係') : (left >= 0 ? `這週還有 ${fmt(left)}` : '超過挑戰了，沒關係');
   setTimeout(() => PIG.say && PIG.say(txt, 3000), 3300);
   setTimeout(() => { const pip = document.querySelector('#v-today .slot .pips i.u:last-of-type, #v-today .slot .pips i.x:last-of-type'); if (pip && !rvRM()) pip.animate([{transform:'scaleY(1)'}, {transform:'scaleY(2.2)', offset:.4}, {transform:'none'}], {duration:420}); }, 600);
+}
+
+/* ===== 回顧分頁的圖表（2026-12-09，設計稿 設計稿/回顧圖表/）=====
+   都從帳本即時算，不另外存資料。「最近 3 個月」＝最近 90 天（剛開始用就從開始那天算）。 */
+const ST_DAYS = 90;
+const stFrom = () => { const s = addDays(todayStr(), -(ST_DAYS - 1)); return D.startDate && D.startDate > s ? D.startDate : s; };
+const stSpan = () => dayDiff(stFrom(), todayStr()) + 1;
+const stSpanLabel = () => stSpan() >= ST_DAYS ? '最近 3 個月' : `最近 ${stSpan()} 天`;
+const stFirst = () => { let m = D.startMonth || curKey(); D.entries.forEach(e => { const k = e.date.slice(0, 7); if (k < m) m = k; }); return m; };
+const stKeys = () => { const a = [curKey()]; for (let i = 0; i < 5; i++) a.unshift(prevKey(a[0])); return a; };
+const stMo = k => `${k.slice(0, 4) === curKey().slice(0, 4) ? '' : k.slice(0, 4) + ' 年 '}${+k.slice(5)} 月`;
+// 一個月的支出：固定、日常、各分類（含固定）、各分類的固定；upto＝只算到那個月的第幾天（跟這個月同一天比）
+function stMonth(k, upto = 31){
+  const o = {k, fixed:0, daily:0, cat:{}, cfx:{}};
+  D.entries.forEach(e => {
+    if (e.type !== 'out' || !e.date.startsWith(k) || +e.date.slice(8) > upto) return;
+    if (e.fixedId) { o.fixed += e.a; o.cfx[e.c] = (o.cfx[e.c] || 0) + e.a; } else o.daily += e.a;
+    o.cat[e.c] = (o.cat[e.c] || 0) + e.a;
+  });
+  return o;
+}
+const stRecent = () => { const f = stFrom(); return rvOuts().filter(e => e.date >= f); };
+function stRank(list = stRecent()){
+  const by = {};
+  list.forEach(e => { const o = by[e.n] || (by[e.n] = {n:e.n, c:e.c, cnt:0, a:0}); o.cnt++; o.a += e.a; });
+  return Object.values(by).sort((a, b) => b.cnt - a.cnt || b.a - a.a);
+}
+function stAns(list){
+  const w = {good:0, meh:0, bad:0}, y = {}; let wn = 0, yn = 0; const badC = {};
+  list.forEach(e => {
+    if (e.worth && w[e.worth] != null) { w[e.worth]++; wn++; if (e.worth === 'bad') badC[e.c] = (badC[e.c] || 0) + 1; }
+    if (e.why) { y[e.why] = (y[e.why] || 0) + 1; yn++; }
+  });
+  return {w, y, wn, yn, badC};
+}
+const ST_WC = {good:'color-mix(in srgb,var(--c-blue) 70%,var(--surface))', meh:'color-mix(in srgb,var(--c-blue) 30%,var(--surface))', bad:'var(--muted)'};
+const ST_YC = {need:'color-mix(in srgb,var(--c-blue) 75%,var(--surface))', want:'color-mix(in srgb,var(--c-blue) 45%,var(--surface))', treat:'color-mix(in srgb,var(--c-blue) 22%,var(--surface))', peer:'color-mix(in srgb,var(--c-slate) 45%,var(--surface))', impulse:'var(--muted)'};
+const stCic = (c, cls = 'cic') => `<span class="${cls}" style="--cc:${COL(c)}">${ico(catIco(c))}</span>`;
+const stDelta = (a, b) => a === b ? '持平' : `${a > b ? '↑' : '↓'}${fmt(Math.abs(a - b))}`;
+
+/* ---- 花在哪：圓環＋清單，可以翻月份 ---- */
+function stDonut(k){
+  const cur = curKey(), isCur = k === cur, day = isCur ? new Date().getDate() : 31, first = stFirst();
+  const m = stMonth(k), p = stMonth(prevKey(k), day), total = m.fixed + m.daily;
+  const hasPrev = prevKey(k) >= first && p.fixed + p.daily > 0;
+  const nav = `<div class="stmon"><button type="button" data-act="st-mprev" aria-label="上個月" ${k <= first ? 'disabled' : ''}>${ico('back')}</button><span>${stMo(k)}</span><button type="button" data-act="st-mnext" aria-label="下個月" ${isCur ? 'disabled' : ''}>${ico('chev')}</button></div>`;
+  if (!total) return `${nav}<div class="stempty">${stMo(k)}沒有支出紀錄</div>`;
+  const cats = Object.keys(m.cat).sort((a, b) => m.cat[b] - m.cat[a]), top = cats.slice(0, 6), rest = cats.slice(6);
+  const restA = rest.reduce((t, c) => t + m.cat[c], 0), r = 54, C = 2 * Math.PI * r; let off = 0;
+  const parts = [];
+  top.forEach(c => { const fx = m.cfx[c] || 0; if (m.cat[c] - fx > 0) parts.push({col:COL(c), a:m.cat[c] - fx}); if (fx) parts.push({col:COL(c), a:fx, fx:true}); });
+  if (restA) parts.push({col:'var(--c-rest)', a:restA});
+  const segs = parts.map(q => { const len = Math.max(q.a / total * C - 1.5, 0); const s = `<circle cx="66" cy="66" r="${r}" fill="none" stroke-width="16" data-len="${len.toFixed(2)}" data-c2="${C.toFixed(2)}" style="stroke:${q.col};${q.fx ? 'stroke-opacity:.38;' : ''}stroke-dasharray:${len.toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`; off += q.a / total * C; return s; }).join('');
+  return `${nav}<div class="stdonut"><div class="ctr"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--track)" stroke-width="16"/>${segs}</svg>
+      <div><span>${isCur ? `${+k.slice(5)} 月到今天` : `${+k.slice(5)} 月`}</span><b data-count="${Math.round(total)}">${fmt(total)}</b><span>${m.fixed ? `固定 ${fmt(m.fixed)}` : ''}</span></div></div>
+    <div class="stleg">${top.map(c => `<button type="button" data-act="st-cat" data-stc="${c}" data-stk="${k}" aria-label="${esc(catOf(c).n)} NT$ ${fmt(m.cat[c])}，看總結"><i style="background:${COL(c)}"></i><span class="nm">${esc(catOf(c).n)}${hasPrev ? `<small>${stDelta(m.cat[c], p.cat[c] || 0)}</small>` : ''}</span><b>${fmt(m.cat[c])}</b></button>`).join('')}
+      ${rest.length ? `<div class="rest"><i style="background:var(--c-rest)"></i><span class="nm">其他 ${rest.length} 個</span><b>${fmt(restA)}</b></div>` : ''}</div></div>
+    <p class="rpnote">${hasPrev ? (isCur ? '箭頭是比上個月同一天。' : '箭頭是比上個月。') : ''}${m.fixed ? '淡色是固定支出。' : ''}點分類看它的總結。</p>`;
+}
+
+/* ---- 近 6 個月：下面淡色固定、上面日常，虛線是月預算；這個月畫淡的，虛線框是照這樣到月底 ---- */
+function stTrend(){
+  const ks = stKeys(), cur = curKey(), first = stFirst(), n = new Date(), day = n.getDate(), dim = daysIn(n.getFullYear(), n.getMonth());
+  const ms = ks.map(k => { const m = stMonth(k), allow = k >= first ? monthAllow(k) : null; const o = {k, fixed:m.fixed, daily:m.daily, allow, has:k >= first && (m.fixed + m.daily > 0 || k === cur)};
+    if (k === cur && day >= 5 && m.daily > 0) o.proj = Math.round(m.daily / day * dim); return o; });
+  const mx = Math.max(1, ...ms.map(m => Math.max(m.fixed + m.daily, m.allow || 0, (m.proj || 0) + m.fixed))) * 1.06;
+  const W = 330, H = 140, bw = 30, gap = (W - 6 * bw) / 6, y = v => H - v / mx * H;
+  const g = ms.map((m, i) => {
+    const x = i * (bw + gap) + gap / 2, isCur = m.k === cur, mo = +m.k.slice(5), lb = `<text x="${x + bw / 2}" y="${H + 16}" text-anchor="middle" class="${isCur ? 'on' : ''}">${mo}月</text>`;
+    if (!m.has) return `<rect x="${x}" y="${H - 3}" width="${bw}" height="3" rx="1.5" style="fill:var(--track)"/>${lb}`;
+    const tot = m.fixed + m.daily, fy = y(m.fixed), dy = y(tot);
+    const tip = `${mo} 月${isCur ? '到今天' : ''}：日常 ${fmt(m.daily)}${m.fixed ? ` · 固定 ${fmt(m.fixed)}` : ''}<br>${isCur ? (m.proj ? `照這樣到月底，日常大約 ${fmt(r100(m.proj))}` : '這個月還沒過完') : m.allow != null ? (tot > m.allow ? `比月預算多 ${fmt(tot - m.allow)}` : `比月預算少 ${fmt(m.allow - tot)}`) : ''}`;
+    return `<g data-act="st-tip" data-tip="${esc(tip)}"><rect x="${x - gap / 2}" y="0" width="${bw + gap}" height="${H}" style="fill:transparent"/>
+      ${isCur && m.proj ? `<rect x="${x}" y="${y(m.fixed + m.proj)}" width="${bw}" height="${Math.max(fy - y(m.fixed + m.proj), 0)}" rx="6" style="fill:none;stroke:color-mix(in srgb,var(--c-blue) 55%,var(--surface));stroke-dasharray:4 3"/>` : ''}
+      ${m.fixed ? `<rect class="stbar" x="${x}" y="${fy}" width="${bw}" height="${H - fy}" rx="4" style="fill:color-mix(in srgb,var(--c-slate) 20%,var(--surface))"/>` : ''}
+      <rect class="stbar anc" x="${x}" y="${dy}" width="${bw}" height="${Math.max(fy - dy - (m.fixed ? 2 : 0), m.daily ? 2 : 0)}" rx="6" style="fill:color-mix(in srgb,var(--c-blue) ${isCur ? 28 : 58}%,var(--surface))"/>
+      ${m.allow != null ? `<line x1="${x - 4}" x2="${x + bw + 4}" y1="${y(m.allow)}" y2="${y(m.allow)}" style="stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:3 3"/>` : ''}</g>${lb}`;
+  }).join('');
+  const full = ms.filter(m => m.has && m.k !== cur);
+  return `<div class="stchart"><svg viewBox="0 -6 ${W} ${H + 26}" role="img" aria-label="近 6 個月的支出：${ms.filter(m => m.has).map(m => `${+m.k.slice(5)} 月 ${fmt(m.fixed + m.daily)}`).join('、')}">${g}</svg></div>
+    <div class="stkey"><span style="--k:color-mix(in srgb,var(--c-blue) 58%,var(--surface))">日常</span><span style="--k:color-mix(in srgb,var(--c-slate) 20%,var(--surface))">固定</span><span class="ln" style="--k:var(--ink-soft)">月預算</span></div>
+    <p class="rpnote">${full.length < 5 ? `記滿 6 個月這裡就完整了。` : ''}點長條看那個月的數字。</p>`;
+}
+
+/* ---- 存錢筒：每個月底有多少，加上目標線 ---- */
+function stPot(){
+  const pot = D.pot || [];
+  if (!pot.length) return `<div class="stempty">${rvPigSVG('open')}月底結算後，這裡會畫出存錢筒長大的樣子。</div>`;
+  const ks = [...new Set(pot.map(potMonth))].sort(); let to = ks[ks.length - 1]; if (D.settled && D.settled > to) to = D.settled;
+  const months = []; for (let k = ks[0]; k <= to && months.length < 120; k = nextKey(k)) months.push(k);
+  const pts = months.slice(-6).map(k => ({k, v:Math.round(sum(pot.filter(p => potMonth(p) <= k)))}));
+  pts.forEach((p, i) => { p.d = i ? p.v - pts[i - 1].v : Math.round(sum(pot.filter(q => potMonth(q) === p.k))); });
+  const bal = Math.round(potBalance()), avg = avgSaved();
+  const gr = goalRows(), gi = gr.findIndex(x => x.got < x.target), goal = gi >= 0 ? gr[gi] : null, line = goal ? gr.slice(0, gi + 1).reduce((t, x) => t + x.target, 0) : null;
+  const proj = avg > 0 && pts.length > 1 ? pts[pts.length - 1].v + avg : null;   // 只有一個點時不畫預測線
+  const W = 330, H = 120, mx = Math.max(1, line || 0, proj || 0, ...pts.map(p => p.v)) * 1.1, mn = Math.min(0, ...pts.map(p => p.v));
+  const span = W - 70, xs = i => pts.length === 1 ? 20 : 14 + i * (span / (pts.length - 1)), y = v => H - (v - mn) / (mx - mn) * H;
+  const P = pts.map((p, i) => [xs(i), y(p.v)]), d = P.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');
+  let eta = '';
+  if (goal && avg > 0) { const need = line - bal, n = Math.max(1, Math.ceil(need / avg)); let k = curKey(); for (let i = 0; i < n; i++) k = nextKey(k); eta = `照最近的速度，大約 <b>${stMo(k).replace(curKey().slice(0, 4) + ' 年 ', '')}</b> 存到「${esc(goal.name)}」。`; }
+  return `<div class="stchart"><svg viewBox="0 -16 ${W} ${H + 34}" role="img" aria-label="存錢筒每個月底：${pts.map(p => `${+p.k.slice(5)} 月 ${fmt(p.v)}`).join('、')}">
+    ${line ? `<line x1="0" x2="${W}" y1="${y(line)}" y2="${y(line)}" style="stroke:var(--am-ink);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7"/><text x="${W}" y="${y(line) - 6}" text-anchor="end" style="fill:var(--am-ink)">${esc(goal.name)} ${fmt(line)}</text>` : ''}
+    ${pts.length > 1 ? `<path class="starea" d="${d} L${P[P.length - 1][0].toFixed(1)} ${H} L${P[0][0].toFixed(1)} ${H}Z" style="fill:color-mix(in srgb,var(--primary) 16%,transparent)"/><path class="stline" pathLength="1" d="${d}" style="fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1"/>` : ''}
+    ${proj ? `<path d="M${P[P.length - 1][0].toFixed(1)} ${P[P.length - 1][1].toFixed(1)} L${(P[P.length - 1][0] + Math.min(60, W - 8 - P[P.length - 1][0])).toFixed(1)} ${y(proj).toFixed(1)}" style="fill:none;stroke:var(--primary);stroke-width:2;stroke-dasharray:4 4;opacity:.45"/>` : ''}
+    ${pts.map((p, i) => `<g data-act="st-tip" data-tip="${+p.k.slice(5)} 月底 NT$ ${fmt(p.v)} · 那個月 ${p.d >= 0 ? '+' : '−'}${fmt(Math.abs(p.d))}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="15" style="fill:transparent"/><circle class="stpt anc${i === pts.length - 1 ? ' last' : ''}" cx="${P[i][0]}" cy="${P[i][1]}" r="${i === pts.length - 1 ? 5 : 3.8}" style="fill:${i === pts.length - 1 ? 'var(--primary)' : 'var(--surface)'};stroke:var(--primary);stroke-width:2"/></g>
+      <text x="${P[i][0]}" y="${H + 17}" text-anchor="middle">${+p.k.slice(5)}月</text>`).join('')}</svg></div>
+    <p class="rpnote">現在 <b style="color:var(--text)">NT$ ${fmt(bal)}</b>。${eta}${pts.length < 2 ? '再結算一個月，就會連成一條線。' : ''}</p>`;
+}
+
+/* ---- 值不值得、為什麼花 ---- */
+function stWorth(list, min = 5, catNote = true){
+  const a = stAns(list);
+  if (a.wn < min) return `<div class="stempty">晚上回顧再回答 ${min - a.wn} 次問題，這裡就會畫出來。</div>`;
+  const bar = (keys, obj, col, lab) => `<div class="rpstack" role="img" aria-label="${keys.filter(k => obj[k]).map(k => `${rvLabel(lab, k)} ${obj[k]}`).join('、')}">${keys.filter(k => obj[k]).map(k => `<i data-grow style="flex:${obj[k]};background:${col[k]}"></i>`).join('')}</div>
+    <div class="rplg">${keys.filter(k => obj[k]).map(k => `<span style="--k:${col[k]}">${rvLabel(lab, k)} <b>${obj[k]}</b></span>`).join('')}</div>`;
+  const bc = Object.entries(a.badC).sort((x, y) => y[1] - x[1])[0];
+  const note = catNote && a.w.bad >= 2 && bc && bc[1] >= 2 ? `不值得的 ${a.w.bad} 筆，${bc[1] === a.w.bad ? '都' : bc[1] + ' 筆'}是${esc(catOf(bc[0]).n)}。` : '';
+  return `<div class="stlb">值不值得 · ${a.wn} 筆</div>${bar(RV_WORTH.map(x => x[0]), a.w, ST_WC, RV_WORTH)}
+    ${a.yn ? `<div class="stlb" style="margin-top:14px">為什麼花 · ${a.yn} 筆</div>${bar(RV_WHY.map(x => x[0]), a.y, ST_YC, RV_WHY)}` : ''}
+    ${note ? `<p class="rpnote">${note}</p>` : ''}`;
+}
+const stRankHTML = (rows, sub) => `<div class="strank">${rows.map((r, i) => `<button type="button" data-act="st-item" data-stn="${esc(r.n)}"><em>${i + 1}</em>${stCic(r.c)}<span><b>${esc(r.n)}</b><small>${sub(r)}</small></span><span class="v">NT$ ${fmt(r.a)}</span>${ico('chev')}</button>`).join('')}</div>`;
+
+/* ---- 小豬的話：照觀察規則挑 ---- */
+function stLines(){
+  const out = [], cur = curKey(), first = stFirst(), n = new Date(), day = n.getDate();
+  const full = stKeys().filter(k => k !== cur && k >= first).map(k => ({k, d:stMonth(k).daily})).filter(m => m.d > 0);
+  if (full.length >= 3) { const lo = full.reduce((a, b) => b.d < a.d ? b : a); out.push(`這${full.length >= 5 ? '半年' : '幾個月'}日常花費最少的是 ${+lo.k.slice(5)} 月，NT$ ${fmt(lo.d)}`); }
+  const m = stMonth(cur), pk = prevKey(cur);
+  if (day >= 5 && m.daily > 0 && pk >= first) { const pd = stMonth(pk).daily, proj = r100(m.daily / day * daysIn(n.getFullYear(), n.getMonth())); if (pd > 0) out.push(`照這樣，這個月日常大約 ${fmt(proj)}，${Math.abs(proj - pd) < 300 ? '跟上個月差不多' : `比上個月${proj < pd ? '少' : '多'} ${fmt(r100(Math.abs(proj - pd)))}`}`); }
+  const rk = stRank()[0]; if (rk && rk.cnt >= 3) out.push(`${stSpanLabel()}最常買的是${esc(rk.n)}，${rk.cnt} 次`);
+  if ((D.pot || []).length) out.push(`存錢筒現在 NT$ ${fmt(potBalance())}`);
+  if (!out.length) out.push('記久一點，這裡的圖會越來越完整');
+  out.push('點分類或項目，我幫你整理');
+  return out;
+}
+
+/* ---- 圖表分頁 ---- */
+function statsHTML(){
+  if (!D.entries.some(e => e.type === 'out')) return `<div class="rpempty">${rvPigSVG('open')}<b>還沒有支出紀錄</b>記幾筆以後，這裡會畫出錢花在哪、每個月花多少。</div>`;
+  const k = S.stM && S.stM <= curKey() && S.stM >= stFirst() ? S.stM : curKey(); S.stM = k;
+  const lines = stLines(), recent = stRecent(), rank = stRank(recent).slice(0, 5); S.stLines = lines; S.stLi = 0;
+  return `<div class="rphead">${miniPig('happy', 'st-pig')}<p class="rpsay">${lines[0]}</p></div>
+    <div class="rpsec"><h4>花在哪</h4><div class="rppanel" id="st-donut">${stDonut(k)}</div></div>
+    <div class="rpsec"><h4>近 6 個月</h4><div class="rppanel">${stTrend()}</div></div>
+    <div class="rpsec"><h4>存錢筒 <small>每個月底</small></h4><div class="rppanel">${stPot()}</div></div>
+    <div class="rpsec"><h4>值不值得 <small>${stSpanLabel()}的抽查</small></h4><div class="rppanel">${stWorth(recent)}</div></div>
+    ${rank.length ? `<div class="rpsec"><h4>常買的 <small>${stSpanLabel()}</small></h4><div class="rppanel">${stRankHTML(rank, r => `${r.cnt} 次 · 平均 ${fmt(r.a / r.cnt)}`)}</div></div>` : ''}
+    <p class="rpnote rpfoot">圖表照帳本即時算。點分類或項目，看它的總結。</p>`;
+}
+
+/* ---- 專屬總結（整頁）：分類、項目；從分類點項目，返回會回到分類 ---- */
+const stWdBars = (vals, labels, hi) => { const mx = Math.max(1, ...vals); return `<div class="stwd" style="grid-template-columns:repeat(${vals.length},1fr)">${vals.map((v, i) => `<div><i class="${v ? '' : 'z'} ${i === hi && v ? 'hi' : ''}" style="height:${v ? Math.max(4, v / mx * 62) : 3}px"></i>${labels[i]}</div>`).join('')}</div>`; };
+const ST_WDO = [1, 2, 3, 4, 5, 6, 0];   // 週一排到週日
+function stWeekdayAvg(list){   // 最近 3 個月每個星期幾平均一天花多少（沒花的那天也算進平均）
+  const tot = Array(7).fill(0), days = Array(7).fill(0), f = stFrom(), t = todayStr();
+  list.forEach(e => { tot[parseYmd(e.date).getDay()] += e.a; });
+  for (let d = f; d <= t; d = addDays(d, 1)) days[parseYmd(d).getDay()]++;
+  return ST_WDO.map(w => days[w] ? tot[w] / days[w] : 0);
+}
+function stCatPage(c, k){
+  const cur = curKey(), isCur = k === cur, day = isCur ? new Date().getDate() : 31, mo = +k.slice(5), first = stFirst();
+  const m = stMonth(k), p = stMonth(prevKey(k), day), a = m.cat[c] || 0, pa = p.cat[c] || 0, fx = m.cfx[c] || 0, hasPrev = prevKey(k) >= first;
+  const ks = stKeys(), six = ks.map(x => x >= first ? (stMonth(x).cat[c] || 0) : 0);
+  const items = stRank(rvOuts().filter(e => e.c === c && e.date.startsWith(k)));
+  const pItems = {}; rvOuts().filter(e => e.c === c && e.date.startsWith(prevKey(k)) && +e.date.slice(8) <= day).forEach(e => pItems[e.n] = (pItems[e.n] || 0) + e.a);
+  const recent = stRecent().filter(e => e.c === c), wd = stWeekdayAvg(recent), wHi = wd.indexOf(Math.max(...wd));
+  const lines = [];
+  if (items[0]) { let s = `${esc(catOf(c).n)}最多的是${esc(items[0].n)}`; if (hasPrev && a - pa >= 300) { const inc = items.map(x => ({n:x.n, d:x.a - (pItems[x.n] || 0)})).sort((x, y) => y.d - x.d)[0]; if (inc && inc.d > 0 && inc.n !== items[0].n) s += `，但多出來的 ${fmt(a - pa)} 主要是${esc(inc.n)}`; } lines.push(s); }
+  if (recent.length >= 5 && wd[wHi] > 0) lines.push(`週${WD[ST_WDO[wHi]]}最常花在${esc(catOf(c).n)}，平均一天 ${fmt(wd[wHi])}`);
+  if (hasPrev) lines.push(a === pa ? `跟上個月${isCur ? '同一天' : ''}一樣` : `比上個月${isCur ? '同一天' : ''}${a > pa ? '多' : '少'} ${fmt(Math.abs(a - pa))}`);
+  if (!lines.length) lines.push(`${mo} 月${esc(catOf(c).n)}一共 ${fmt(a)}`);
+  S.stLines = lines; S.stLi = 0;
+  const sub = `${isCur ? `${mo} 月到今天` : `${mo} 月`}${fx ? ` · 其中固定 ${fmt(fx)}` : ''}${hasPrev ? ` · 比上個月${isCur ? '同一天' : ''}${a === pa ? '一樣' : `${a > pa ? '多' : '少'} ${fmt(Math.abs(a - pa))}`}` : ''}`;
+  return `<div class="rp"><div class="sthd">${stCic(c)}<div><b>NT$ <span data-count="${Math.round(a)}">${fmt(a)}</span></b><span>${sub}</span></div></div>
+    <div class="rphead">${miniPig('happy', 'st-pig')}<p class="rpsay">${lines[0]}</p></div>
+    <div class="rpsec"><h4>近 6 個月</h4><div class="rppanel">${stWdBars(six, ks.map(x => `${+x.slice(5)}月`), ks.indexOf(k))}</div></div>
+    ${items.length ? `<div class="rpsec"><h4>最常買的 <small>${mo} 月</small></h4><div class="rppanel">${stRankHTML(items.slice(0, 3), r => `${r.cnt} 次`)}</div></div>` : ''}
+    ${recent.length >= 3 ? `<div class="rpsec"><h4>星期幾花最多 <small>${stSpanLabel()}平均</small></h4><div class="rppanel">${stWdBars(wd, ST_WDO.map(w => WD[w]), wHi)}<p class="rpnote">週${WD[ST_WDO[wHi]]}最多，平均一天 NT$ ${fmt(wd[wHi])}。不含固定支出。</p></div></div>` : ''}
+    ${stAns(recent).wn ? `<div class="rpsec"><h4>抽查 <small>${stSpanLabel()}</small></h4><div class="rppanel">${stWorth(recent, 1)}</div></div>` : ''}
+  </div>`;
+}
+const ST_TOD = [['早上', h => h >= 5 && h < 11], ['中午', h => h >= 11 && h < 14], ['下午', h => h >= 14 && h < 18], ['晚上', h => h >= 18 || h < 5]];
+function stItemPage(n){
+  const es = stRecent().filter(e => e.n === n).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  if (!es.length) { S.stLines = ['最近沒有買']; S.stSug = null; return `<div class="rp"><div class="rpempty">${rvPigSVG('open')}<b>${stSpanLabel()}沒有「${esc(n)}」的紀錄</b></div></div>`; }
+  const cnt = es.length, tot = sum(es), c = es[0].c, span = stSpan(), perWeek = cnt / (span / 7), year = tot / span * 365;
+  const wdc = ST_WDO.map(w => es.filter(e => parseYmd(e.date).getDay() === w).length), wHi = wdc.indexOf(Math.max(...wdc));
+  const tod = ST_TOD.map(([, f]) => es.filter(e => f(+String(e.time || '12').slice(0, 2))).length), tHi = tod.indexOf(Math.max(...tod));
+  const active = chOn().find(x => x.k === 'item' && x.n === n);
+  const canSug = !active && cnt >= 3 && perWeek >= 2 && smallRepeat(n, c, perWeek);
+  S.stSug = canSug ? {k:'item', n, c, max:Math.max(1, Math.floor(perWeek / 2)), base:Math.round(perWeek)} : null;
+  const lines = [];
+  if (cnt >= 4 && tod[tHi] / cnt >= .4) lines.push(`${esc(n)}多半在${ST_TOD[tHi][0]}買${wdc[wHi] >= 2 && wdc.filter(v => v === wdc[wHi]).length === 1 ? `，週${WD[ST_WDO[wHi]]}最多` : ''}`);
+  lines.push(`平均一週 ${perWeek >= 10 ? Math.round(perWeek) : perWeek.toFixed(1).replace(/\.0$/, '')} 次，一次 ${fmt(tot / cnt)}`);
+  if (span >= 14) lines.push(`照這樣一年大約 ${fmt(r100(year))}`);
+  S.stLines = lines; S.stLi = 0;
+  const chBlock = active ? `<div class="rpch" style="margin-top:12px"><span class="rpic gray">${ico(chIcon(active))}</span><span class="t"><b>${chTitle(active)}</b><span>${chSub(active)}</span>${chMeter(active)}</span></div>`
+    : S.stSug ? `<div class="rpsg" style="margin-top:12px"><p>這週${esc(n)}最多 ${S.stSug.max} 次？</p>${chSlots() >= 2 ? '<button type="button" class="rpbtn" disabled>已經 2 個了</button>' : '<button type="button" class="rpbtn" data-act="st-acc">接受挑戰</button>'}</div>` : '';
+  return `<div class="rp"><div class="sthd">${stCic(c)}<div><b><span data-count="${cnt}">${cnt}</span> 次</b><span>一共 NT$ ${fmt(tot)} · 平均一次 ${fmt(tot / cnt)}</span></div></div>
+    <div class="rphead">${miniPig('happy', 'st-pig')}<p class="rpsay">${lines[0]}</p></div>
+    <div class="rpsec"><h4>常在星期幾</h4><div class="rppanel">${stWdBars(wdc, ST_WDO.map(w => WD[w]), wHi)}</div></div>
+    <div class="rpsec"><h4>常在什麼時段 <small>用記帳的時間</small></h4><div class="rppanel"><div class="sttod">${ST_TOD.map(([l], i) => `<div class="${i === tHi && tod[i] ? 'hi' : ''}"><b>${tod[i]}</b><span>${l}</span></div>`).join('')}</div></div></div>
+    <div class="rpsec"><h4>一年換算</h4><div class="rppanel rpan">${span >= 14 ? `<div class="v">照這樣一年大約 <em>NT$ ${fmt(r100(year))}</em>${smallRepeat(n, c, perWeek) ? `；${rpSaveLine(year / 2)}` : '。'}</div>` : `<div class="v">記滿 2 週，這裡會換算一年大約多少。</div>`}${chBlock}</div></div>
+    <div class="rpsec"><h4>最近幾筆</h4><div class="rppanel rptbl">${es.slice(0, 5).map(e => `<div><span>${md(e.date)} 週${WD[parseYmd(e.date).getDay()]} ${e.time || ''}</span><b>${fmt(e.a)}</b></div>`).join('')}</div></div>
+  </div>`;
+}
+function stShow(anim){
+  const top = S.stStack[S.stStack.length - 1];
+  if (top.t === 'cat') openFull(esc(catOf(top.c).n), stCatPage(top.c, top.k), true, anim, `<span class="count" style="padding-right:10px">${stMo(top.k)}</span>`);
+  else openFull(esc(top.n), stItemPage(top.n), true, anim, `<span class="count" style="padding-right:10px">${stSpanLabel()}</span>`);
+  full.querySelector('.view').scrollTop = 0;
+  rpFx(full);
+}
+function stPush(o){
+  const nested = full.classList.contains('on') && S.stStack && S.stStack.length;
+  S.stStack = nested ? [...S.stStack, o] : [o];
+  stShow(!nested);
+}
+function stAccept(btn){
+  const s = S.stSug; if (!s) return;
+  if (chSlots() >= 2) return toast('一週最多 2 個挑戰');
+  const t = todayStr(), c = {id:uid(), ...s, wk:weekStart(t), st:'on', at:t}; D.challenges = [...chs(), c]; save();
+  const mid = el => { const q = el.getBoundingClientRect(); return {x:q.left + q.width / 2, y:q.top + q.height / 2}; };
+  const from = mid(btn), done = document.createElement('button'); done.type = 'button'; done.className = 'rpbtn done'; done.disabled = true; done.textContent = '已接受 ✓'; btn.replaceWith(done);
+  if (!rvRM()) { done.animate([{transform:'scale(.8)'}, {transform:'scale(1.12)', offset:.5}, {transform:'none'}], {duration:360, easing:'ease-out'}); burst(done, 5); }
+  const pig = full.querySelector('.rphead .minipig'), say = full.querySelector('.rphead .rpsay');
+  const go = () => { pigHop(pig, true); sayIn(say, `好，${chTitle(c)}，從今天開始。我會幫你算。`); };
+  if (pig && !rvRM() && typeof flyCoin === 'function') { const pr = pig.getBoundingClientRect(); if (pr.bottom > 0) flyCoin(from, mid(pig), {ms:520, lift:70, size:18}).then(go); else go(); } else go();
+  toast(`挑戰開始：${chTitle(c).replace(/&amp;/g, '&')}`, () => { const x = chs().find(y => y.id === c.id); if (x) x.st = 'quit'; save(); if (S.stStack) stShow(false); });
+}
+// 圖上點長條或點：上面跳出那個月的數字；再點一次或點別處收起來
+function stTip(el){
+  const box = el.closest('.stchart'); if (!box) return;
+  const old = box.querySelector('.sttip'), same = old && old._src === el;
+  document.querySelectorAll('.sttip').forEach(x => x.remove());
+  if (same) return;
+  const tip = document.createElement('div'); tip.className = 'sttip'; tip.innerHTML = el.dataset.tip; tip._src = el; box.appendChild(tip);
+  const br = box.getBoundingClientRect(), r = (el.querySelector('.anc') || el).getBoundingClientRect();
+  const cx = r.left + r.width / 2 - br.left, w = tip.offsetWidth, left = Math.max(-6, Math.min(br.width - w + 6, cx - w / 2));
+  tip.style.left = left + 'px'; tip.style.top = (r.top - br.top - 8) + 'px'; tip.style.setProperty('--ax', (cx - left) + 'px');
+}
+document.addEventListener('click', e => { if (!e.target.closest('[data-act="st-tip"]')) document.querySelectorAll('.sttip').forEach(x => x.remove()); }, true);
+function stBurstAt(svgEl){
+  const box = svgEl.closest('.stchart'); if (!box || rvRM()) return;
+  const br = box.getBoundingClientRect(), r = svgEl.getBoundingClientRect(), dot = document.createElement('span');
+  dot.style.cssText = `position:absolute;left:${r.left - br.left + r.width / 2}px;top:${r.top - br.top + r.height / 2}px;width:0;height:0`;
+  box.appendChild(dot); burst(dot, 7); setTimeout(() => dot.remove(), 900);
+}
+// 圖表的動態（rpFx 段落浮上來時一起播）
+function stPlay(el){
+  el.querySelectorAll('.stdonut circle[data-len]').forEach((c, i) => c.animate([{strokeDasharray:`0 ${c.dataset.c2}`}, {strokeDasharray:`${c.dataset.len} ${c.dataset.c2}`}], {duration:520, delay:80 + i * 70, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+  el.querySelectorAll('.stchart .stbar').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:560, delay:100 + i * 45, easing:'cubic-bezier(.34,1.3,.64,1)', fill:'backwards'}));
+  el.querySelectorAll('.stline').forEach(p => p.animate([{strokeDashoffset:1}, {strokeDashoffset:0}], {duration:1000, delay:150, easing:'cubic-bezier(.65,0,.35,1)', fill:'backwards'}));
+  el.querySelectorAll('.starea').forEach(a => a.animate([{opacity:0}, {opacity:1}], {duration:600, delay:800, fill:'backwards'}));
+  const pts = el.querySelectorAll('.stpt'); pts.forEach((p, i) => p.animate([{transform:'scale(0)'}, {transform:'none'}], {duration:320, delay:150 + i * (950 / Math.max(1, pts.length - 1)), easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+  const last = el.querySelector('.stpt.last'); if (last) setTimeout(() => stBurstAt(last), 1250);
+  el.querySelectorAll('.stwd i:not(.z)').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:520, delay:100 + i * 55, easing:'cubic-bezier(.34,1.4,.64,1)', fill:'backwards'}));
+  el.querySelectorAll('.sttod div').forEach((b, i) => b.animate([{transform:'scale(.7)', opacity:0}, {transform:'none', opacity:1}], {duration:380, delay:120 + i * 80, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+  el.querySelectorAll('.strank button, .stleg button').forEach((r, i) => r.animate([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}], {duration:340, delay:80 + i * 50, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+}
+// 翻月份：只換圓環那塊，圓環重新轉一圈、數字跟著跳
+function stFlip(dir){
+  const k = S.stM || curKey(), nk = dir < 0 ? prevKey(k) : nextKey(k);
+  if (nk > curKey() || nk < stFirst()) return;
+  S.stM = nk; const box = $('st-donut'); if (!box) return render();
+  box.innerHTML = stDonut(nk);
+  if (!rvRM()) { stPlay(box); box.querySelectorAll('[data-count]').forEach(n => { const v = +n.dataset.count; if (v > 0) rvCount(n, 0, v, 600); }); box.querySelector('.stmon span').animate([{opacity:0, transform:`translateX(${dir * 14}px)`}, {opacity:1, transform:'none'}], {duration:300, easing:'cubic-bezier(.16,1,.3,1)'}); }
+}
+// 明細搜尋到某個項目或分類時，清單上面多一行「看 X 的總結」
+function stListLink(q){
+  if (!q) return '';
+  const es = stRecent(), names = [...new Set(es.filter(e => e.n.includes(q)).map(e => e.n))];
+  const n = names.includes(q) ? q : names.length === 1 ? names[0] : null;
+  if (n) { const xs = es.filter(e => e.n === n); return `<button type="button" class="listsum" data-act="st-item" data-stn="${esc(n)}"><span class="t"><b>看${esc(n)}的總結</b><span>${stSpanLabel()} ${xs.length} 次 · NT$ ${fmt(sum(xs))}</span></span>${ico('chev')}</button>`; }
+  const c = activeCats().find(x => x.n === q);
+  if (c) { const k = monthKey(S.listY, S.listM); return `<button type="button" class="listsum" data-act="st-cat" data-stc="${c.id}" data-stk="${k}"><span class="t"><b>看${esc(c.n)}的總結</b><span>${stMo(k)} NT$ ${fmt(stMonth(k).cat[c.id] || 0)}</span></span>${ico('chev')}</button>`; }
+  return '';
 }
 
 /* ===== 互動 ===== */
@@ -3427,6 +3765,13 @@ app.addEventListener('click', ev => {
   switch (d.act) {
     case 'rv-open': return rvOpen();
     case 'rp-open': return rpOpen(d.rk);
+    case 'st-cat': return stPush({t:'cat', c:d.stc, k:d.stk || curKey()});
+    case 'st-item': return stPush({t:'item', n:d.stn});
+    case 'st-tip': return stTip(t);
+    case 'st-mprev': return stFlip(-1);
+    case 'st-mnext': return stFlip(1);
+    case 'st-acc': return stAccept(t);
+    case 'st-pig': { const ls = S.stLines || []; if (!ls.length) return; S.stLi = ((S.stLi || 0) + 1) % ls.length; pigHop(t, true); return sayIn(t.closest('.rphead').querySelector('.rpsay'), ls[S.stLi]); }
     case 'rp-acc': return rpAccept(d.i, t);
     case 'rp-pig': { const r = rpGet(S.rpk) || {}, lines = [r.line, ...(r.kind === 'w' ? [r.sug && r.sug.length ? '按「接受挑戰」，我幫你算次數' : '這週表現不錯', `平均每天花 ${fmt(r.avg || 0)}`] : [r.over ? '下個月照額度花就好' : '存錢筒又變重了', r.goal ? `${esc(r.goal.name)}已經 ${Math.min(100, Math.round(r.goal.got / r.goal.target * 100))}%` : '可以設一個存錢目標喔'])].filter(Boolean);
       S.rpPig = ((S.rpPig || 0) + 1) % lines.length; pigHop(t, true); return sayIn($('rp-say'), lines[S.rpPig]); }
@@ -3452,6 +3797,7 @@ app.addEventListener('click', ev => {
     case 'close-sheet': return closeSheet();
     case 'close-full': {
       S.homeEditShown = false;
+      if (S.stStack && S.stStack.length > 1) { S.stStack.pop(); return stShow(false); }   // 從分類點進項目：返回回到分類
       if (S.sub && !S.homeEdit) return settings();   // 固定收支、常用項目頁按返回：回到設定
       if (S.homeEdit && S.fromSettings) { S.fromSettings = false; S.homeEdit = false; render(); return settings(); }   // 從設定進來的，完成後回到設定
       closeFull(); return render();
