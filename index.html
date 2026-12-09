@@ -577,7 +577,14 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .pg-fx svg{width:100%;height:100%;display:block}
 .pg-confbox{position:absolute;inset:42% 0 0 0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:3}
 .pg-confbox i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px}
-/* 餵牠：按住分類鈕拖到小豬身上 */
+/* 蓋章（v35）：記一筆花費時，小豬前面放一張小收據，小豬跳起來落下，收據蓋上紅色「記」；銅板「咚」進撲滿只留給存錢 */
+.pg-rcpt{position:absolute;bottom:3px;z-index:2;pointer-events:none;border-radius:4px;border:1.5px solid #D5DCE6;background:#fff linear-gradient(#CBD5E1,#CBD5E1) 4px 5px/55% 2px no-repeat}
+.pg-rcpt::before{content:"";position:absolute;left:4px;right:5px;top:10px;height:2px;background:#E2E8F0;box-shadow:0 5px 0 #E2E8F0}
+.pg-seal{position:absolute;left:50%;top:58%;width:72%;aspect-ratio:1;margin:-36% 0 0 -36%;border-radius:50%;border:2px solid #D2455F;color:#D2455F;font:800 10px/1 var(--font);display:grid;place-items:center;opacity:0;transform:scale(2.2) rotate(-14deg);background:rgba(255,255,255,.6)}
+.pg-rcpt.on .pg-seal{opacity:.95;transform:rotate(-14deg);transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .08s}
+.pig svg[data-mode="stamp"] .pg-bob{animation:pgStamp .62s var(--ease)}
+@keyframes pgStamp{0%{transform:none}40%{transform:translateY(-130px) rotate(-6deg)}70%{transform:translateY(0) scale(1.12,.84)}100%{transform:none}}
+/* 交給牠蓋章（原本叫餵牠）：按住分類鈕拖到小豬身上 */
 .rcat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .rcat.feeding{opacity:.35}
 .pg-ghost.near{opacity:.55;translate:34px -30px;scale:.7}   /* 對準小豬時讓開一點，看得到小豬張嘴 */
@@ -1986,7 +1993,8 @@ function helpPage(){
     <section><h3>跟小豬玩</h3><ul>
       <li>點一下摸摸牠；連點 3 下會轉圈、5 下會害羞、8 下會暈頭轉向。存錢頁的撲滿小豬也一樣。</li>
       <li>按住小豬可以把牠拎起來，放手會掉下來。</li>
-      <li>按住首頁的分類、拖到小豬身上是「餵牠」：牠嚼一嚼，就打開那個分類的記帳。</li>
+      <li>記一筆花費，小豬會幫你蓋章「記」；存錢的時候，銅板才會「咚」進撲滿。</li>
+      <li>按住首頁的分類、拖到小豬身上，交給牠蓋章，就打開那個分類的記帳。</li>
       <li>設定裡打開「搖一搖手機」，在首頁搖手機，牠會說存錢筒有多少。</li>
       <li>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件衣服（設定 → 小豬衣櫃），解鎖了就不會收回；連續記帳 7 天會戴皇冠。</li>
       <li>手機開了「減少動態效果」，小豬只換表情和說話。</li></ul></section>
@@ -2751,6 +2759,17 @@ const PIG = (() => {
   const announce = t => { sr.textContent = ''; setTimeout(() => { sr.textContent = t; }, 60); };   // 慶祝的話讓讀螢幕軟體也念出來（平常的碎碎念不念，免得太吵）
   const unmood = () => { delete svg.dataset.mouth; delete svg.dataset.blush; P.mad = false; };
 
+  // ---- 蓋章：小豬前面放一張小收據，跳起來落下，收據蓋上紅色「記」 ----
+  const stampSound = () => { tone(170, 0, .06, 'square', .06); tone(95, .01, .14, 'sine', .16); };
+  async function stampIt(tk){
+    P.dir = -1; place(); hideCoin();
+    const w = Math.round(SIZE * .5), h = Math.round(SIZE * .6), r = document.createElement('div'); r.className = 'pg-rcpt';
+    r.style.cssText = `left:${Math.max(2, P.x - w + 6)}px;width:${w}px;height:${h}px`; r.innerHTML = '<i class="pg-seal">記</i>'; yard.appendChild(r);
+    r.animate([{transform:'translateY(8px) scale(.6)', opacity:0}, {transform:'none', opacity:1}], {duration:220, easing:'ease-out'});
+    try { await wait(180, tk); set('stamp', 'happy'); await wait(420, tk); r.classList.add('on'); stampSound(); await wait(650, tk); }
+    finally { r.animate([{opacity:1}, {opacity:0, transform:'translateY(-8px)'}], {duration:300, fill:'forwards'}).onfinish = () => r.remove(); }
+  }
+
   // ---- 各種行為 ----
   const ACT = {
     async walk(tk){
@@ -2809,9 +2828,8 @@ const PIG = (() => {
       P.mad = true; P.dir = -1; place(); set('dizzy', 'dizzy'); bub.replaceChildren(); say('✦', 3); talk('頭好暈～', 2000); [660, 560, 470, 400].forEach((f, i) => tone(f, i * .14, .2, 'sine', .05));
       await wait(2400, tk); unmood(); set('stand', 'base'); talk('好了，不暈了', 1600); await wait(1400, tk);
     },
-    async eat(tk){   // 餵牠：嚼一嚼，說一句，接著記帳面板會打開
-      delete svg.dataset.mouth; set('chew', 'closed'); [0, .14, .28].forEach((t, i) => tone(i % 2 ? 280 : 320, t, .08, 'square', .05));
-      await wait(380, tk); set('happy', 'happy'); P.keepTalk = Date.now() + 2600; talk(P.arg, 2600); await wait(800, tk); set('stand', 'base'); await wait(1500, tk);
+    async eat(tk){   // 交給牠蓋章：說一句、蓋章，接著記帳面板會打開
+      delete svg.dataset.mouth; P.keepTalk = Date.now() + 2600; talk(P.arg, 2600); await stampIt(tk); set('stand', 'happy'); await wait(800, tk); set('stand', 'base'); await wait(1500, tk);
     },
     async drop(tk){   // 拎起來放手：掉下來、壓扁、彈一下
       let y = P.dy || 0, vy = 0, last = performance.now(); P.dy = 0;
@@ -2839,9 +2857,8 @@ const PIG = (() => {
       look(); P.dir = -1; place(); crownG.animate([{transform:'translateY(-160px)', opacity:0}, {transform:'translateY(10px)', opacity:1, offset:.7}, {transform:'none'}], {duration:600, easing:'ease-out'});
       await wait(450, tk); ding(); set('happy', 'happy'); talk(P.arg.txt, 2600); await wait(900, tk); set('stand', 'base'); await wait(1400, tk);
     },
-    async dong(tk){
-      P.dir = -1; place(); set('drop', 'base'); playDong(.6);
-      await wait(1300, tk); talk(any(['咚，收到了', '吃飽飽', '記好囉']), 2200); await wait(150, tk); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(900, tk); set('stand', 'base');
+    async dong(tk){   // 記一筆花費：蓋章（v35 起不再咚進撲滿，咚只留給存錢）
+      await stampIt(tk); talk(any(['記好囉', '蓋好章了', '收到～']), 2200); set('stand', P.st === 'over' ? 'base' : 'happy'); await wait(900, tk); set('stand', 'base');
     }
   };
   function pick(){
@@ -2969,19 +2986,19 @@ const PIG = (() => {
     dir: () => P.dir,
     feed: {   // 把首頁分類鈕拖到小豬身上（拖的程式在下面）
       start(x){ P.feeding = true; P.held = true; P.token++; hideCoin(); unmood(); const r = el.getBoundingClientRect(); P.dir = x < r.left + r.width / 2 ? -1 : 1; place(); set(RM.matches ? 'rest' : 'stand', 'surprise'); talk(once('plinky.hintFeed') ? '拖給我也可以記一筆' : '給我的嗎？', 2000); },
-      near(on){ svg.toggleAttribute('data-mouth', on); svg.dataset.eye = on ? 'happy' : 'surprise'; },
+      near(on){ svg.dataset.eye = on ? 'happy' : 'surprise'; },
       end(ok, txt, miss){ P.feeding = false; delete svg.dataset.mouth; P.held = false; if (ok) { P.arg = txt; run('eat'); } else { run(pick()); if (miss) talk('差一點～', 1500); } }
     },
-    dong(){ P.held = false;
+    dong(){ P.held = false;   // 記一筆花費後：蓋章
       if ((D.entries || []).length >= 3 && !localStorage.getItem('plinky.hintFeed')) setTimeout(() => { if (!P.lift && !P.feeding && !document.querySelector('.sheet.on') && once('plinky.hintFeed')) talk('把分類拖給我，也可以記一筆', 3200); }, RM.matches ? 1500 : 2700);   // 第一次提示「餵牠」（只講一次）
-      if (RM.matches) { playDong(); return run('pet'); } run('dong'); },
+      if (RM.matches) { stampSound(); run('pet'); return talk('記好囉', 2000); } run('dong'); },
     el, land(txt){ P.held = false; P.landTxt = txt; if (RM.matches) { talk(txt); run('rest'); } else run('land'); },
     say(txt, ms){ talk(txt, ms); },
     soundOn, playDong, setSound(on){ localStorage.setItem(SOUND_KEY, on ? '1' : '0'); }
   };
 })();
 
-/* 餵小豬：首頁分類鈕按住（手指約 0.4 秒；滑鼠直接拖）拖到小豬身上 → 小豬張嘴、嚼一嚼，接著打開那個分類的記帳面板。
+/* 交給小豬蓋章：首頁分類鈕按住（手指約 0.4 秒；滑鼠直接拖）拖到小豬身上 → 小豬蓋章，接著打開那個分類的記帳面板。
    短按還是原本的「記一筆」；拖的時候畫面不會捲動，放開後那一下不算點。 */
 (() => {
   let dg = null, block = 0;
@@ -3022,8 +3039,8 @@ const PIG = (() => {
     const gy = parseFloat(d.g.style.top) || e.clientY;
     if (!rvRM()) await d.g.animate([{left:e.clientX + 'px', top:gy + 'px', transform:'translate(-50%,-50%) scale(1.1)'}, {left:to.x + 'px', top:to.y + 'px', transform:`translate(-50%,-50%) scale(${ok ? .1 : 1})`}], {duration:ok ? 280 : 260, easing:ok ? 'ease-in' : 'ease-out', fill:'forwards'}).finished.catch(() => {});
     d.g.remove();
-    PIG.feed.end(ok, `啊嗚～記一筆${c.n}`, !ok);
-    if (ok) setTimeout(() => { if (S.tab === 'today' && !S.entry && !document.querySelector('.sheet.on')) openEntry('out', id); }, rvRM() ? 400 : 650);
+    PIG.feed.end(ok, `蓋章～記一筆${c.n}`, !ok);
+    if (ok) setTimeout(() => { if (S.tab === 'today' && !S.entry && !document.querySelector('.sheet.on')) openEntry('out', id); }, rvRM() ? 400 : 950);   // 等章蓋下去再打開
   }
   document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
   document.addEventListener('click', e => { if (Date.now() < block) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // 放開手指後那一下點擊不算（不然會點到剛打開的記帳面板背景，把它關掉）
@@ -4614,6 +4631,7 @@ function after(b, opts){
   if (S.tab === 'review') reviewAfter(v, tabChanged);
   if (S.tab === 'today') rpHomeFx(v, tabChanged);
   if (tabChanged) tabPop();
+  if (S.tab === 'save' || S.tab === 'review') pwApply();
   lastMonth = monthKey2; lastMode = D.listMode; lastCalDay = S.calDay;
 }
 
@@ -4738,6 +4756,50 @@ function ppZ(p){ const z = document.createElement('span'); z.className = 'pp-z';
     else await ppBlink(p);
   }
 })();
+/* 存錢頁、回顧頁的小豬也會走（v35）：在自己那塊空地慢慢走（每 4～8 秒才動一次，比首頁慢），不走到數字、標題上；
+   有事情（說話、拉滑桿、存錢）時停下來；晚上和「減少動態效果」時不走。位置記在 PW，重畫後接著原地。 */
+const PW = {save:0, review:0};
+window.__pw = {PW, min:(t, e) => pwMin(t, e), el:t => pwEl(t)};   // 給測試看位置用
+const pwEl = tab => tab === 'save' ? spPigEl() : (document.querySelector('#v-review .rvwtop .minipig') || {}).parentElement;
+function pwMin(tab, el){   // 最多可以往左走幾 px（負數）
+  const r = el.getBoundingClientRect(), left0 = r.left - (parseFloat(getComputedStyle(el).translate) || 0), rg = document.createRange(); let lim = 0;   // 以實際畫出來的位置回推原位（重畫後、走到一半都準）
+  if (tab === 'save') {
+    const box = el.parentElement, t0 = r.top + 12, b0 = r.bottom - 6;
+    for (const c of box.children) { if (c === el || c.classList.contains('sp-say')) continue;
+      let q = c.getBoundingClientRect(); if (c.textContent.trim()) { rg.selectNodeContents(c); q = rg.getBoundingClientRect(); }
+      if (q.width && q.bottom > t0 && q.top < b0) lim = Math.max(lim, q.right + 8); }
+  } else { const h = document.querySelector('#v-review .rvwtop h2'); if (h) { rg.selectNodeContents(h); lim = rg.getBoundingClientRect().right + 170; } }   // 留 150px 給說話泡泡，不蓋到「回顧」
+  return Math.min(0, Math.round(lim - left0));
+}
+function pwApply(){   // 重畫後把小豬放回上次走到的地方；回顧的說話泡泡不超過標題
+  for (const tab of ['save', 'review']) { const el = pwEl(tab); if (!el) continue;
+    PW[tab] = Math.max(pwMin(tab, el), Math.min(0, PW[tab])); el.style.translate = PW[tab] ? `${PW[tab]}px 0` : '';
+    if (tab === 'review') pwSayFit(el); }
+}
+function pwSayFit(el){ const say = el.querySelector('.minisay'), h = document.querySelector('#v-review .rvwtop h2'); if (!say || !h) return;
+  say.style.maxWidth = Math.max(110, Math.min(230, el.getBoundingClientRect().left - 52 + el.offsetWidth - h.getBoundingClientRect().right - 10)) + 'px'; }
+async function pwWalk(tab, el, to){
+  const from = PW[tab], d = to - from, ms = Math.abs(d) * 30 + 200, pig = tab === 'save' ? el : el.querySelector('.minipig');
+  const body = tab === 'save' ? el.querySelector('.pp-body') : pig && pig.querySelector('svg'); if (!body) return;
+  if (tab === 'save') { ppHold(ms + 400); ppFace(el, d < 0); } else body.style.scale = d < 0 ? '-1 1' : '';
+  const bob = body.animate([{translate:'0 0'}, {translate:'0 -2px'}, {translate:'0 0'}], {duration:280, iterations:Math.ceil(ms / 280)});
+  const go = el.animate([{translate:`${from}px 0`}, {translate:`${to}px 0`}], {duration:ms, easing:'ease-in-out', fill:'forwards'});
+  await go.finished.catch(() => {});
+  PW[tab] = to; el.style.translate = to ? `${to}px 0` : ''; go.cancel(); bob.cancel();
+  if (tab === 'review') pwSayFit(el);
+  await wait(700); if (tab === 'save') ppBack(el, 0); else body.style.scale = '';
+}
+(async function pwLoop(){
+  for (;;) {
+    await wait(4000 + Math.random() * 4000);
+    const tab = S.tab; if ((tab !== 'save' && tab !== 'review') || document.hidden || rm() || ppNight() || document.querySelector('.sheet.on, .full.on')) continue;
+    if (tab === 'save' && (Date.now() < ppBusy || spOpen)) continue;
+    const el = pwEl(tab); if (!el) continue;
+    const mn = pwMin(tab, el); if (mn > -16) continue;   // 空地太小就站著
+    let to = Math.round(mn * Math.random()); if (Math.abs(to - PW[tab]) < 12) to = PW[tab] < mn / 2 ? 0 : mn;
+    await pwWalk(tab, el, to);
+  }
+})();
 const wobble = p => p && p.querySelector('.pp-body').animate([{transform:'none'}, {transform:'rotate(-6deg)', offset:.25}, {transform:'rotate(5deg)', offset:.55}, {transform:'rotate(-2deg)', offset:.8}, {transform:'none'}], {duration:620, easing:'ease-in-out'});
 const squash = p => p && p.querySelector('.pp-body').animate([{transform:'none'}, {transform:'scale(1.12,.84)', offset:.3}, {transform:'scale(.95,1.06) translateY(-6px)', offset:.65}, {transform:'none'}], {duration:420, easing:'ease-out'});
 function bigNode(v){ const el = v.querySelector('.potbig'); if (!el) return null; return [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); }
@@ -4764,6 +4826,7 @@ let spLastV = null, spLastLv = null;
 function spSay(txt, ms = 2600){
   const box = document.querySelector('#v-save .potbox'); if (!box) return;
   let b = box.querySelector('.sp-say'); if (!b) { b = document.createElement('div'); b.className = 'sp-say'; b.setAttribute('aria-hidden', 'true'); box.appendChild(b); }
+  b.style.right = (98 - PW.save) + 'px'; b.style.maxWidth = `calc(100% - ${170 - PW.save}px)`;   // 小豬走到哪，泡泡跟到哪
   b.textContent = txt; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(spSay.t); spSay.t = setTimeout(() => b.classList.remove('on'), ms);
   let sr = document.getElementById('sp-sr'); if (!sr) { sr = document.createElement('div'); sr.id = 'sp-sr'; sr.className = 'sr-only'; sr.setAttribute('role', 'status'); document.body.appendChild(sr); }   // 讀螢幕軟體也念出小豬說的話
   sr.textContent = ''; setTimeout(() => { sr.textContent = txt; }, 60);
