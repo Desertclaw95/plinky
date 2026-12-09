@@ -278,6 +278,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .trpickhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .trpicklist{display:grid;gap:6px}
 .trpicklist .tgroup{padding:6px 0 0;border:0}
+.listtools{display:flex;gap:8px;align-items:center}
+.edtripline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted);min-height:40px}
+.listtools .search{flex:1;min-width:0}
+.listadd{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-content:center}
+.listadd .ico{width:20px;height:20px;stroke-width:2.4}
+.caladd{width:100%;margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.caladd .ico{width:16px;height:16px}
 .trpickmore{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:40px}
 .trpickmore .ico{width:15px;height:15px}
 .spreadrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -381,6 +388,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .tbars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbars i{height:9px;border-radius:5px;background:var(--cc);width:var(--w);min-width:4px}
 .tbars em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.tsplit{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:2px}
+.tsplit i{min-width:4px}.tsplit .p{background:var(--hint)}.tsplit .d{background:var(--trip)}.tsplit .a{background:var(--trip-line)}
+.tslg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.tslg span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.tslg .p::before{background:var(--hint)}.tslg .d::before{background:var(--trip)}.tslg .a::before{background:var(--trip-line)}
+.tslg b{color:var(--text);font-variant-numeric:tabular-nums}
+.tsbud{display:grid;gap:5px}
+.tsbudtop{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.tsbudtop b{color:var(--text);font-variant-numeric:tabular-nums}.tsbudtop b.over{color:var(--bad)}
+.tsbudbar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.tsbudbar i{display:block;height:100%;background:var(--trip);border-radius:4px}.tsbudbar i.over{background:var(--bad)}
+.tsline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);line-height:1.45;border:0;background:none;padding:2px 0;text-align:left;width:100%}
+.tsline .ico{width:16px;height:16px;flex:none;color:var(--trip)}
+.tsline b{color:var(--text);font-variant-numeric:tabular-nums}
+.tripsec{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 16px 14px;display:grid;gap:8px}
+.tripsec h4{margin:0;font-size:13.5px;font-weight:600}
+.tdays button{display:grid;grid-template-columns:62px 1fr 58px;align-items:center;gap:8px;font-size:12.5px;border:0;background:none;padding:3px 0;color:var(--text);text-align:left;min-height:28px}
+.tdays button:disabled{color:var(--muted);cursor:default}
 .tripsay{display:flex;align-items:center;gap:10px}
 .tripsay .tsp{width:54px;height:54px;flex:none}
 .tripsay .tsp svg{width:100%;height:100%}
@@ -1422,10 +1447,22 @@ const tripOver = t => !!(t && !t.end && t.back && todayStr() > t.back);
 const tripPlan = t => t.back ? Math.max(1, Math.round((parseYmd(t.back) - parseYmd(t.from)) / 864e5) + 1) : 0;
 const tripAuto = (tc, tp) => !!(tc && (tp || (!tc.end && !tripOver(tc))));
 const tripsByNew = () => trips().slice().sort((a, b) => b.from.localeCompare(a.from));
+/* 出遊的統計：出發前預付、旅途中、回來後分開；平均一天只算旅途中，才不會被預付的訂金拉高 */
 function tripStat(t){
-  const l = tripList(t), total = sum(l), days = tripDays(t), by = {};
+  const l = tripList(t), total = sum(l), days = tripDays(t), by = {}, last = t.end || todayStr();
   l.forEach(e => by[e.c] = (by[e.c] || 0) + e.a);
-  return {l, total, n:l.length, days, avg:total / days, cats:Object.entries(by).sort((a, b) => b[1] - a[1])};
+  const pre = sum(l.filter(e => e.date < t.from)), after = sum(l.filter(e => e.date > last)), dur = total - pre - after;
+  return {l, total, n:l.length, days, pre, dur, after, avg:dur / days, cats:Object.entries(by).sort((a, b) => b[1] - a[1])};
+}
+/* 旅遊的說法：記帳分類合併成 交通／住宿／吃喝／玩／買／其他（運動、旅遊算玩，聚會算吃喝） */
+const TRIP_G = [['move','交通','transit',['transit','car']], ['stay','住宿','home',['home']], ['eat','吃喝','food',['food','drink','snack','social']], ['play','玩','fun',['fun','sport','travel']], ['buy','買','shop',['shop','clothes','tech','beauty','gift']]];
+const tripGroupOf = c => { const k = (catOf(c) || {}).p || c; const g = TRIP_G.find(x => x[3].includes(k)); return g ? g[0] : 'etc'; };
+function tripGroups(l){
+  const by = {}; l.forEach(e => { const g = tripGroupOf(e.c); by[g] = (by[g] || 0) + e.a; });
+  return [...TRIP_G.map(([k, n, col]) => [k, n, COL(col)]), ['etc', '其他', 'var(--c-rest)']].map(([k, n, c]) => [k, n, by[k] || 0, c]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]);
+}
+function tripPrev(t){   // 同名、比這趟早的上一次
+  return trips().filter(x => x !== t && x.n === t.n && x.from < t.from).sort((a, b) => b.from.localeCompare(a.from))[0] || null;
 }
 function tripNth(t){   // 同名的出遊：「台南 · 第 2 次」
   const same = trips().filter(x => x.n === t.n).sort((a, b) => a.from.localeCompare(b.from));
@@ -1451,7 +1488,7 @@ function openSheet(html, focusFirst = true){
 }
 function closeSheet(){
   if (S.entry) dimRing(null);
-  S.tripAdd = null;
+  S.tripAdd = null; S.addDate = null;
   S.entry = null; sheet.classList.remove('on'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); PIG.hold(false);
   if (S.rv) { S.rv = null; rvRefreshChip(); }   // 晚上回顧關掉：做完的話入口換成「回顧好了」
   const r = returnFocus; returnFocus = null; if (r && document.contains(r)) setTimeout(() => r.focus({preventScroll:true}), 0);
@@ -1551,7 +1588,7 @@ function todayHTML(){
     hero = `<div class="hero st-trip" data-act="trip-flip">
       <div class="herotop"><span class="lbl">${esc(T.n)} · 這趟花了</span><span class="pill">第 ${d} 天${tripPlan(T) && !tripOver(T) ? `／共 ${tripPlan(T)} 天` : ''}</span><button type="button" class="tripend" data-act="trip-end">結束出遊</button></div>
       <div class="big"><small>NT$</small><span>${fmt(TST.total)}</span></div>
-      <div class="quota num">${md(T.from)} 出發${T.back ? ` · 預計 ${md(T.back)} 回來` : ''} · 平均一天 ${fmt(TST.avg)} · 記了 ${TST.n} 筆</div>
+      <div class="quota num">${md(T.from)} 出發${T.back ? ` · 預計 ${md(T.back)} 回來` : ''}${T.budget > 0 ? ` · ${TST.total > T.budget ? `超過預算 ${fmt(TST.total - T.budget)}` : `預算還剩 ${fmt(T.budget - TST.total)}`}` : ` · 平均一天 ${fmt(TST.avg)}`} · 記了 ${TST.n} 筆</div>
       <div class="yard"><div class="bar road" aria-hidden="true"></div></div>
       <div class="sub num"><button type="button" class="tripback" data-act="trip-flip">翻回來</button>${left ? ` · ${left}` : ''}</div>
       ${!T.back && d > 14 ? `<div class="recover">出遊 ${d} 天了，玩完了記得按「結束出遊」</div>` : ''}
@@ -1663,6 +1700,7 @@ function openEntry(type, cat){
   hideToast();   // 上一筆的「已記下｜復原」會壓在數字鍵上，容易誤按復原
   const tp = type === 'out' && S.tripAdd && tripById(S.tripAdd), tc = type === 'out' ? (tp || tripNow() || tripRecent()) : null;
   S.entry = {type, cat, item:null, amount:'', note:'', date:todayStr(), spread:false, spreadManual:false, adding:false, tripC:tc ? tc.id : null, trip:tripAuto(tc, tp) ? tc.id : null, tripPick:!!tp, tripAdd:tp ? tp.id : null};
+  if (S.addDate && S.addDate < todayStr()) { S.entry.date = S.addDate; if (type === 'out') entryTripFor(S.entry); }   // 從月曆「記一筆在這天」來的：日期先帶好
   openSheet(entrySheetHTML(), false); dimRing(type === 'out' ? cat : null);
   setTimeout(() => { const k = sheet.querySelector('.keys button'); k && k.focus({preventScroll:true}); }, 80);
 }
@@ -1749,7 +1787,7 @@ function listHTML(){
   <div class="pad">
     ${listSegHTML()}
     <div class="summary"><span>支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
-    ${D.listMode === 'cal' ? calHTML(y, m) : `<label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label>
+    ${D.listMode === 'cal' ? calHTML(y, m) : `<div class="listtools"><label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label><button type="button" class="listadd" data-adddate="${t}" aria-label="記一筆">${ico('plus')}</button></div>
     ${stListLink(q)}
     <div class="chips" role="group" aria-label="篩選">${[['all','全部'],['out','支出'],['in','收入'],['fixed','固定收支']].map(([v, l]) => `<button type="button" class="chip" data-listf="${v}" aria-pressed="${S.listF === v}">${l}</button>`).join('')}</div>
     ${days.length ? days.map(d => {
@@ -1796,11 +1834,22 @@ function calHTML(y, m){
     const list = es.filter(e => e.date === sel).sort((p, q) => q.time.localeCompare(p.time) || q.createdAt - p.createdAt);
     detail = `<div class="calsel"><b>${dd.getMonth() + 1}/${d}（${WD[dd.getDay()]}）${sel === t ? ' 今天' : ''}</b><em class="${s === 'over' ? 'over' : ''}">花了 ${fmt(a)}${quota != null && d >= fd ? ` ／ 額度 ${fmt(quota)}` : ''}</em></div>
       ${s === 'over' ? `<div class="calover">這天超過 NT$ ${fmt(a - quota)}。${mk === curKey() ? '之後每天的額度會自動調低。' : ''}</div>` : ''}
-      <div class="day">${list.length ? list.map(e => rowHTML(e, true)).join('') : '<div class="empty">這天沒有紀錄</div>'}</div>`;
+      <div class="day">${list.length ? list.map(e => rowHTML(e, true)).join('') : '<div class="empty">這天沒有紀錄</div>'}</div>
+      ${sel <= t ? `<button type="button" class="btn ghost caladd" data-adddate="${sel}">${ico('plus')}記一筆在 ${md(sel)}</button>` : ''}`;
   }
   return `<div class="cal"><div class="calwk" aria-hidden="true">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="calgrid">${cells}</div>
     <div class="callg" aria-hidden="true"><span style="--k:var(--ok-soft)">沒超過</span><span style="--k:var(--warn-soft)">快用完</span><span style="--k:var(--bad-soft)">超過</span><span class="dt" style="--k:var(--c-slate)">固定支出</span><span class="dto">收入</span></div></div>
     ${detail}`;
+}
+/* 修改紀錄的「出遊」：這筆已經算進某趟、或那天剛好在某趟期間，才出現選單；
+   其他時候只留一個小連結「算進出遊…」，要把出發前買的票之類算進去再點開 */
+function edTripHTML(e, date, all){
+  const inR = t => date >= t.from && date <= (t.end || todayStr()), cur = e.trip && tripById(e.trip);
+  const old = t => t.end && dayDiff(t.end, todayStr()) > 7;   // 結束超過 7 天：收成一行，要改再點開
+  if (!all && cur && old(cur)) return `<div class="edtripline"><span>出遊：算進「${esc(cur.n)}」（${tripRange(cur)}）</span><button type="button" class="linkbtn trip" data-act="ed-trip-all">改</button></div>`;
+  const list = all ? tripsByNew() : tripsByNew().filter(t => (inR(t) && !old(t)) || t === cur);
+  if (!list.length) return `<button type="button" class="linkbtn trip" data-act="ed-trip-all">算進出遊…</button>`;
+  return `<label class="field">出遊<select id="ed-trip"${all ? ' data-all' : ''}><option value="">不算</option>${list.map(t => `<option value="${t.id}" ${e.trip === t.id ? 'selected' : ''}>${esc(t.n)}（${tripRange(t)}）</option>`).join('')}</select></label>${all || list.length === trips().length ? '' : '<button type="button" class="linkbtn trip" data-act="ed-trip-all">選其他趟…</button>'}`;
 }
 function editSheet(id){
   const e = D.entries.find(x => x.id === id); if (!e) return;
@@ -1811,8 +1860,8 @@ function editSheet(id){
     <label class="field">分類<select id="ed-c">${list.map(c => `<option value="${c.id}" ${c.id === e.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
     <label class="field">備註<input id="ed-note" type="text" value="${esc(e.note)}"></label>
-    ${e.type === 'out' && trips().length ? `<label class="field">出遊<select id="ed-trip"><option value="">不算</option>${tripsByNew().map(t => `<option value="${t.id}" ${e.trip === t.id ? 'selected' : ''}>${esc(t.n)}（${tripRange(t)}）</option>`).join('')}</select></label>` : ''}
-    ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread') : ''}
+    ${e.type === 'out' && trips().length ? `<div id="ed-tripbox">${edTripHTML(e, e.date)}</div>` : ''}
+    ${e.type === 'out' && !e.fixedId ? spreadRowHTML(S.edSpread = !!e.spread, e.a, 'edspread', e.date !== todayStr()) : ''}
     ${e.worth || e.why ? `<p class="rvans">晚上回顧問過：<b>${rvAnswer(e)}</b></p>` : ''}
     ${e.fixedId ? '<p class="note-p">這筆是固定收支自動記的。改金額只改這一期；刪掉就是跳過這一期，不會再自動補記。</p>' : ''}
     <div class="acts"><button type="button" class="btn" data-act="edit-save">儲存</button><button type="button" class="btn danger" data-act="edit-del">刪除這筆</button></div>`);
@@ -1851,24 +1900,45 @@ function tripPage(id, animate = true){
   const t = tripById(id); if (!t) { S.tripPage = null; return closeFull(); }
   const keep = !animate && full.classList.contains('on') ? (full.querySelector('.view') || {}).scrollTop || 0 : 0;
   S.tripPage = id;
-  const x = tripStat(t), mx = x.cats.length ? x.cats[0][1] : 1, top = x.cats.slice(0, 5), rest = x.cats.slice(5).reduce((a, c) => a + c[1], 0);
-  const bars = [...top.map(([c, a]) => [catOf(c).n, a, COL(c)]), ...(rest ? [['其他分類', rest, 'var(--c-rest)']] : [])];
+  const x = tripStat(t), last = t.end || todayStr();
   // 每一筆照日子分組：出發前、第幾天、回來後；每組有小計
-  const gk = e => e.date < t.from ? '0' : t.end && e.date > t.end ? '2' : '1' + e.date, groups = {};
+  const gk = e => e.date < t.from ? '0' : e.date > last ? '2' : '1' + e.date, groups = {};
   x.l.forEach(e => (groups[gk(e)] = groups[gk(e)] || []).push(e));
-  const gl = k => k === '0' ? '出發前' : k === '2' ? '回來後' : (() => { const d = k.slice(1), dd = parseYmd(d); return `第 ${Math.round((dd - parseYmd(t.from)) / 864e5) + 1} 天 · ${md(d)}（${WD[dd.getDay()]}）`; })();
+  const dayN = d => Math.round((parseYmd(d) - parseYmd(t.from)) / 864e5) + 1;
+  const gl = k => k === '0' ? '出發前' : k === '2' ? '回來後' : (() => { const d = k.slice(1), dd = parseYmd(d); return `第 ${dayN(d)} 天 · ${md(d)}（${WD[dd.getDay()]}）`; })();
   const list = Object.keys(groups).sort().map(k => { const es = groups[k].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.createdAt - b.createdAt);
-    return `<div class="day"><div class="tgroup"><b>${gl(k)}</b><span class="num">${es.length} 筆 · NT$ ${fmt(sum(es))}</span></div>${es.map(e => rowHTML(e, true, true)).join('')}</div>`; }).join('');
+    return `<div class="day" id="tg-${k}"><div class="tgroup"><b>${gl(k)}</b><span class="num">${es.length} 筆 · NT$ ${fmt(sum(es))}</span></div>${es.map(e => rowHTML(e, true, true)).join('')}</div>`; }).join('');
+  // 每天花多少：出發前、每一天（沒花也列）、回來後
+  const drows = []; if (x.pre) drows.push(['0', '出發前', x.pre]);
+  for (let d = t.from; d <= last; d = addDays(d, 1)) drows.push(['1' + d, `第 ${dayN(d)} 天`, sum(groups['1' + d] || [])]);
+  if (x.after) drows.push(['2', '回來後', x.after]);
+  const dmx = Math.max(1, ...drows.map(r => r[2]));
+  const gs = tripGroups(x.l), gmx = gs.length ? gs[0][2] : 1;
+  const ppl = t.ppl > 1 ? t.ppl : 0, bud = t.budget > 0 ? t.budget : 0, big = x.l.slice().sort((a, b) => b.a - a.a)[0];
+  const pv = tripPrev(t), pvs = pv && tripStat(pv);
+  let cmp = '';
+  if (pvs && pvs.total) {
+    const d = x.total - pvs.total, pg = Object.fromEntries(tripGroups(pvs.l).map(g => [g[0], g[2]])), diffs = gs.map(g => [g[1], g[2] - (pg[g[0]] || 0)]).concat(tripGroups(pvs.l).filter(g => !gs.find(h => h[0] === g[0])).map(g => [g[1], -g[2]]));
+    const mv = diffs.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+    cmp = `<div class="tsline">${ico('report')}<span>比上次（${pv.from.slice(0, 4) === t.from.slice(0, 4) ? '' : pv.from.slice(0, 4) + ' '}${md(pv.from)}）${d === 0 ? '花得一樣' : d > 0 ? `多花 <b>${fmt(d)}</b>` : `少花 <b>${fmt(-d)}</b>`}${mv && mv[1] && d !== 0 ? ((d > 0) === (mv[1] > 0) ? `，主要${mv[1] > 0 ? '多' : '少'}在${esc(mv[0])}（${mv[1] > 0 ? '+' : '−'}${fmt(Math.abs(mv[1]))}）` : `，不過${esc(mv[0])}${mv[1] > 0 ? '多了' : '少了'} ${fmt(Math.abs(mv[1]))}`) : ''}</span></div>`;
+  }
+  const split = (x.pre || x.after) && x.total ? `<div class="tsplit" role="img" aria-label="出發前 ${fmt(x.pre)}、旅途中 ${fmt(x.dur)}${x.after ? `、回來後 ${fmt(x.after)}` : ''}"><i class="p" style="flex:${x.pre}"></i><i class="d" style="flex:${x.dur}"></i>${x.after ? `<i class="a" style="flex:${x.after}"></i>` : ''}</div>
+      <div class="tslg">${x.pre ? `<span class="p">出發前預付 <b>${fmt(x.pre)}</b></span>` : ''}<span class="d">旅途中 <b>${fmt(x.dur)}</b></span>${x.after ? `<span class="a">回來後 <b>${fmt(x.after)}</b></span>` : ''}</div>` : '';
+  const budget = bud ? `<div class="tsbud"><div class="tsbudtop"><span>這趟預算 ${fmt(bud)}</span><b class="${x.total > bud ? 'over' : ''}">${x.total > bud ? `超過 ${fmt(x.total - bud)}` : `還剩 ${fmt(bud - x.total)}`}</b></div><div class="tsbudbar"><i style="width:${Math.min(100, x.total / bud * 100).toFixed(1)}%" class="${x.total > bud ? 'over' : ''}"></i></div></div>` : '';
   const body = `<div class="pad trippage">
     <div class="tripsum2">
-      <div class="tsrange">${t.end ? `${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(t.end)}（${WD[parseYmd(t.end).getDay()]}）` : `${md(t.from)} 出發 · ${t.back ? `預計 ${md(t.back)} 回來` : '出遊中'}`}</div>
+      <div class="tsrange">${t.end ? `${md(t.from)}（${WD[parseYmd(t.from).getDay()]}）～ ${md(t.end)}（${WD[parseYmd(t.end).getDay()]}）` : `${md(t.from)} 出發 · ${t.back ? `預計 ${md(t.back)} 回來` : '出遊中'}`}${ppl ? ` · ${ppl} 個人` : ''}</div>
       <div class="tsbig"><small>NT$</small>${fmt(x.total)}</div>
-      <div class="tthree"><div>${t.end ? '玩了' : '已經'}<b>${x.days} 天</b></div><div>平均一天<b>${fmt(x.avg)}</b></div><div>記了<b>${x.n} 筆</b></div></div>
-      ${bars.length ? `<div class="tbars">${bars.map(([n, a, c]) => `<div><span>${esc(n)}</span><i style="--w:${(a / mx * 100).toFixed(1)}%;--cc:${c}"></i><em>${fmt(a)}</em></div>`).join('')}</div>` : ''}
+      ${split}
+      <div class="tthree"><div>${t.end ? '玩了' : '已經'}<b>${x.days} 天</b></div><div>${x.pre || x.after ? '旅途中平均一天' : '平均一天'}<b>${fmt(x.avg)}</b></div>${ppl ? `<div>每人大約<b>${fmt(x.total / ppl)}</b></div>` : `<div>記了<b>${x.n} 筆</b></div>`}</div>
+      ${budget}${cmp}
+      ${big ? `<button type="button" class="tsline tsbig1" data-entry="${big.id}">${ico('flag')}<span>最大的一筆：${esc(big.n)} <b>NT$ ${fmt(big.a)}</b>${big.date < t.from ? '（出發前）' : big.date <= last ? `（第 ${dayN(big.date)} 天）` : '（回來後）'}</span></button>` : ''}
     </div>
-    <div class="acts"><button type="button" class="btn ghost" data-act="trip-add">${ico('plus')}補一筆</button>${t.end ? '' : '<button type="button" class="btn tripgo" data-act="trip-end">結束出遊</button>'}</div>
+    ${x.n ? `<div class="tripsec"><h4>每天花多少</h4><div class="tbars tdays">${drows.map(([k, n, a]) => `<button type="button" data-tjump="${k}" ${a ? '' : 'disabled'}><span>${n}</span><i style="--w:${(a / dmx * 100).toFixed(1)}%;--cc:var(${k === '0' ? '--hint' : '--trip'})"></i><em>${a ? fmt(a) : '—'}</em></button>`).join('')}</div></div>
+    <div class="tripsec"><h4>花在哪</h4><div class="tbars">${gs.map(([k, n, a, c]) => `<div><span>${n}</span><i style="--w:${(a / gmx * 100).toFixed(1)}%;--cc:${c}"></i><em>${fmt(a)}</em></div>`).join('')}</div></div>` : ''}
+    <div class="acts"><button type="button" class="btn ghost" data-act="trip-add">${ico('plus')}補一筆</button><button type="button" class="btn ghost" data-act="trip-import">加入以前記的帳</button>${t.end ? '' : '<button type="button" class="btn tripgo" data-act="trip-end">結束出遊</button>'}</div>
     ${list || '<div class="empty">這趟還沒有記帳</div>'}
-    <p class="center-note">想把其他的帳算進來或拿掉：在明細點開那一筆，選「出遊」。</p>
+    <p class="center-note">提早預付的帳按「加入以前記的帳」勾進來；要拿掉哪一筆，點開那一筆把「出遊」改成不算。</p>
   </div>`;
   openFull(esc(t.n), body, true, animate, `<button type="button" class="iconbtn" data-act="trip-edit" aria-label="改這趟的名字或日期">${ico('pen')}</button>`);
   if (keep) { const v = full.querySelector('.view'); if (v) v.scrollTop = keep; }
@@ -1882,6 +1952,7 @@ function tripStartSheet(){
     ${names.length ? `<div class="chips" role="group" aria-label="上次用過的名字">${names.map(n => `<button type="button" class="chip" data-tripname="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
     <div class="field2"><label class="field">從哪天開始算<input id="tr-from" type="date" value="${todayStr()}" max="${todayStr()}"></label><label class="field">哪天回來（可不填）<input id="tr-back" type="date" min="${todayStr()}" aria-describedby="tr-bad"></label></div>
     <p class="note-p" id="tr-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>
+    <div class="field2"><label class="field">這趟想花多少（可不填）<input id="tr-bud" type="number" inputmode="numeric" min="1" placeholder="例如 10000"></label><label class="field">幾個人（可不填）<input id="tr-ppl" type="number" inputmode="numeric" min="1" max="99" placeholder="1"></label></div>
     <div id="tr-pick">${(S.trPick = new Set(), S.trPickMore = false, tripPickHTML(todayStr()))}</div>
     <button type="button" class="btn" id="tr-go" data-act="trip-go">出發</button>`);
 }
@@ -1958,13 +2029,42 @@ function tripBackCheck(fId, bId, msgId, btnId){
   const bad = !!(b.value && f.value && b.value < f.value);
   if (m) m.hidden = !bad; if (btn) btn.disabled = bad; b.setAttribute('aria-invalid', bad);
 }
+/* 一趟的頁面「加入以前記的帳」：出發前 60 天到現在、還沒算進任何出遊的支出，自己勾（預設不勾），可以搜尋 */
+function tiList(t){
+  const a = addDays(t.from, -60), b = t.end || todayStr(), q = (S.tiQ || '').trim();
+  return D.entries.filter(e => e.type === 'out' && !e.fixedId && !e.trip && e.date >= a && e.date <= b && (!q || (e.n + ' ' + e.note + ' ' + catOf(e.c).n).includes(q)))
+    .sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time) || y.createdAt - x.createdAt);
+}
+function tiListHTML(){
+  const t = tripById(S.tripPage); if (!t) return '';
+  const l = tiList(t), days = {}, q = (S.tiQ || '').trim();
+  if (!l.length) return `<p class="note-p">${q ? `找不到「${esc(q)}」` : `${md(addDays(t.from, -60))} 以後沒有還沒算進出遊的帳`}</p>`;
+  l.forEach(e => (days[e.date] = days[e.date] || []).push(e));
+  return `<div class="trpicklist">${Object.keys(days).map(dt => `<div class="tgroup"><b>${md(dt)}（${WD[parseYmd(dt).getDay()]}）${dt < t.from ? ' · 出發前' : ''}</b></div>${days[dt].map(e => `<button type="button" class="tripopt" data-tipick="${e.id}" aria-pressed="${S.tiPick.has(e.id)}"><span class="box">${ico('check')}</span><span class="tt">${esc(e.n)}${e.note ? ` · ${esc(e.note)}` : ''}</span><small>NT$ ${fmt(e.a)}</small></button>`).join('')}`).join('')}</div>`;
+}
+function tiOkLabel(){ const n = S.tiPick.size; return n ? `加入 ${n} 筆 · NT$ ${fmt(sum(D.entries.filter(e => S.tiPick.has(e.id))))}` : '先勾要加入的帳'; }
+function tripImportSheet(){
+  const t = tripById(S.tripPage); if (!t) return;
+  S.tiPick = new Set(); S.tiQ = '';
+  openSheet(`${head(`加入「${esc(t.n)}」`)}
+    <p class="note-p">出發前 60 天到現在記過、還沒算進出遊的帳。提早付的訂金、車票，勾進來就會算進這趟。</p>
+    <label class="search">${ico('search')}<input id="tiq" type="search" placeholder="搜尋，例如 民宿、高鐵" aria-label="搜尋要加入的帳"></label>
+    <div id="ti-list">${tiListHTML()}</div>
+    <button type="button" class="btn" id="ti-ok" data-act="trip-import-ok" disabled>${tiOkLabel()}</button>`, false);
+}
+function tiRefresh(focusSel){
+  const box = $('ti-list'), ok = $('ti-ok'); if (!box) return;
+  box.innerHTML = tiListHTML(); if (ok) { ok.textContent = tiOkLabel(); ok.disabled = !S.tiPick.size; }
+  if (focusSel) { const b = box.querySelector(focusSel); b && b.focus({preventScroll:true}); }
+}
 function tripEditSheet(){
   const t = tripById(S.tripPage); if (!t) return;
   openSheet(`${head('改這趟')}
     <label class="field">名字<input id="te-n" type="text" maxlength="12" autocomplete="off" value="${esc(t.n)}"></label>
     <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : `<label class="field">哪天回來（可不填）<input id="te-b" type="date" value="${t.back || ''}" min="${t.from}" aria-describedby="te-bad"></label>`}</div>
     ${t.end ? '' : `<p class="note-p" id="te-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>`}
-    <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，在明細點開那一筆選「出遊」。</p>
+    <div class="field2"><label class="field">這趟想花多少（可不填）<input id="te-bud" type="number" inputmode="numeric" min="1" value="${t.budget || ''}"></label><label class="field">幾個人（可不填）<input id="te-ppl" type="number" inputmode="numeric" min="1" max="99" value="${t.ppl || ''}" placeholder="1"></label></div>
+    <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，用那一趟頁面的「加入以前記的帳」，或在明細點開那一筆改「出遊」。</p>
     <div class="acts"><button type="button" class="btn" id="te-save" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
 }
 function tripFlip(){   // 首頁大卡片翻面：平常那面 ↔ 這一趟花了多少
@@ -2042,11 +2142,11 @@ function offHomeByUse(){
   D.entries.forEach(e => { if (e.type === 'out' && e.date >= since) cnt[e.c] = (cnt[e.c] || 0) + 1; });
   return offHome().map((c, i) => ({c, i})).sort((a, b) => (cnt[b.c.id] || 0) - (cnt[a.c.id] || 0) || a.i - b.i).map(x => x.c);
 }
-function allCatsSheet(manage){
-  S.catSheet = 'all'; S.manage = !!manage;
+function allCatsSheet(manage, fromSet){
+  S.catSheet = 'all'; S.manage = !!manage; S.catFromSet = !!fromSet;   // 從設定打開：只能修改分類，不能記帳
   const on = D.home.filter(Boolean).map(catOf), rest = offHomeByUse(), n = activeCats().length, maxed = n >= MAX_CATS, attr = S.manage ? 'data-catedit' : 'data-pick';
   const html = `<div class="sheet-head"><h3>全部分類<span class="count ${maxed ? 'maxed' : ''}">${n}/${MAX_CATS}</span></h3>
-      <div style="display:flex;align-items:center"><button type="button" class="textbtn" data-act="cats-manage">${S.manage ? '完成' : '修改'}</button><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div></div>
+      <div style="display:flex;align-items:center">${S.catFromSet ? '' : `<button type="button" class="textbtn" data-act="cats-manage">${S.manage ? '完成' : '修改'}</button>`}<button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div></div>
     ${S.manage ? '<div class="selbar"><span>修改中：點分類就能改名字、圖案、顏色，或收起來。</span></div>' : ''}
     <div class="secttl"><span>在首頁上（${on.length}）</span><button type="button" class="linkbtn" data-act="home-edit">編輯首頁</button></div>
     <div class="grid4">${on.map(c => catTile(c, attr)).join('')}</div>
@@ -2098,7 +2198,7 @@ function afterCatChange(){
   save(); render();
   if (S.homeEdit && full.classList.contains('on')) homeEdit();
   else refreshSettings();
-  if (sheet.classList.contains('on') && S.catSheet === 'all') allCatsSheet(S.manage);
+  if (sheet.classList.contains('on') && S.catSheet === 'all') allCatsSheet(S.manage, S.catFromSet);
 }
 /* 拖曳換位置（編輯首頁） */
 let drag = null;
@@ -2219,7 +2319,7 @@ function settings(){
     </div>
     <div class="h3">分類與項目</div>
     <div class="cardp">
-      <button type="button" class="setrow" data-act="all-cats"><div>全部分類</div><b class="num">${activeCats().length}/${MAX_CATS}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="all-cats-set"><div>全部分類</div><b class="num">${activeCats().length}/${MAX_CATS}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="home-edit"><div>編輯首頁</div><b class="num">${homeCount()}/${MAX_HOME}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="items-page"><div>常用項目</div><b class="num">${D.items.length} 個</b>${chev()}</button>
       ${off.map(c => `<button type="button" class="setrow" data-restore="${c.id}"><div style="display:flex;align-items:center;gap:10px"><span class="cic" style="width:28px;height:28px;display:grid;place-content:center;--cc:var(--c-${c.c})">${ico(c.i)}</span><div>${esc(c.n)}<br><span>收起來了，以前的帳還在</span></div></div><b style="color:var(--primary-ink)">找回來</b></button>`).join('')}
@@ -3417,9 +3517,20 @@ const rvSeed = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCode
 const RV_WORTH = [['good','值得'],['meh','普通'],['bad','不值得']];
 const RV_WHY = [['need','需要'],['want','想要'],['treat','犒賞自己'],['peer','被揪'],['impulse','衝動']];
 const rvLabel = (arr, k) => (arr.find(x => x[0] === k) || [null, ''])[1];
-const rvAnswer = e => [rvLabel(RV_WORTH, e.worth), rvLabel(RV_WHY, e.why)].filter(Boolean).join(' · ');
+/* 抽問依分類換問法；答案還是存成同一組代碼（good/meh/bad、need/want/treat/peer/impulse），報告照樣統計 */
+const RV_Q = {
+  eat:{wq:'好吃嗎？', w:[['good','好吃'],['meh','普通'],['bad','不值這價']], yq:'為什麼買？', y:[['need','肚子餓'],['want','嘴饞'],['treat','犒賞自己'],['peer','被揪'],['impulse','順手買']]},
+  drink:{wq:'好喝嗎？', w:[['good','好喝'],['meh','普通'],['bad','不值這價']], yq:'為什麼買？', y:[['need','口渴'],['want','嘴饞'],['treat','犒賞自己'],['peer','被揪'],['impulse','順手買']]},
+  buy:{wq:'值得嗎？', w:RV_WORTH, yq:'為什麼買？', y:[['need','需要'],['want','想要很久了'],['treat','犒賞自己'],['peer','被推坑'],['impulse','衝動']]},
+  fun:{wq:'開心嗎？', w:[['good','很開心'],['meh','還好'],['bad','不太值得']], yq:'為什麼去？', y:[['need','約好的'],['treat','犒賞自己'],['peer','被揪'],['impulse','臨時起意']]},
+  sub:{wq:'最近有在用嗎？', w:[['good','常用'],['meh','偶爾'],['bad','幾乎沒用']], yq:'', y:[]},
+  base:{wq:'值得嗎？', w:RV_WORTH, yq:'為什麼花？', y:RV_WHY}
+};
+const RV_QK = {food:'eat', drink:'drink', snack:'eat', shop:'buy', clothes:'buy', tech:'buy', beauty:'buy', gift:'buy', fun:'fun', social:'fun', travel:'fun', sport:'fun', sub:'sub'};
+const rvQ = c => RV_Q[RV_QK[(catOf(c) || {}).p || c] || RV_QK[c]] || RV_Q.base;
+const rvAnswer = e => { const q = rvQ(e.c); return [rvLabel(q.w, e.worth), rvLabel(q.y, e.why) || rvLabel(RV_WHY, e.why)].filter(Boolean).join(' · '); };
 // 抽中機率：預設分類照功能規劃的「常抽／有時抽／偶爾抽」；使用者自己建的「想花才花」分類用偶爾抽
-const RV_RATE = {shop:1, fun:1, clothes:1, tech:1, drink:.8, snack:.8, social:.8, sub:.8, food:.6, beauty:.6};
+const RV_RATE = {life:0, other:0, shop:1, fun:1, clothes:1, tech:1, drink:.8, snack:.8, social:.8, sub:.8, food:.6, beauty:.6};
 const RV_MOON = '<svg class="rv-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
 const RV_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const RV_COIN = '<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46" fill="#F2B544"/><circle cx="46" cy="46" r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M22 29 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></svg>';
@@ -3467,7 +3578,8 @@ function rvPickAsk(){
   const pool = rvOuts().filter(e => e.date >= addDays(t, -2) && e.date <= t && !e.worth && !e.why && !e.rvSkip).map(e => {
     const c = catOf(e.c), it = D.items.find(x => x.n === e.n), watch = !!(it && it.watch);
     if (!c.w && !watch) return null;
-    let w = RV_RATE[c.id] ?? .35;
+    let w = RV_RATE[c.p || c.id] ?? .35;
+    if (!w && !watch) return null;   // 生活、其他：問「值得嗎」沒意義，不抽（設成要留意的項目還是會問）
     if (watch) w = Math.max(w, 1) * 3;
     if ((wk[e.n] || 0) >= 3) w *= 2;
     return {e, w:w * (1 + Math.min(2, e.a / daily))};
@@ -3615,11 +3727,11 @@ const RV_STEP = {
       <div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`;
   },
   ask(){
-    const e = D.entries.find(x => x.id === S.rv.ask), t = todayStr(), when = e.date === t ? '今天' : e.date === addDays(t, -1) ? '昨天' : '前天';
+    const e = D.entries.find(x => x.id === S.rv.ask), q = rvQ(e.c), t = todayStr(), when = e.date === t ? '今天' : e.date === addDays(t, -1) ? '昨天' : '前天';
     return `<p class="rvq">問一筆就好</p>
       <div class="rvent"><span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span><span class="n">${esc(e.n)}<span>${when} ${e.time}</span></span><span class="a">NT$ ${fmt(e.a)}</span><span class="rvstamp" aria-hidden="true"></span></div>
-      <p class="rvql" id="rvq-w">值得嗎？</p><div class="rvchips" role="group" aria-labelledby="rvq-w">${RV_WORTH.map(([v, l]) => `<button type="button" class="chip" data-rvworth="${v}" aria-pressed="${S.rv.w === v}">${l}</button>`).join('')}</div>
-      <p class="rvql" id="rvq-y">為什麼花？</p><div class="rvchips" role="group" aria-labelledby="rvq-y">${RV_WHY.map(([v, l]) => `<button type="button" class="chip" data-rvwhy="${v}" aria-pressed="${S.rv.y === v}">${l}</button>`).join('')}</div>
+      <p class="rvql" id="rvq-w">${q.wq}</p><div class="rvchips" role="group" aria-labelledby="rvq-w">${q.w.map(([v, l]) => `<button type="button" class="chip" data-rvworth="${v}" aria-pressed="${S.rv.w === v}">${l}</button>`).join('')}</div>
+      ${q.y.length ? `<p class="rvql" id="rvq-y">${q.yq}</p><div class="rvchips" role="group" aria-labelledby="rvq-y">${q.y.map(([v, l]) => `<button type="button" class="chip" data-rvwhy="${v}" aria-pressed="${S.rv.y === v}">${l}</button>`).join('')}</div>` : ''}
       <div class="rvbtns"><button type="button" class="btn" data-act="rv-ask-ok" ${S.rv.w || S.rv.y ? '' : 'disabled'}>好了</button><button type="button" class="btn quiet" data-act="rv-skip">這筆跳過</button></div>`;
   },
   end(k){
@@ -3638,6 +3750,10 @@ function rvOpen(){
   S.rvBack = false;
   if (!calc()) return budgetSheet();
   const L = rvToday();
+  if (L.done) {   // 「回顧好了」：只看今天的總結，不再從頭問一遍
+    S.rv = {step:3, ask:null, w:null, y:null, again:true};
+    openSheet('<div class="rv" id="rv"></div>', false); return rvStep(3, false);
+  }
   if (L.ask === undefined) { L.ask = rvPickAsk(); if (L.ask) rvData().lastAsk = todayStr(); save(); }
   const e = L.ask && D.entries.find(x => x.id === L.ask && x.type === 'out');
   S.rv = {step:1, ask:e ? e.id : null, w:e ? e.worth || null : null, y:e ? e.why || null : null};
@@ -3651,7 +3767,7 @@ function rvStep(n, anim = true){
   S.rv.step = n; const total = rvSteps(), k = calc();
   const kind = n === 1 ? 'check' : n === 2 ? 'fact' : n === 3 && S.rv.ask ? 'ask' : 'end';
   if (kind === 'end') rvFinish();
-  const dots = Array.from({length:total}, (_, i) => `<i class="${i < n - 1 ? 'ok' : i === n - 1 ? 'on' : ''}"></i>`).join('');
+  const dots = S.rv.again ? '' : Array.from({length:total}, (_, i) => `<i class="${i < n - 1 ? 'ok' : i === n - 1 ? 'on' : ''}"></i>`).join('');
   box.innerHTML = `<div class="rvhead"><div class="rvdots" aria-hidden="true">${dots}</div><h3 id="sheet-title">晚上回顧</h3><button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
     <div class="rvbody${anim ? ' in' : ''}"><span class="sr" aria-live="polite">第 ${n} 步，共 ${total} 步</span>${RV_STEP[kind](k)}</div>`;
   sheet.setAttribute('aria-labelledby', 'sheet-title'); sheet.scrollTop = 0;
@@ -3703,9 +3819,9 @@ function rvAskPick(field, v, btn){   // 點選項：不重畫面板，只換選�
   const ok = sheet.querySelector('[data-act="rv-ask-ok"]'); if (ok) ok.disabled = !(S.rv.w || S.rv.y);
   const st = sheet.querySelector('.rvstamp');
   if (st && S.rv.w && S.rv.y && !S.rv.stamped) {   // 兩題都答完：那一筆蓋上小章
-    S.rv.stamped = true; st.textContent = rvLabel(RV_WORTH, S.rv.w);
+    S.rv.stamped = true; st.textContent = rvLabel(rvQ((D.entries.find(x => x.id === S.rv.ask) || {}).c).w, S.rv.w);
     st.animate([{opacity:0, transform:'rotate(-12deg) scale(1.8)'}, {opacity:1, transform:'rotate(-12deg) scale(1)'}], {duration:rvRM() ? 1 : 300, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'forwards'});
-  } else if (st && S.rv.stamped && S.rv.w) st.textContent = rvLabel(RV_WORTH, S.rv.w);
+  } else if (st && S.rv.stamped && S.rv.w) st.textContent = rvLabel(rvQ((D.entries.find(x => x.id === S.rv.ask) || {}).c).w, S.rv.w);
 }
 function rvAskSave(skip){
   const e = D.entries.find(x => x.id === S.rv.ask);
@@ -4448,6 +4564,9 @@ app.addEventListener('click', ev => {
   if (d.calday) { S.calDay = d.calday; return render(); }
   if (d.key) return pressKey(d.key);
   if (d.pick) return openEntry('out', d.pick);
+  if (d.adddate) { allCatsSheet(false); S.addDate = d.adddate; if (d.adddate !== todayStr()) toast(`點分類記一筆，會記在 ${md(d.adddate)}`, null, '', 2400); return; }
+  if (d.tjump) { const g = $('tg-' + d.tjump); if (g) g.scrollIntoView({behavior:rvRM() ? 'auto' : 'smooth', block:'start'}); return; }
+  if (d.tipick) { S.tiPick.has(d.tipick) ? S.tiPick.delete(d.tipick) : S.tiPick.add(d.tipick); return tiRefresh(`[data-tipick="${d.tipick}"]`); }
   if (d.edate) return setEntryDate(d.edate);
   if (d.trpick) { S.trPick.has(d.trpick) ? S.trPick.delete(d.trpick) : S.trPick.add(d.trpick); return tripPickRefresh(`[data-trpick="${d.trpick}"]`); }
   if (d.trpickall) { const v = tripPickVisible($('tr-from').value), ids = (S.trPickMore ? v.inR.concat(v.after) : v.inR).map(e => e.id); ids.forEach(id => d.trpickall === '1' ? S.trPick.add(id) : S.trPick.delete(id)); return tripPickRefresh(`[data-trpickall]`); }
@@ -4460,7 +4579,7 @@ app.addEventListener('click', ev => {
     return renderEntry();
   }
   if (d.spread !== undefined) { S.entry.spread = d.spread === '1'; S.entry.spreadManual = true; return renderEntry(); }
-  if (d.edspread !== undefined) { S.edSpread = d.edspread === '1'; const r = sheet.querySelector('.spreadrow'); if (r) r.outerHTML = spreadRowHTML(S.edSpread, +$('ed-a').value, 'edspread'); return; }
+  if (d.edspread !== undefined) { S.edSpread = d.edspread === '1'; const r = sheet.querySelector('.spreadrow'); if (r) r.outerHTML = spreadRowHTML(S.edSpread, +$('ed-a').value, 'edspread', ($('ed-d').value || todayStr()) !== todayStr()); return; }
   if (d.listf) { S.listF = d.listf; return render(); }
   if (d.entry) return editSheet(d.entry);
   if (d.fixed) return fixedSheet(d.fixed);
@@ -4520,6 +4639,13 @@ app.addEventListener('click', ev => {
     case 'trip-opt': { const E = S.entry; if (!E) return; E.trip = E.trip ? null : E.tripC; const o = sheet.querySelector('.tripopt'); if (o) { o.outerHTML = tripOptHTML(E); const n = sheet.querySelector('.tripopt'); n && n.focus({preventScroll:true}); } return; }
     case 'trip-add': { S.tripAdd = S.tripPage; allCatsSheet(false); return toast(`點分類記一筆，會算進「${(tripById(S.tripPage) || {}).n}」`, null, '', 2600); }
     case 'trip-edit': return tripEditSheet();
+    case 'trip-import': return tripImportSheet();
+    case 'trip-import-ok': {
+      const t = tripById(S.tripPage), es = D.entries.filter(e => S.tiPick && S.tiPick.has(e.id) && !e.trip); if (!t || !es.length) return;
+      es.forEach(e => e.trip = t.id); save(); closeSheet(); render();
+      return toast(`已把 ${es.length} 筆加進「${t.n}」`, () => { es.forEach(e => { if (e.trip === t.id) delete e.trip; }); save(); render(); });
+    }
+    case 'ed-trip-all': { const e = D.entries.find(x => x.id === S.editId), box = $('ed-tripbox'); if (!e || !box) return; const v = $('ed-trip') ? $('ed-trip').value : e.trip || ''; box.innerHTML = edTripHTML({...e, trip:v}, $('ed-d').value || e.date, true); const sel = $('ed-trip'); sel && sel.focus(); return; }
     case 'trip-ask-more': return tripAskSheet(true);
     case 'trip-ask-set': {
       const t = tripNow(), v = $('ta-b').value; if (!t) return closeSheet();
@@ -4534,7 +4660,7 @@ app.addEventListener('click', ev => {
       if (tripNow()) return toast('已經在出遊了');
       const back = $('tr-back').value || null;
       if (back && (!/^\d{4}-\d{2}-\d{2}$/.test(back) || back < from)) return toast('回來那天不能比開始那天早');
-      const tr = {id:uid(), n, from, end:null}; if (back) tr.back = back; trips().push(tr);
+      const tr = {id:uid(), n, from, end:null}; if (back) tr.back = back; const bud = Math.round(+$('tr-bud').value || 0), ppl = Math.round(+$('tr-ppl').value || 0); if (bud > 0) tr.budget = bud; if (ppl > 1) tr.ppl = Math.min(ppl, 99); trips().push(tr);
       const pick = S.trPick || new Set(), tagged = tripPickList(from).filter(e => pick.has(e.id)); tagged.forEach(e => e.trip = tr.id); S.trPick = null;
       save(); closeSheet(); S.tripSide = false; render(); setTimeout(() => PIG.say(`${n}，出發囉～`, 2600), 450);
       return toast(tagged.length ? `開始出遊「${n}」，已把 ${tagged.length} 筆算進來` : `開始出遊「${n}」，點首頁大卡片可以翻面`, () => { D.trips = trips().filter(x => x !== tr); tagged.forEach(e => delete e.trip); save(); render(); });
@@ -4554,7 +4680,8 @@ app.addEventListener('click', ev => {
       if (ee && (!/^\d{4}-\d{2}-\d{2}$/.test(end) || end < from || end > todayStr())) return toast('最後一天要在開始那天和今天之間');
       const eb = $('te-b'), back = eb ? eb.value || null : tr.back;
       if (eb && back && back < from) return toast('回來那天不能比開始那天早');
-      Object.assign(tr, {n, from}); if (ee) tr.end = end; if (eb && back !== (tr.back || null)) { if (back) tr.back = back; else delete tr.back; delete tr.askOn; } save(); closeSheet(); render(); return toast('已儲存');
+      Object.assign(tr, {n, from}); if (ee) tr.end = end;
+      { const bud = Math.round(+$('te-bud').value || 0), ppl = Math.round(+$('te-ppl').value || 0); if (bud > 0) tr.budget = bud; else delete tr.budget; if (ppl > 1) tr.ppl = Math.min(ppl, 99); else delete tr.ppl; } if (eb && back !== (tr.back || null)) { if (back) tr.back = back; else delete tr.back; delete tr.askOn; } save(); closeSheet(); render(); return toast('已儲存');
     }
     case 'trip-del': {
       const tr = tripById(S.tripPage); if (!tr) return closeSheet();
@@ -4576,6 +4703,7 @@ app.addEventListener('click', ev => {
       closeFull(); return render();
     }
     case 'all-cats': return allCatsSheet(false);
+    case 'all-cats-set': return allCatsSheet(true, true);
     case 'pig': return PIG.tap();
     case 'overview': { const n = new Date(); S.ovY = n.getFullYear(); S.ovM = n.getMonth(); return overviewSheet(); }
     case 'ov-prev': if (S.ovM-- === 0) { S.ovM = 11; S.ovY--; } return overviewSheet();
@@ -4765,8 +4893,14 @@ function onInput(e){
   if ((e.target.id === 'sp-a' || e.target.id === 'sp-sal') && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(...spInputs());
   if (e.target.matches && e.target.matches('[data-spr]')) return spSlide(e.target);
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
+  if (e.target.id === 'tiq' && S.tiPick) { S.tiQ = e.target.value; tiRefresh(); }
   if (e.target.id === 'tripq') { S.tripQ = e.target.value; render({focus:'tripq'}); }
   if ((e.target.id === 'tr-from' || e.target.id === 'tr-back') && $('tr-pick')) tripPickRefresh();
+  if (e.target.id === 'ed-d' && S.editId && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) {   // 改日期：出遊選單、算今天／算那天跟著換
+    const x = D.entries.find(y => y.id === S.editId), box = $('ed-tripbox');
+    if (x && box && !box.querySelector('select[data-all]')) { const v = $('ed-trip') ? $('ed-trip').value : x.trip || ''; box.innerHTML = edTripHTML({...x, trip:v}, e.target.value); }
+    const r = sheet.querySelector('.spreadrow'); if (r && x && !x.fixedId) r.outerHTML = spreadRowHTML(S.edSpread, +$('ed-a').value, 'edspread', e.target.value !== todayStr());
+  }
   if (e.target.id === 'tr-from' || e.target.id === 'tr-back') tripBackCheck('tr-from', 'tr-back', 'tr-bad', 'tr-go');
   if (e.target.id === 'te-f' || e.target.id === 'te-b') tripBackCheck('te-f', 'te-b', 'te-bad', 'te-save');
   if (e.target.id === 'tr-end' && tripNow() && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) && e.target.value >= tripNow().from && e.target.value <= todayStr()) tripEndSheet(e.target.value);
