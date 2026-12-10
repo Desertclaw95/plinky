@@ -340,6 +340,79 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 
 /* ===== 出遊（設計稿 設計稿/出遊花費/）===== */
 .st-trip{--st:var(--trip);--st-soft:var(--trip-soft)}
+/* ===== 首頁卡片右上角：小太陽走一天（設計稿 設計稿/首頁卡片/右上角動態.html）=====
+   跟現實一樣：太陽 6 點升、12 點正中、18 點落；接著月亮 18 點升、24 點正中、6 點落。
+   偏緊雲遮一半、超支灰雲下小雨；晚上回顧還沒做時月亮坐在左下角等；做完月亮閉眼睡覺。 */
+.sky{position:absolute;top:8px;right:10px;width:124px;height:75px;z-index:0;--sun:#F2B544;--sun-glow:rgba(242,181,68,.28);--arc:#E2D3B0;--arc-night:#B9C6E2;--cloud:#FFFFFF;--cloud-edge:#DCE3EE;--cloud-grey:#C9D1DD;--rain:#7FA2D6;--moon:#F6DFA0}
+:root[data-theme="dark"] .sky{--sun:#F6C453;--sun-glow:rgba(246,196,83,.22);--arc:#4A4230;--arc-night:#4A5A80;--cloud:#3A4558;--cloud-edge:#4B576B;--cloud-grey:#4A566C;--rain:#6F8FC4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sky{--sun:#F6C453;--sun-glow:rgba(246,196,83,.22);--arc:#4A4230;--arc-night:#4A5A80;--cloud:#3A4558;--cloud-edge:#4B576B;--cloud-grey:#4A566C;--rain:#6F8FC4}}
+.hero.has-sky>.herotop,.hero.has-sky>.big,.hero.has-sky>.quota{position:relative;z-index:1}
+.hero.has-sky .rvchip.done{width:30px;padding:0;justify-content:center}
+.hero.has-sky .rvchip.done .rvlbl{display:none}
+.sky.still *{transition:none!important}
+.sky svg{width:100%;height:100%;overflow:visible;display:block}
+.sky .tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sky .tap:focus{outline:none}
+.sky .arc{fill:none;stroke:var(--arc);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;transition:opacity .6s,stroke .6s}
+.sky .hz{stroke:var(--arc);stroke-width:2;stroke-linecap:round;transition:opacity .6s,stroke .6s}
+.sky[data-t="eve"] .arc,.sky[data-t="eve"] .hz,.sky[data-t="sleep"] .arc,.sky[data-t="sleep"] .hz{stroke:var(--arc-night)}
+.sky[data-t="wait"] .arc,.sky[data-t="wait"] .hz{opacity:0}
+.sky .pos{transition:transform 1.2s var(--ease),opacity .6s}
+.sky .sunw{transition:opacity .6s}
+.sky:not([data-t="day"]) .sunw{opacity:0}
+.sky .hop{transform-box:fill-box;transform-origin:center bottom}
+.sky .hop.go{animation:sky-hop .6s var(--ease)}
+.sky .glow{fill:var(--sun-glow);transform-box:fill-box;transform-origin:center;animation:sky-glow 4s ease-in-out infinite;transition:opacity .5s}
+.sky .rays{transform-box:fill-box;transform-origin:center;animation:sky-spin 24s linear infinite;transition:opacity .5s}
+.sky .rays line{stroke:var(--sun);stroke-width:2.6;stroke-linecap:round}
+.sky .core{fill:var(--sun)}
+.sky .sface{fill:#7A4A10;transition:opacity .4s}
+.sky .smouth{fill:none;stroke:#7A4A10;stroke-width:1.2;stroke-linecap:round;transition:opacity .4s}
+.sky .body{transition:transform .9s var(--ease),filter .6s}
+.st-tight .sky .body{transform:translate(-6px,-5px)}
+.st-tight .sky .rays{opacity:0}.st-tight .sky .glow{opacity:.35;animation:none}
+.st-over .sky .body{transform:translate(-4px,-5px);filter:saturate(.45) brightness(.97)}
+.st-over .sky .rays,.st-over .sky .glow{opacity:0;animation:none}
+.st-over .sky .sface,.st-over .sky .smouth{opacity:0}
+.sky .cloud{opacity:0;transform:translate(40px,8px);transition:opacity .5s,transform 1s var(--ease)}
+.st-tight .sky .cloud{opacity:1;transform:translate(12px,9px)}
+.st-over .sky .cloud{opacity:1;transform:translate(4px,7px)}
+.sky .cl{fill:var(--cloud);stroke:var(--cloud-edge);stroke-width:1.8;transition:fill .6s}
+.st-over .sky .cl{fill:var(--cloud-grey)}
+.sky .cface{fill:var(--muted)}
+.sky .cm{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;transition:opacity .4s}
+.sky .sad{opacity:0}.st-over .sky .sad{opacity:1}.st-over .sky .happy{opacity:0}
+.sky .ck{fill:#F4A3B6;opacity:.7}.st-over .sky .ck{opacity:0}
+.sky .drop{stroke:var(--rain);stroke-width:2;stroke-linecap:round;opacity:0}
+.st-over .sky .drop{animation:sky-drop 1.4s linear infinite}
+.sky .drop.d2{animation-delay:.45s}.sky .drop.d3{animation-delay:.9s}
+.sky .moonw{opacity:0}
+.sky:not([data-t="day"]) .moonw{opacity:1}
+.sky .moonf{fill:var(--moon)}
+.sky .mf{fill:none;stroke:#8A6A2A;stroke-width:1.4;stroke-linecap:round}
+.sky .me{fill:#8A6A2A}
+.sky .mck{fill:#F4A3B6;opacity:.75}
+.sky .zzz{opacity:0}.sky[data-t="sleep"] .zzz{opacity:1}.sky[data-t="sleep"] .awake{opacity:0}
+.sky[data-t="sleep"] .rock{transform-box:fill-box;transform-origin:50% 0;animation:sky-rock 4.5s ease-in-out infinite}
+.sky .z{font-size:9px;font-weight:700;fill:var(--arc-night);opacity:0}
+.sky[data-t="sleep"] .z{animation:sky-z 3.2s ease-in-out infinite}
+.sky[data-t="sleep"] .z.z2{animation-delay:1.6s}
+.sky .star{fill:var(--moon);opacity:0;transform-box:fill-box;transform-origin:center}
+.sky[data-t="eve"] .star,.sky[data-t="sleep"] .star,.sky[data-t="wait"] .star.lo{animation:sky-tw 3.6s ease-in-out infinite}
+.sky .star.k2{animation-delay:.9s}.sky .star.k3{animation-delay:1.8s}.sky .star.k4{animation-delay:2.7s}
+@keyframes sky-glow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25);opacity:.5}}
+@keyframes sky-spin{to{transform:rotate(360deg)}}
+@keyframes sky-hop{0%{transform:none}35%{transform:translateY(-7px) scale(1.08,.94)}70%{transform:translateY(1px) scale(.96,1.04)}100%{transform:none}}
+@keyframes sky-drop{0%{opacity:0;transform:translateY(-2px)}20%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@keyframes sky-rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes sky-z{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(7px,-10px)}}
+@keyframes sky-tw{0%,100%{opacity:.2;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:370px){.sky{transform:scale(.82);transform-origin:right top}}
+@media (prefers-reduced-motion: reduce){
+  .sky *{animation:none!important;transition:none!important}
+  .sky[data-t="eve"] .star,.sky[data-t="sleep"] .star,.sky[data-t="wait"] .star.lo,.sky[data-t="sleep"] .z{opacity:.8}
+  .st-over .sky .drop{opacity:1}
+}
 .hero.st-trip{border-color:var(--trip-line)}
 .hero.canflip,.hero.st-trip{z-index:1}
 /* 出遊中：卡片下面露出一小截「後面那張」，平常那面露出淡橘（出遊那張），出遊那面露出白色（今天那張） */
@@ -1705,7 +1778,8 @@ function todayHTML(){
       else if (k.daysLeft === 1) over = `今天是這個月最後一天，這個月超過 NT$ ${fmt(-k.left)}`;
       else over = `這個月已經超過 NT$ ${fmt(-k.monthLeft)}，接下來幾天盡量不花`;
     }
-    hero = `<div class="hero st-${k.st}${T ? ' canflip' : ''}">
+    hero = `<div class="hero st-${k.st}${T ? ' canflip' : ' has-sky'}">
+      ${T ? '' : skyHTML()}
       <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span>${T ? `<button type="button" class="tripflip" data-act="trip-flip" aria-label="出遊中：${esc(T.n)}，翻面看這趟花了多少">${ico('bag')}<span>${esc(T.n)}</span>${ico('chev')}</button>` : ''}${rvChipHTML()}</div>
       <div class="big">${big}</div>
       <div class="quota num">${quota}</div>
@@ -3130,6 +3204,7 @@ function render(opts = {}){
   views.today.classList.toggle('tripv', !!(S.tripSide && tripNow()) && !(S.rv && S.rvCard));
   views.today.classList.toggle('nightv', S.tab === 'today' && !!((S.rv && S.rvCard) || S.rvSide));
   if (S.tab === 'today' && S.rv && S.rvCard) rvStep(S.rv.step, false, false);
+  if (S.tab === 'today') skyTick();
   if (S.tab === 'today') { const k = calc(), ts = S.tripSide && tripNow(); if (k && !ts) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k && !ts ? k.st : 'ok', D.entries.filter(e => e.date === todayStr() && e.type === 'out').length);
     if (pigBoot && D.setupDone) { const nw = wearCheck(); if (nw) PIG.queue('unlock', nw[1]); } }
   if (opts.focus) { const el = $(opts.focus); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
@@ -3741,7 +3816,51 @@ function rvRefreshChip(){   // 只換入口，不重畫整個首頁（到了晚�
   const old = top.querySelector('.rvchip'); if (old) old.remove();
   top.insertAdjacentHTML('beforeend', rvChipHTML());
 }
-setInterval(() => { if (sheet.classList.contains('on') || S.rvCard) return; tripAskMaybe(); rvRefreshChip(); if (typeof rpGenerate === 'function' && rpGenerate() && !full.classList.contains('on')) { render(); if (S.tab === 'today' && rpUnseen()) PIG.say('週報告好了喔', 3000); } }, 30000);
+/* ---- 首頁卡片右上角：小太陽走一天（只在「今天還能花」那面、沒出遊時） ---- */
+const SKY_STAR = (x, y, r, c) => `<path class="star ${c}" d="M${x} ${y - r}l${r * .28} ${r * .72}l${r * .72} ${r * .28}l${-r * .72} ${r * .28}l${-r * .28} ${r * .72}l${-r * .28} ${-r * .72}l${-r * .72} ${-r * .28}l${r * .72} ${-r * .28}z"/>`;
+function skyHTML(){
+  const rays = [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+    return `<line x1="${(c * 15).toFixed(1)}" y1="${(s * 15).toFixed(1)}" x2="${(c * 12).toFixed(1)}" y2="${(s * 12).toFixed(1)}"/>`; }).join('');
+  return `<div class="sky" aria-hidden="true"><svg viewBox="0 0 140 84">
+    <defs><mask id="skycut"><rect x="-20" y="-20" width="40" height="40" fill="#fff"/><circle cx="7" cy="-6" r="9" fill="#000"/></mask></defs>
+    <path class="arc" d="M18 72A52 52 0 0 1 122 72"/><line class="hz" x1="10" y1="72" x2="18" y2="72"/><line class="hz" x1="122" y1="72" x2="130" y2="72"/>
+    ${SKY_STAR(22, 26, 4.8, 'k1')}${SKY_STAR(46, 6, 3.8, 'k3')}${SKY_STAR(90, 10, 3.8, 'k2')}${SKY_STAR(66, 44, 4.8, 'lo k4')}${SKY_STAR(104, 54, 3.8, 'lo k1')}${SKY_STAR(128, 72, 3.4, 'lo k3')}
+    <g class="sunw"><g class="pos sunpos"><g class="hop tap" data-act="sky-sun"><g class="body"><circle class="glow" r="17"/><g class="rays">${rays}</g><circle class="core" r="9"/>
+      <circle class="sface" cx="-3" cy="-1" r="1.3"/><circle class="sface" cx="3" cy="-1" r="1.3"/><path class="smouth" d="M-2.4 2.4q2.4 2 4.8 0"/></g>
+      <g class="cloud"><g transform="translate(-23 -14) scale(.8)"><path class="cl" d="M4 34h42a12 12 0 0 0 0-24a17 17 0 0 0-32-2a13 13 0 0 0-10 26z"/>
+        <circle class="cface" cx="20" cy="22" r="2"/><circle class="cface" cx="32" cy="22" r="2"/><ellipse class="ck" cx="15" cy="27" rx="3.2" ry="1.9"/><ellipse class="ck" cx="37" cy="27" rx="3.2" ry="1.9"/>
+        <path class="cm happy" d="M23 27q3 3 6 0"/><path class="cm sad" d="M23 29q3-3 6 0"/>
+        <line class="drop" x1="14" y1="38" x2="13" y2="43"/><line class="drop d2" x1="25" y1="38" x2="24" y2="43"/><line class="drop d3" x1="36" y1="38" x2="35" y2="43"/></g></g></g></g></g>
+    <g class="moonw"><g class="pos moonpos"><g class="hop tap" data-act="sky-moon"><g class="rock"><circle class="moonf" r="11" mask="url(#skycut)"/>
+      <g class="awake"><circle class="me" cx="-5" cy="0" r="1.5"/><circle class="me" cx="0" cy="3" r="1.5"/><path class="mf" d="M-5 5q2 2 4 .5"/></g>
+      <g class="zzz"><path class="mf" d="M-7 0q2 2 4 0"/><path class="mf" d="M-2 3q2 2 4 0"/></g><ellipse class="mck" cx="-6" cy="5" rx="2.2" ry="1.3"/></g>
+      <text class="z" x="8" y="2">z</text><text class="z z2" x="13" y="-4">z</text></g></g></g>
+  </svg></div>`;
+}
+function skyState(){   // day 白天｜eve 傍晚到回顧時間前｜wait 回顧還沒做｜sleep 回顧好了或過了半夜
+  const n = new Date(), m = n.getHours() * 60 + n.getMinutes(), rs = rvState();
+  return {m, t: m >= 360 && m < 1080 ? 'day' : rs === 'go' ? 'wait' : rs === 'done' || m < 360 ? 'sleep' : 'eve'};
+}
+function skyTick(){
+  const el = views.today && views.today.querySelector('.sky'); if (!el) return;
+  const {m, t} = skyState(), arc = (f, dy = 0) => { const a = Math.PI * (1 - Math.min(Math.max(f, 0), 1)); return `translate(${(70 + 52 * Math.cos(a)).toFixed(1)}px,${(72 - 52 * Math.sin(a) + dy).toFixed(1)}px)`; };
+  const first = !el.dataset.t; if (first) el.classList.add('still');   // 剛畫出來：直接放好，不要從角落飛過來
+  el.dataset.t = t;
+  const f = (m - 360) / 720, sun = el.querySelector('.sunpos'), c = f < .1 || f > .85 ? '#F08C4A' : f < .3 ? '#F6CF62' : 'var(--sun)';
+  sun.style.transform = arc(f, t === 'day' ? 0 : 18);
+  sun.querySelector('.core').style.fill = c; sun.querySelectorAll('.rays line').forEach(l => l.style.stroke = c);
+  el.querySelector('.moonpos').style.transform = t === 'wait' ? 'translate(26px,64px)' : arc(((m - 1080 + 1440) % 1440) / 720);
+  if (first) { void el.offsetWidth; requestAnimationFrame(() => el.classList.remove('still')); }
+}
+function skyTap(t, kind){
+  const g = t.closest('.hop'); g.classList.remove('go'); void g.getBBox(); g.classList.add('go');
+  const {m, t: st} = skyState(), h = Math.floor(m / 60), k = calc();
+  if (kind === 'sun') return PIG.say(!k ? '早安～' : k.st === 'over' ? '今天超支了…明天會放晴的' : k.st === 'tight' ? '有點陰陰的，省一點就會放晴'
+    : h < 10 ? '早安～今天也一起記帳吧' : h < 14 ? '中午了，吃飯記得記一筆喔' : h < 17 ? `下午了，今天還能花 ${fmt(k.left)} 喔` : '太陽要下山囉', 2600);
+  if (st === 'wait') return rvOpen();
+  PIG.say(st === 'eve' ? `月亮出來了，晚上 ${rvHour() - 12} 點來回顧喔` : m < 360 ? '這麼晚了，早點睡喔' : '晚安，明天見', 2600);
+}
+setInterval(() => { if (sheet.classList.contains('on') || S.rvCard) return; tripAskMaybe(); rvRefreshChip(); skyTick(); if (typeof rpGenerate === 'function' && rpGenerate() && !full.classList.contains('on')) { render(); if (S.tab === 'today' && rpUnseen()) PIG.say('週報告好了喔', 3000); } }, 30000);
 
 /* ---- 第三步：抽一筆來問 ----
    每隔 2～4 天抽 1 筆最近 3 天內的支出（一個月大約 8～10 筆）；只抽「想花才花」的分類和「要留意」的項目，
@@ -4808,6 +4927,8 @@ app.addEventListener('click', ev => {
   if (d.rvwhy) return rvAskPick('y', d.rvwhy, t);
   switch (d.act) {
     case 'rv-open': return rvOpen();
+    case 'sky-sun': return skyTap(t, 'sun');
+    case 'sky-moon': return skyTap(t, 'moon');
     case 'rv-flip': return rvFlip();
     case 'rv-full': return rvOpen();
     case 'rp-open': return rpOpen(d.rk);
