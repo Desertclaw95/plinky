@@ -1481,14 +1481,14 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 </head>
 <body>
 <script>/* 開場要先知道：深色還是淺色（設定裡手動選的主題）、這次播哪一種。要在開場畫出來之前決定，所以放這裡
-   設定「開場動畫」：day＝每天第一次完整版、其他短版（預設）／short＝都播短版／off＝關閉；上次打開不到 10 分鐘也不播（data-sp="none"） */
+   設定「開場動畫」：full＝每次都播完整版（預設，不受 10 分鐘限制）／day＝每天第一次完整版、其他短版／short＝都播短版／off＝關閉；day、short 上次打開不到 10 分鐘也不播（data-sp="none"） */
 (() => { const r = document.documentElement, n = new Date(), day = n.getFullYear() + '-' + (n.getMonth() + 1) + '-' + n.getDate();
   try { const d = JSON.parse(localStorage.getItem('coinlet.v1') || '{}'); if (d.theme && d.theme !== 'system') r.setAttribute('data-theme', d.theme); } catch (e) {}
   try {
-    const ls = localStorage, mode = ls.getItem('plinky.splashMode') || 'day', last = +ls.getItem('plinky.splashAt') || 0;
+    const ls = localStorage, mode = ls.getItem('plinky.splashMode') || 'full', last = +ls.getItem('plinky.splashAt') || 0;
     ls.setItem('plinky.splashAt', String(n.getTime()));
-    if (mode === 'off' || (n.getTime() - last >= 0 && n.getTime() - last < 600000)) r.dataset.sp = 'none';
-    else if (mode === 'short' || ls.getItem('plinky.splashDay') === day) r.dataset.sp = 'short';
+    if (mode === 'off' || (mode !== 'full' && n.getTime() - last >= 0 && n.getTime() - last < 600000)) r.dataset.sp = 'none';
+    else if (mode === 'short' || (mode === 'day' && ls.getItem('plinky.splashDay') === day)) r.dataset.sp = 'short';
     else ls.setItem('plinky.splashDay', day);
   } catch (e) {} })();
 </script>
@@ -1801,6 +1801,13 @@ function closeSheet(){
   const r = returnFocus; returnFocus = null; if (r && document.contains(r)) setTimeout(() => r.focus({preventScroll:true}), 0);
 }
 function openFull(title, body, closable = true, animate = true, right = ''){
+  // 設定頁點一下只重畫內容：保留捲動位置與焦點，不整頁重來
+  const kv = S.keepView;
+  if (kv && full.classList.contains('on')) {
+    S.keepView = null;
+    const v = full.querySelector('.view');
+    if (v) { v.innerHTML = body; v.scrollTop = kv.y; if (kv.sel) { const el = v.querySelector(kv.sel); if (el) el.focus({preventScroll:true}); } return; }
+  }
   full.innerHTML = `<div class="backbar">${closable ? `<button type="button" class="iconbtn" data-act="close-full" aria-label="返回">${ico('back')}</button>` : ''}<h2>${title}</h2>${right}</div><div class="view">${body}</div>`;
   full.classList.toggle('noanim', !animate);
   full.classList.add('on'); full.setAttribute('aria-hidden', 'false');
@@ -3028,30 +3035,35 @@ function settings(){
   const fm = monthlyFixedOut(), off = D.cats.filter(c => c.off);
   openFull('設定', `<div class="pad setpage">
     ${acctHTML()}
-    <div class="h3">錢</div>
+    <div class="h3">錢與預算</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="budget"><div>月預算</div><b>${D.budget == null ? '還沒設定' : 'NT$ ' + fmt(D.budget)}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="saveplan"><div>每月想存</div><b>${D.savePlan == null ? '還沒設定' : 'NT$ ' + fmt(D.savePlan)}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="fixed-page"><div>固定收支</div><b>${D.fixed.length ? `${D.fixed.length} 筆 · 每月 NT$ ${fmt(fm)}` : '還沒有'}</b>${chev()}</button>
     </div>
-    <div class="h3">鍵盤</div>
-    <div class="cardp"><p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p></div>
-    <div class="h3">分類與項目</div>
+    <div class="h3">分類與首頁</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="all-cats-set"><div>全部分類</div><b class="num">${activeCats().length}/${MAX_CATS}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="home-edit"><div>編輯首頁</div><b class="num">${homeCount()}/${MAX_HOME}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="items-page"><div>常用項目</div><b class="num">${D.items.length} 個</b>${chev()}</button>
       ${off.map(c => `<button type="button" class="setrow" data-restore="${c.id}"><div style="display:flex;align-items:center;gap:10px"><span class="cic" style="width:28px;height:28px;display:grid;place-content:center;--cc:var(--c-${c.c})">${ico(c.i)}</span><div>${esc(c.n)}<br><span>收起來了，以前的帳還在</span></div></div><b style="color:var(--primary-ink)">找回來</b></button>`).join('')}
     </div>
-    <div class="h3">其他</div>
+    <div class="h3">外觀與提醒</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="theme"><div>外觀</div><b>${{system:'跟著系統', light:'淺色', dark:'深色'}[D.theme]}</b></button>
       <button type="button" class="setrow" data-act="rv-hour"><div>晚上回顧<br><span>這個時間後，首頁卡片右上角出現回顧</span></div><b>晚上 ${rvHour() - 12} 點</b></button>
       <button type="button" class="setrow" data-act="sound" role="switch" aria-checked="${PIG.soundOn()}"><div>記帳音效<br><span>記一筆時小豬「咚」一聲</span></div><b>${PIG.soundOn() ? '開' : '關'}</b></button>
-      <button type="button" class="setrow" data-act="wardrobe"><div>小豬衣櫃<br><span>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件</span></div><b>${pigWear() ? wearName(pigWear()) : (D.pigGot || []).length ? '不戴' : '還沒解鎖'}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="shake" role="switch" aria-checked="${shakeOn()}"><div>搖一搖手機<br><span>在首頁搖手機，小豬會叮叮噹噹說存錢筒有多少</span></div><b>${shakeOn() ? '開' : '關'}</b></button>
-      <button type="button" class="setrow" data-act="splash"><div>開場動畫<br><span>打開 app 時銅板投進小豬（10 分鐘內再打開不播）</span></div><b>${{day:'每天一次完整版', short:'都播短版', off:'關閉'}[localStorage.getItem('plinky.splashMode') || 'day']}</b></button>
+    </div>
+    <div class="h3">小豬</div>
+    <div class="cardp">
+      <button type="button" class="setrow" data-act="wardrobe"><div>小豬衣櫃<br><span>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件</span></div><b>${pigWear() ? wearName(pigWear()) : (D.pigGot || []).length ? '不戴' : '還沒解鎖'}</b>${chev()}</button>
+      <button type="button" class="setrow" data-act="splash"><div>開場動畫<br><span>打開 app 時銅板投進小豬；除了「每次都播完整版」，10 分鐘內再打開不播</span></div><b>${{full:'每次都播完整版', day:'每天一次完整版', short:'都播短版', off:'關閉'}[localStorage.getItem('plinky.splashMode') || 'full']}</b></button>
       <button type="button" class="setrow" data-act="splashsnd"><div>開場音效<br><span>開場時叮叮咚咚（iPhone 通常不會出聲）</span></div><b>${localStorage.getItem('plinky.splashSound') === '1' ? '開' : '關'}</b></button>
+    </div>
+    <div class="h3">資料與說明</div>
+    <div class="cardp">
+      <div class="cardp"><p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p></div>
       <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算</div>${chev()}</button>
       <button type="button" class="setrow" data-act="export"><div>匯出 CSV</div>${chev()}</button>
       ${SY.uid ? '' : '<button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>'}
@@ -3080,7 +3092,11 @@ function itemsPage(){
 }
 function refreshSettings(){
   if (!full.classList.contains('on') || S.ob || S.homeEdit) return;
+  const v = full.querySelector('.view'), a = document.activeElement;
+  const at = a && full.contains(a) ? [...a.attributes].find(x => x.name.startsWith('data-')) : null;
+  S.keepView = {y: v ? v.scrollTop : 0, sel: at ? `[${at.name}="${CSS.escape(at.value)}"]` : null};
   if (S.sub === 'items') itemsPage(); else if (S.sub === 'fixed') fixedPage(); else settings();
+  S.keepView = null;
 }
 function budgetSheet(){
   const fm = monthlyFixedOut();
@@ -5708,7 +5724,7 @@ app.addEventListener('click', ev => {
     case 'items-page': return itemsPage();
     case 'fixed-page': return fixedPage();
     case 'sound': PIG.setSound(!PIG.soundOn()); if (PIG.soundOn()) PIG.playDong(); return refreshSettings();
-    case 'splash': localStorage.setItem('plinky.splashMode', {day:'short', short:'off', off:'day'}[localStorage.getItem('plinky.splashMode') || 'day']); return refreshSettings();
+    case 'splash': localStorage.setItem('plinky.splashMode', {full:'day', day:'short', short:'off', off:'full'}[localStorage.getItem('plinky.splashMode') || 'full']); return refreshSettings();
     case 'wardrobe': return wardrobeSheet();
     case 'wear': {
       const k = d.k; if (!(D.pigGot || []).includes(k)) return toast(`存錢筒存到 NT$ ${fmt((WEAR.find(w => w[0] === k) || [])[2] || 0)} 就會解鎖`);
