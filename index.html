@@ -102,6 +102,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .big{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.12;color:var(--st);font-variant-numeric:tabular-nums}
 .big small{font-size:17px;font-weight:600;margin-right:3px;letter-spacing:0}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--st-soft);color:var(--st);white-space:nowrap}
+.pillbtn{border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer;position:relative;min-height:26px;padding:3px 9px 3px 10px;display:inline-flex;align-items:center;gap:4px}
+.ihelp{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.qbtn{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:0 2px 0 0;margin:0;font:inherit;color:inherit;cursor:pointer;position:relative}
+.qbtn .ihelp{width:11px;height:11px;color:var(--hint)}
+.pillbtn:active,.qbtn:active{scale:.96}
+@media (hover:hover){
+  .pillbtn:hover{background:color-mix(in srgb,var(--st-soft) 80%,var(--text));box-shadow:0 0 0 2px color-mix(in srgb,var(--st) 22%,transparent)}
+  .qbtn:hover{color:var(--primary-ink);text-decoration:underline;text-underline-offset:3px}
+  .qbtn:hover .ihelp{color:var(--primary-ink)}
+}
+.pillbtn::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
 .sub{font-size:13px;color:var(--muted)}
 .bar{height:6px;border-radius:3px;background:var(--track);margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px;background:var(--st);transition:width .4s var(--ease)}
@@ -1444,6 +1455,28 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .listsum .t{flex:1;min-width:0}.listsum b{display:block;font-size:14.5px;color:var(--primary-ink)}.listsum .t span{font-size:12.5px;color:var(--muted)}
 .listsum>.ico{width:18px;height:18px;color:var(--hint)}
 @media (prefers-reduced-motion: reduce){.sttip{animation:none}}
+/* 可點元素的 hover：只在有滑鼠的裝置（手機不會卡在 hover 狀態） */
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.ghost):not(.danger):not(.quiet):not(:disabled):hover,.save:not(:disabled):hover,.listadd:hover,.caladd:hover,.rpbtn:hover,.owedone:hover{background:var(--primary-press)}
+  .btn.ghost:not(:disabled):hover{background:color-mix(in srgb,var(--surface-2) 80%,var(--text))}
+  .btn.danger:not(:disabled):hover{background:color-mix(in srgb,var(--surface-2) 80%,var(--bad))}
+  .btn.quiet:hover{color:var(--text)}
+  .linkbtn:hover,.textbtn:hover{background:var(--primary-soft);border-radius:10px}
+  .linkbtn:hover{text-decoration-thickness:2px}
+  .salline:hover{color:var(--primary-ink)}
+  .setrow:hover,.row:hover,.goal:hover,.oweline:hover,.sumrow:hover,.rprow:hover,.tgrow:hover,.today-toggle:hover,.tripyear:hover{background-color:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+  .slot:hover,.listsum:hover,.savesum:hover,.tripopt:hover,.pchip:hover,.ichip:hover,.otk:hover{background-color:var(--surface-2)}
+  .pchip:hover,.ichip:hover,.otk:hover,.tripopt:hover{border-color:color-mix(in srgb,var(--primary) 40%,var(--line))}
+  .ovmore:hover{background:color-mix(in srgb,var(--primary-soft) 80%,var(--primary))}
+  .minipig:hover{transform:scale(1.05)}
+  .ringwrap .center:hover:not(:active) .ring{transform:scale(1.02)}
+  .tile:hover{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+  .tile:hover .dot{transform:scale(1.05)}
+  .tripmini:hover,.tripback:hover{text-decoration-thickness:2px;opacity:.85}
+  .keys button:not(:disabled):hover{background:color-mix(in srgb,var(--surface-2) 80%,var(--text))}
+  .cfdot:hover{transform:scale(1.04)}
+  .eslot.filled:hover .dot{transform:scale(1.05)}
+}
 </style>
 </head>
 <body>
@@ -2070,7 +2103,7 @@ function todayHTML(){
     const big = k.left < 0 ? `<small>超支 NT$</small><span data-big>${fmt(-k.left)}</span>` : `<small>NT$</small><span data-big>${fmt(k.left)}</span>`;
     const pct = Math.max(0, Math.min(100, Math.round(k.today / Math.max(k.daily, 1) * 100)));
     // 今天額度那一行；這個月的錢已經花完就直接講
-    const quota = k.daily > 0 ? `今天額度 NT$ ${fmt(k.daily)} · 已花 ${fmt(k.today)}${k.spreadToday ? ` · 另有分攤 ${fmt(k.spreadToday)}` : ''}<span class="quotadef">額度＝這個月剩下的錢，平均分到剩下的每一天</span>` : '這個月可以花的錢已經用完了';
+    const quota = k.daily > 0 ? `<button type="button" class="qbtn" data-act="quota-help" aria-label="今天額度是什麼，點一下看說明">今天額度<svg class="ihelp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg></button> NT$ ${fmt(k.daily)} · 已花 ${fmt(k.today)}${k.spreadToday ? ` · 另有分攤 ${fmt(k.spreadToday)}` : ''}<span class="quotadef">額度＝這個月剩下的錢，平均分到剩下的每一天</span>` : '這個月可以花的錢已經用完了';
     // 超支時直接講明天起每天可以花多少；最後一天、整個月都花完各有說法
     let over = '';
     if (k.st === 'over') {
@@ -2080,7 +2113,7 @@ function todayHTML(){
     }
     hero = `<div class="hero st-${k.st}${T ? ' canflip' : ' has-sky'}">
       ${T ? '' : skyHTML()}
-      <div class="herotop"><span class="lbl">今天還能花</span><span class="pill">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}</span>${T ? `<button type="button" class="tripflip" data-act="trip-flip" aria-label="出遊中：${esc(T.n)}，翻面看這趟花了多少">${ico('bag')}<span>${esc(T.n)}</span>${ico('chev')}</button>` : ''}${rvChipHTML()}</div>
+      <div class="herotop"><span class="lbl">今天還能花</span><button type="button" class="pill pillbtn" data-act="st-help" aria-label="${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}，點一下看說明">${{ok:'充裕', tight:'偏緊', over:'超支'}[k.st]}<svg class="ihelp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg></button>${T ? `<button type="button" class="tripflip" data-act="trip-flip" aria-label="出遊中：${esc(T.n)}，翻面看這趟花了多少">${ico('bag')}<span>${esc(T.n)}</span>${ico('chev')}</button>` : ''}${rvChipHTML()}</div>
       <div class="big">${big}</div>
       <div class="quota num">${quota}</div>
       <div class="yard"><div class="bar" role="img" aria-label="今天的額度已用 ${pct}%"><i style="width:${pct}%"></i></div></div>
@@ -5476,6 +5509,9 @@ app.addEventListener('click', ev => {
     }
     case 'trip-start': return tripStartSheet();
     case 'trip-flip': if (Date.now() - heroSwipedAt < 450) return; return tripFlip();
+    case 'st-help': { const st = calc().st;   // 首頁狀態膠囊：點一下說明這個詞是什麼意思
+      return toast({ok:'充裕＝今天還能花的錢還很多，照平常花就好。', tight:'偏緊＝今天還能花的錢不多了，今天可以省一點。', over:'超支＝這個月已經超過預算，超出的錢之後會從存錢筒或下個月扣。'}[st], null, '', 5000); }
+    case 'quota-help': return toast('額度＝這個月還能花的錢 ÷ 從今天到月底的天數（含今天）。今天花少一點，剩下的錢就多一點，之後每天的額度也會跟著變高。', null, '', 6000);
     case 'hero-page': if ((d.side === 'trip') !== !!S.tripSide) tripFlip(); return;
     case 'trip-page': return tripPage(d.tid || (tripNow() || {}).id);
     case 'trip-end': return tripEndSheet();
