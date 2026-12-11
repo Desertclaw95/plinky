@@ -329,7 +329,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .lfnums input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
 .lfend{display:flex;justify-content:flex-end}
 .listadd{flex:none;height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
-.kbdnote{padding:14px 16px;margin:0}
+.setrow .setval{white-space:nowrap;flex:none;font-weight:600;color:var(--ink-soft)}
+.kbdnote{padding:0 2px;margin:0 0 10px}
 .kbdnote kbd{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px;margin:0 1px}
 .iconbtn.topset{width:auto;height:44px;padding:0 14px 0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
 .listadd .ico{width:20px;height:20px;stroke-width:2.4}
@@ -3058,12 +3059,12 @@ function settings(){
     <div class="h3">小豬</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="wardrobe"><div>小豬衣櫃<br><span>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件</span></div><b>${pigWear() ? wearName(pigWear()) : (D.pigGot || []).length ? '不戴' : '還沒解鎖'}</b>${chev()}</button>
-      <button type="button" class="setrow" data-act="splash"><div>開場動畫<br><span>打開 app 時銅板投進小豬；除了「每次都播完整版」，10 分鐘內再打開不播</span></div><b>${{full:'每次都播完整版', day:'每天一次完整版', short:'都播短版', off:'關閉'}[localStorage.getItem('plinky.splashMode') || 'full']}</b></button>
+      <button type="button" class="setrow" data-act="splash"><div>開場動畫<br><span>打開 app 時銅板投進小豬</span></div><b class="setval">${{full:'每次完整', day:'每天一次', short:'短版', off:'關閉'}[localStorage.getItem('plinky.splashMode') || 'full']}</b></button>
       <button type="button" class="setrow" data-act="splashsnd"><div>開場音效<br><span>開場時叮叮咚咚（iPhone 通常不會出聲）</span></div><b>${localStorage.getItem('plinky.splashSound') === '1' ? '開' : '關'}</b></button>
     </div>
     <div class="h3">資料與說明</div>
+    <p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p>
     <div class="cardp">
-      <div class="cardp"><p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p></div>
       <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算</div>${chev()}</button>
       <button type="button" class="setrow" data-act="export"><div>匯出 CSV</div>${chev()}</button>
       ${SY.uid ? '' : '<button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>'}
