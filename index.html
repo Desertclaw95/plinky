@@ -22,7 +22,7 @@
 /* ===== 色彩（照 DESIGN.md；深色只換色值）===== */
 :root{
   --page:#EEF2F7; --bg:#F5F7FB; --surface:#FFFFFF; --surface-2:#EDF1F7; --text:#0F172A; --muted:#556173; --line:#E2E8F0; --track:#E6EBF2;
-  --primary:#2F5FD0; --primary-press:#2550B8; --on-primary:#FFFFFF; --primary-soft:#E7EEFC; --primary-ink:#2449A8;
+  --primary:#A94E6E; --primary-press:#8E3F5C; --on-primary:#FFFFFF; --primary-soft:#F8E8EE; --primary-ink:#8E3A5A;
   --ok:#047857; --ok-soft:#D7F5E7; --warn:#B45309; --warn-soft:#FDF0D2; --bad:#C2261D; --bad-soft:#FDE3E1;
   --amber:#B45309; --amber-soft:#FDF0D2; --amber-ink:#7A4210;
   /* 出遊：橘色（只用在出遊相關的地方）；淡色、邊線、背景都從 --trip 混出來，深色模式只要換 --trip */
@@ -39,20 +39,20 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
-  --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
+  --primary:#E4A0B8; --primary-press:#EDB3C7; --on-primary:#2A0F1C; --primary-soft:#3A2430; --primary-ink:#F2BCCD;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B; --trip-ink:#F0A46B;
-  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
+  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#A94E6E; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#6AAE80; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
   --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --page:#0B1018; --bg:#0F1520; --surface:#18202D; --surface-2:#222B3A; --text:#E8EDF5; --muted:#9AA6B8; --line:#273142; --track:#2A3445;
-  --primary:#7EA2F5; --primary-press:#93B2F7; --on-primary:#0B1530; --primary-soft:#1E2B47; --primary-ink:#A9C1FA;
+  --primary:#E4A0B8; --primary-press:#EDB3C7; --on-primary:#2A0F1C; --primary-soft:#3A2430; --primary-ink:#F2BCCD;
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B; --trip-ink:#F0A46B;
-  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
+  --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#A94E6E; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
   --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#6AAE80; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
   --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .linkbtn{border:0;background:none;padding:8px 2px;color:var(--primary-ink);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 
 /* ===== 今天 ===== */
-.hero{position:relative;margin:4px 14px 10px;padding:14px 16px 14px;display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:28px}
+.hero{position:relative;margin:4px 14px 10px;padding:14px 16px 14px;display:grid;gap:3px;background:var(--surface);border:1px solid color-mix(in srgb,var(--c-pink) 30%,var(--line));border-radius:28px}
 .herotop{display:flex;align-items:center;gap:8px}
 .lbl{font-size:13px;color:var(--muted)}
 .quota{font-size:13.5px;color:var(--text)}
@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .big{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.12;color:var(--st);font-variant-numeric:tabular-nums}
 .big small{font-size:17px;font-weight:600;margin-right:3px;letter-spacing:0}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--st-soft);color:var(--st);white-space:nowrap}
-.sub{font-size:12.5px;color:var(--muted)}
+.sub{font-size:13px;color:var(--muted)}
 .bar{height:6px;border-radius:3px;background:var(--track);margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px;background:var(--st);transition:width .4s var(--ease)}
 .recover{font-size:13px;color:var(--bad);margin-top:6px}
@@ -125,7 +125,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .ringwrap .center{cursor:pointer;border-radius:50%}
 .ringwrap .center:active .ring{transform:rotate(-90deg) scale(.97)}
 .hintrow{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 18px 4px}
-.hintrow .linkbtn{font-size:12.5px}
+.hintrow .linkbtn{font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--surface-2);text-decoration:none;color:var(--text)}
+.ringkey{margin:0 0 2px;text-align:center;font-size:12px;line-height:1.4;color:var(--hint)}
 .ringwrap{padding:2px 12px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-items:center;justify-items:center}
 .ringwrap .center{grid-column:2;grid-row:2;position:relative;width:136px;height:136px}
 .ring{width:136px;height:136px;transform:rotate(-90deg)}
@@ -823,10 +824,10 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .ovmore{min-height:48px;border:0;border-radius:16px;background:var(--primary-soft);color:var(--primary-ink);font-size:15px}
 
 /* 小豬：住在首頁卡片進度條上的院子 */
-.yard{position:relative;height:46px;margin-top:-2px}
+.yard{position:relative;height:56px;margin-top:-2px}
 .yard .bar{position:absolute;left:0;right:0;bottom:0;margin:0}
 .yard.noline{height:50px}
-.pig{position:absolute;left:0;bottom:1px;width:44px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;z-index:1}
+.pig{position:absolute;left:0;bottom:1px;width:54px;height:54px;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;z-index:1}
 .pig:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:12px}
 .pig svg{width:100%;height:100%;overflow:visible;display:block}
 .pg-bub{position:absolute;left:50%;top:-12px;font:700 18px var(--font);color:#D2557A;pointer-events:none;white-space:nowrap}
@@ -967,6 +968,9 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 存錢分頁 */
 .savepage{padding-top:8px}
+.saveempty{margin:0 0 12px;padding:18px 16px;border-radius:18px;background:var(--surface);border:1px dashed color-mix(in srgb,var(--c-pink) 45%,var(--line));display:grid;gap:8px;justify-items:start}
+.saveempty-t{margin:0;font-size:16px;font-weight:600;color:var(--text)}
+.saveempty .note-p{margin:0}
 .savesum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;text-align:left;box-shadow:0 1px 2px rgba(20,30,50,.05)}
 .savesum .num{font-weight:700}
 .savesum-go{color:var(--primary-ink);font-weight:600;white-space:nowrap}
@@ -1115,11 +1119,11 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .sp-word{text-align:center;margin-top:8px;font-family:var(--font)}
 .sp-zh{font-size:clamp(30px,9vw,40px);letter-spacing:4px;color:#9A475E;display:flex;justify-content:center}
 .sp-zh span{display:inline-block}
-.sp-en{font-size:14px;letter-spacing:3px;color:#2F5FD0;margin-top:2px}
+.sp-en{font-size:14px;letter-spacing:3px;color:#A94E6E;margin-top:2px}
 .sp-pig{transform-origin:50% 100%}
 .sp-coin,.sp-eye,.sp-sh{transform-origin:50% 50%}
 .sp-ear{transform-origin:20% 100%}
-.sp-dong{transform-origin:50% 60%;font-family:var(--font);font-size:60px;fill:#2F5FD0;opacity:0}
+.sp-dong{transform-origin:50% 60%;font-family:var(--font);font-size:60px;fill:#A94E6E;opacity:0}
 .sp-spk{transform-origin:50% 50%;opacity:0}
 /* 深色模式：深色底，名字換淺一點的粉紅和藍；小豬維持粉紅 */
 :root[data-theme="dark"] .spbg{background:#141C2B}:root[data-theme="dark"] .sp-sh{fill:#26324A}:root[data-theme="dark"] .sp-zh{color:#F2A5B8}:root[data-theme="dark"] .sp-en{color:#8FB0FF}:root[data-theme="dark"] .sp-dong{fill:#8FB0FF}
@@ -1185,7 +1189,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 /* ===== 晚上回顧（設計稿/晚上回顧/）===== */
 .rvchip{margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px 0 9px;border:0;border-radius:999px;font-size:12.5px;white-space:nowrap;font-family:inherit}
 .rvchip svg{width:14px;height:14px;flex:none}
-.rvchip.go{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 8px rgba(47,95,208,.28)}
+.rvchip.go{background:var(--primary);color:var(--on-primary);box-shadow:0 2px 8px rgba(169,78,110,.28)}
 .rvchip.go::after{content:"";position:absolute;right:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:#F2B544;border:2px solid var(--surface)}
 .rvchip.done{background:var(--surface-2);color:var(--ink-soft)}
 .rvchip.done .rvmc{width:16px;height:16px}
@@ -1202,7 +1206,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .rvchip{transition:scale .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease);-webkit-tap-highlight-color:transparent}
 .rvchip svg{transition:rotate .3s var(--ease)}
 .rvchip:active{scale:.94}
-.rvchip.go:active{box-shadow:0 1px 3px rgba(47,95,208,.2)}
+.rvchip.go:active{box-shadow:0 1px 3px rgba(169,78,110,.2)}
 .rvchip.go:active svg{rotate:-24deg}
 .rvchip.done:active{scale:.86}
 .rvchip.done:active svg{rotate:16deg}
@@ -1470,7 +1474,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
       <rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/>
     </g>
     <g transform="translate(246 168)"><path class="sp-spk" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#F2B544"/></g>
-    <g transform="translate(246 168)"><path class="sp-spk sp-s2" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#2F5FD0"/></g>
+    <g transform="translate(246 168)"><path class="sp-spk sp-s2" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#A94E6E"/></g>
     <g transform="translate(246 168)"><path class="sp-spk sp-s3" d="M0 -20 Q0 0 20 0 Q0 0 0 20 Q0 0 -20 0 Q0 0 0 -20Z" fill="#F2B544"/></g>
     <text class="sp-dong" x="425" y="150" text-anchor="middle">咚</text>
   </svg></div>
@@ -2088,7 +2092,7 @@ function todayHTML(){
   const cats = D.home.map((id, i) => { const [cx, cy] = POS[i];
     if (!id) return `<button type="button" class="rcat empty" data-slot="${i}" style="grid-column:${cx};grid-row:${cy}" aria-label="空的格子，放一個分類"><span class="dot">${ico('plus')}</span>放分類</button>`;
     const c = catOf(id), a = fmt(R.tot[id] || 0), f = R.fx[id] || 0;
-    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="${esc(c.n)} ${TS ? '這趟 ' : ''}${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}，記一筆">${dotHTML(c)}${esc(c.n)}<span class="amtsm${TS && !R.tot[id] ? ' z' : ''}">${a}${f ? '<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
+    return `<button type="button" class="rcat" data-pick="${id}" style="grid-column:${cx};grid-row:${cy}" aria-label="${esc(c.n)} ${TS ? '這趟 ' : ''}${a} 元${f ? `，其中固定 ${fmt(f)} 元` : ''}，記一筆">${dotHTML(c)}${esc(c.n)}<span class="amtsm${TS && !R.tot[id] ? ' z' : ''}">NT$ ${a}${f ?'<span class="fxtag">固定</span>' : ''}</span></button>`; }).join('');
   const todays = D.entries.filter(e => e.date === t).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
@@ -2097,10 +2101,11 @@ function todayHTML(){
   ${hero}
   ${T && !(S.rv && S.rvCard) && !S.rvSide ? `<div class="heroback${TS ? ' day' : ''}" aria-hidden="true"></div><div class="herodots" role="group" aria-label="首頁卡片有兩面，左右滑或點這裡切換"><button type="button" data-act="hero-page" data-side="day" aria-label="看今天還能花多少" aria-pressed="${!TS}"><i></i></button><button type="button" data-act="hero-page" data-side="trip" aria-label="看「${esc(T.n)}」這趟花了多少" aria-pressed="${!!TS}"><i></i></button><span class="dothint">左右滑或點圓點切換</span></div>` : ''}
   ${TS ? `<div class="hintrow trip">點分類記一筆，會算進「${esc(T.n)}」 · <button type="button" class="linkbtn trip" data-act="all-cats">全部分類</button></div>`
-    : `<div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button>${T ? '' : ' · <button type="button" class="linkbtn trip" data-act="trip-start">出遊</button>'}${OWN ? ` · <button type="button" class="linkbtn" data-act="owe-list" aria-label="欠款，${OWN} 個人還沒結清">欠款<span class="owen">${OWN}</span></button>` : ''}</div>`}
+    : `<div class="hintrow">點分類記一筆<button type="button" class="linkbtn" data-act="all-cats">全部分類</button><button type="button" class="linkbtn" data-act="add-income">記收入</button>${T ? '' : '<button type="button" class="linkbtn trip" data-act="trip-start">出遊</button>'}${OWN ? `<button type="button" class="linkbtn" data-act="owe-list" aria-label="欠款，${OWN} 個人還沒結清">欠款<span class="owen">${OWN}</span></button>` : ''}</div>`}
   <div class="ringwrap">${cats}${TS
     ? `<div class="center" data-act="trip-page" data-tid="${T.id}" role="button" tabindex="0" aria-label="${esc(T.n)}這趟支出 ${fmt(R.total)}，看這趟的每一筆">${R.svg}<div class="ringtxt"><span>這趟支出</span><b>${fmt(R.total)}</b><span>${TST.days} 天 · ${TST.n} 筆</span></div></div>`
     : `<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)}${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div>`}</div>
+  <p class="ringkey">${TS ? '圓環的顏色對應這趟的分類' : '圓環的顏色對應上面的分類'}</p>
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
@@ -3250,10 +3255,11 @@ function saveHTML(){
   // 第一次打開（還沒有任何紀錄、目標，也還沒設每月想存）：只露出一行摘要，點開才看完整的存錢筒、目標、紀錄
   const fresh = !pot.length && !goalRows().length && D.savePlan == null;
   const summary = `<button type="button" class="savesum" data-act="save-toggle" aria-expanded="${S.saveOpen ? 'true' : 'false'}"><span>存錢筒 <b class="num">NT$ ${fmt(bal)}</b> · 目標 ${goalRows().length} 個 · 紀錄 ${pot.length} 筆</span><span class="savesum-go" aria-hidden="true">${S.saveOpen ? '收起 ‹' : '展開 ›'}</span></button>`;
+  const emptyCard = `<div class="saveempty"><p class="saveempty-t">存錢筒還是空的</p><p class="note-p">每個月結算時，沒花完的預算和「每月想存」的錢會放進來。先設好每月想存，小豬就開始幫你存。</p><button type="button" class="btn" data-act="saveplan">設定每月想存</button></div>`;
   const full = !fresh || !!S.saveOpen;
   return `<div class="pad savepage">
     ${ask}
-    ${fresh ? summary : ''}
+    ${fresh ? summary + (S.saveOpen ? '' : emptyCard) : ''}
     ${full ? `<div class="hero2"><div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
       ${split}
       <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
