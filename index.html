@@ -32,9 +32,9 @@
   --font:"Huninn",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   /* 分類色：12 種讓使用者挑，都是低彩度的顏色（色相避開綠／琥珀／紅，那三色留給充裕、偏緊、超支）；salary 只給收入用，rest 是圓環上「沒放首頁的分類」 */
-  --c-blue:#5B7DB1; --c-cyan:#3F8FA6; --c-teal:#4E8C8A; --c-denim:#7A8FB8; --c-navy:#3E5A88; --c-slate:#6B7A8F;
+  --c-blue:#5B7DB1; --c-cyan:#3F8FA6; --c-teal:#3E8A5C; --c-denim:#7A8FB8; --c-navy:#3E5A88; --c-slate:#6B7A8F;
   --c-pink:#B76E86; --c-magenta:#8E6A9E; --c-brown:#A0785A; --c-cocoa:#7D6352; --c-olive:#7A8450; --c-stone:#8C857E;
-  --c-salary:#475569; --c-rest:#CBD5E1; --on-cat:#FFFFFF; --tint:16%; --tintf:34%; --hint:#97A3B6; --ink-soft:#3B4759;
+  --c-salary:#475569; --c-rest:#CBD5E1; --on-cat:#FFFFFF; --tint:16%; --tintf:34%; --hint:#66728A; --ink-soft:#3B4759;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -43,7 +43,7 @@
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B; --trip-ink:#F0A46B;
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
-  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
+  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#6AAE80; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
   --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
   color-scheme:dark}}
@@ -53,7 +53,7 @@
   --ok:#34D399; --ok-soft:#0F3A2E; --warn:#FBBF24; --warn-soft:#3B2A0A; --bad:#F87171; --bad-soft:#3F1A1A;
   --amber:#FBBF24; --amber-soft:#3B2A0A; --amber-ink:#EBCB8B; --trip:#F0A46B; --trip-ink:#F0A46B;
   --toast-bg:#E8EDF5; --toast-fg:#0F1520; --toast-link:#2F5FD0; --scrim:rgba(0,0,0,.55); --sheet-shadow:0 -8px 30px rgba(0,0,0,.45);
-  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#5E9E9B; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
+  --c-blue:#6E8FC4; --c-cyan:#4FA0B6; --c-teal:#6AAE80; --c-denim:#8CA0C6; --c-navy:#5873A3; --c-slate:#7D8BA0;
   --c-pink:#C4819A; --c-magenta:#A07FB0; --c-brown:#B38B6C; --c-cocoa:#957A66; --c-olive:#8E9863; --c-stone:#9C958E;
   --c-salary:#7D8BA0; --c-rest:#3A4557; --on-cat:#0F1520; --tint:24%; --tintf:40%; --hint:#5E6A7D; --ink-soft:#C9D2DF;
   color-scheme:dark}
@@ -168,6 +168,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .tile[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
 .full .tile[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--primary)}
 .center-note{margin:0;font-size:12.5px;color:var(--muted);text-align:center}
+/* 比較長的說明：靠左、行距鬆一點、避免一行只剩半個詞；「」裡的名稱不斷行 */
+.note-block{margin:0;font-size:13px;line-height:1.75;color:var(--muted);text-align:left;text-wrap:balance;overflow-wrap:anywhere}
+.note-block .q,.note-p .q{white-space:nowrap}
+.note-block .blk{display:block;text-wrap:balance}
+/* 無障礙：觸控範圍至少 44px（不改變畫面大小，只擴大可點區域） */
+.linkbtn,.tripmini,.tripflip,.rvchip,#toast-act,[data-act="hero-page"]{position:relative}
+.linkbtn::before,.tripmini::before,.tripflip::before,.rvchip::before,#toast-act::before,[data-act="hero-page"]::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+/* 首頁切換的文字按鈕（出遊、晚上回顧）：滑鼠移上去、按下去都有回饋，按下後照樣翻面 */
+.tripflip{transition:scale .15s cubic-bezier(.16,1,.3,1),box-shadow .2s,background-color .2s}
+.tripflip:hover,.rvchip:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.tripflip:active,.rvchip:active{scale:.96}
+.acts2 .btn,.slot .acts2 .btn{min-height:44px}
+#toast-act{min-width:44px;min-height:44px}
 .eboard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 4px}
 .eboard .ringwrap{padding:0}
 .ecenter{grid-column:2;grid-row:2;display:grid;place-content:center;text-align:center;width:120px;height:120px;border-radius:50%;border:12px solid var(--track)}
@@ -294,7 +307,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .edtripline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted);min-height:40px}
 .listtools .search{flex:1;min-width:0}
 .listtools .search,.triptools .search{flex:1 1 0;min-width:0}   /* 搜尋框在手機上會撐寬，把「＋」擠出螢幕；讓它縮 */
-.listadd{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-content:center}
+/* 明細的更多篩選面板（在捲動區，不占固定的上方列） */
+.lfbtn[aria-expanded="true"]{background:var(--primary-soft);color:var(--primary-ink)}
+.lfpanel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:12px;margin:0 0 10px}
+.lfrow{display:grid;gap:6px}
+.lfrow>span{font-size:12.5px;color:var(--muted);font-weight:600}
+.lfpanel .chips{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.lfnums{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.lfnums input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
+.lfend{display:flex;justify-content:flex-end}
+.listadd{flex:none;height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.kbdnote{padding:14px 16px;margin:0}
+.kbdnote kbd{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px;margin:0 1px}
+.iconbtn.topset{width:auto;height:44px;padding:0 14px 0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
 .listadd .ico{width:20px;height:20px;stroke-width:2.4}
 .caladd{flex:none;align-self:center;display:inline-flex;align-items:center;gap:3px;min-height:34px;padding:0 13px 0 10px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font:inherit;font-size:13px;font-weight:600}
 .caladd .ico{width:15px;height:15px}
@@ -388,6 +413,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted)}
 .search input{flex:1;min-width:0;width:100%;border:0;background:none;font-size:16px;color:var(--text);min-height:42px}
 .search input:focus{outline:none}
+.search:focus-within{outline:2px solid var(--primary);outline-offset:2px;border-radius:14px}
 .search input::placeholder{color:var(--muted);font-style:italic}
 .summary{display:flex;gap:16px;font-size:13px;color:var(--muted);padding:2px 0 4px}
 .summary b{color:var(--text);font-variant-numeric:tabular-nums}
@@ -411,6 +437,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .sky svg{width:100%;height:100%;overflow:visible;display:block}
 .sky .tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sky .tap:focus{outline:none}
+.sky .tap:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .sky .arc{fill:none;stroke:var(--arc);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;transition:opacity .6s,stroke .6s}
 .sky .hz{stroke:var(--arc);stroke-width:2;stroke-linecap:round;transition:opacity .6s,stroke .6s}
 .sky[data-t="eve"] .arc,.sky[data-t="eve"] .hz,.sky[data-t="sleep"] .arc,.sky[data-t="sleep"] .hz{stroke:var(--arc-night)}
@@ -534,6 +561,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .herodots button{display:grid;place-items:center;width:36px;height:30px;border:0;background:none;padding:0}
 .herodots i{display:block;width:7px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--muted) 45%,var(--bg));transition:width .3s var(--ease),background .3s}
 .herodots [aria-pressed="true"] i{width:16px;background:var(--ink-soft)}
+.herodots .dothint{align-self:center;margin-left:4px;font-size:11.5px;line-height:1.4;color:var(--hint);white-space:nowrap}
 .hero.canflip,.hero.st-trip{touch-action:pan-y}
 .tripend{margin-left:auto;min-height:32px;padding:0 13px;border:0;border-radius:999px;background:var(--trip);color:var(--surface);font-size:12.5px;font-weight:600;white-space:nowrap}
 .bar.road{background:repeating-linear-gradient(90deg,var(--trip-line) 0 12px,transparent 12px 20px)}
@@ -640,7 +668,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 
 /* ===== 分頁列 ===== */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 0 max(10px,env(safe-area-inset-bottom,0px))}
-.tabs button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--muted);border:0;background:none;min-height:48px}
+.tabs button{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--muted);border:0;background:none;min-height:48px}
 .tabs button[aria-current="page"]{color:var(--primary-ink);font-weight:600}
 .tabs button[aria-current="page"] .ico{color:var(--primary)}
 
@@ -677,7 +705,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border:0;border-bottom:1px solid var(--line);font-size:15px;width:100%;background:none;text-align:left;color:var(--text);min-height:52px}
 .setrow span{color:var(--muted);font-size:13px}
 .setrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.note-p{margin:0;font-size:13px;color:var(--muted)}
+.note-p{margin:0;font-size:13px;color:var(--muted);line-height:1.65;text-wrap:balance}
 /* 設定：每組一張白卡片，一行一個設定 */
 .setpage{gap:8px;padding-top:4px}
 .setpage .h3{margin:12px 0 0 4px}
@@ -939,6 +967,10 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 存錢分頁 */
 .savepage{padding-top:8px}
+.savesum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;text-align:left;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.savesum .num{font-weight:700}
+.savesum-go{color:var(--primary-ink);font-weight:600;white-space:nowrap}
+.quotadef{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--hint)}
 .potbox{padding:8px 0 16px;border-bottom:1px solid var(--line)}
 .potbig{font:800 40px/1.1 var(--font);font-variant-numeric:tabular-nums;color:var(--text);margin:4px 0 8px}
 .potbig small{font-size:17px;font-weight:600;color:var(--muted);margin-right:4px}
@@ -985,7 +1017,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 /* 存錢頁主卡片：上半存錢筒＋小豬，下半每月想存（拉銅板調整） */
 .hero2{background:var(--surface);border-radius:28px;padding:16px 16px 14px;margin:4px 0 18px}
 .hero2 .potbox{border:0;padding:2px 0 12px;min-height:104px}
-.hero2 .potbox .note-p{max-width:62%;font-size:12px;margin:0}
+.hero2 .potbox .note-p{max-width:calc(100% - 100px);font-size:13px;line-height:1.7;margin:4px 0 0;color:var(--ink-soft)}
 .hero2 .potbox .btn{margin-top:10px;min-height:40px;padding:0 14px;font-size:13.5px}
 .hero2 .potsplit,.hero2 .potlegend{max-width:62%}
 .plan3{border-top:1px dashed var(--line);padding-top:12px}
@@ -1081,7 +1113,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 #splash svg *{transform-box:fill-box}
 #splash *{animation-duration:var(--T);animation-fill-mode:both;animation-timing-function:ease-out}
 .sp-word{text-align:center;margin-top:8px;font-family:var(--font)}
-.sp-zh{font-size:clamp(30px,9vw,40px);letter-spacing:4px;color:#B85A72;display:flex;justify-content:center}
+.sp-zh{font-size:clamp(30px,9vw,40px);letter-spacing:4px;color:#9A475E;display:flex;justify-content:center}
 .sp-zh span{display:inline-block}
 .sp-en{font-size:14px;letter-spacing:3px;color:#2F5FD0;margin-top:2px}
 .sp-pig{transform-origin:50% 100%}
@@ -1158,7 +1190,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .rvchip.done{background:var(--surface-2);color:var(--ink-soft)}
 .rvchip.done .rvmc{width:16px;height:16px}
 .herotop:has(.rvchip) .tripflip{max-width:34%}
-.rvchip.pop{animation:rv-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.rvchip.pop{animation:rv-pop .28s var(--ease) both}
 .rvchip.pop .rv-moon{animation:rv-moon .7s .35s ease-in-out}
 .rvchip.pop::after{animation:rv-blink .5s .5s 2}
 .rvchip.draw .rvck{stroke-dasharray:24;animation:rv-draw .45s .15s ease-out both}
@@ -1167,8 +1199,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 @keyframes rv-blink{50%{opacity:.15}}
 /* 卡片上回顧按鈕按下去的回饋，每顆不一樣（用 scale／rotate 屬性，不跟出現動畫的 transform 打架）：
    晚上回顧＝縮一下、影子變淺、月亮歪頭；回顧好了＝縮多一點、月亮點頭；翻回來＝縮一下、箭頭往回轉；再看一次回顧＝字變淡、往下沉一點 */
-.rvchip{transition:scale .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
-.rvchip svg{transition:rotate .35s cubic-bezier(.34,1.56,.64,1)}
+.rvchip{transition:scale .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.rvchip svg{transition:rotate .3s var(--ease)}
 .rvchip:active{scale:.94}
 .rvchip.go:active{box-shadow:0 1px 3px rgba(47,95,208,.2)}
 .rvchip.go:active svg{rotate:-24deg}
@@ -1250,7 +1282,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--am-ink:#F3C57E;--say-bg:#3A2530;--say-ink:#FFD9E3}}
 .tabs{grid-template-columns:repeat(4,1fr)}
 .tabs button{position:relative}
-.tabs button.has-new::after{content:"";position:absolute;top:3px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#F2B544;border:2px solid var(--surface);animation:rp-dot 2.6s ease-in-out infinite}
+.tabs button.has-new::after{content:"";position:absolute;top:3px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:#F2B544;border:2px solid var(--surface)}
 @keyframes rp-dot{0%,72%,100%{transform:scale(1)}82%{transform:scale(1.4)}}
 .slot.am{background:var(--warn-soft);border-color:transparent}
 .slot.am .badge{background:var(--warn);color:#fff}
@@ -1278,14 +1310,14 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
 .rpic.gray{background:var(--surface-2);color:var(--text)}
 .rpic .ico{width:19px;height:19px}
 .rprow .t{flex:1;min-width:0}.rprow .t b{display:block;font-size:15px;font-weight:600}.rprow .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rprow .new{width:8px;height:8px;border-radius:50%;background:#F2B544;flex:none;animation:rp-dot 2.6s ease-in-out infinite}
+.rprow .new{width:8px;height:8px;border-radius:50%;background:#F2B544;flex:none}
 .rprow>.ico{width:18px;height:18px;color:var(--hint);flex:none}
 .rpres{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);white-space:nowrap;flex:none}
 .rpres.y{background:var(--text);color:var(--surface)}
 .rpempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 30px 10px;color:var(--muted);font-size:14px;line-height:1.6}
 .rpempty svg{width:92px;height:92px}
 .rpempty b{color:var(--text);font-size:16px}
-.rpnote{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.rpnote{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0;text-wrap:balance}
 .rpfoot{margin:14px 22px 20px;text-align:center;font-size:12.5px;color:var(--muted)}
 .rpfoot>span,.rpempty .ln>span{display:inline-block}
 .rpempty .ln{display:block;text-wrap:balance}
@@ -1709,7 +1741,7 @@ function tripNth(t){   // 同名的出遊：「台南 · 第 2 次」
 
 /* ===== 畫面狀態（不存檔）===== */
 const N0 = new Date();
-const S = {tab:'today', listOpen:false, entry:null, listY:N0.getFullYear(), listM:N0.getMonth(), listQ:'', listF:'all', ob:null, editId:null, fx:null, itEdit:null, tripSide:false, rvSide:false, rvCard:false};
+const S = {tab:'today', listOpen:false, entry:null, listY:N0.getFullYear(), listM:N0.getMonth(), listQ:'', listF:'all', listRange:'month', listFrom:'', listTo:'', listCats:[], listMin:'', listMax:'', listTrip:'', listOwe:'all', listSort:'date', listPanel:false, ob:null, editId:null, fx:null, itEdit:null, tripSide:false, rvSide:false, rvCard:false};
 
 /* ===== 疊層與提示 ===== */
 const $ = id => document.getElementById(id);
@@ -2034,7 +2066,7 @@ function todayHTML(){
     const big = k.left < 0 ? `<small>超支 NT$</small><span data-big>${fmt(-k.left)}</span>` : `<small>NT$</small><span data-big>${fmt(k.left)}</span>`;
     const pct = Math.max(0, Math.min(100, Math.round(k.today / Math.max(k.daily, 1) * 100)));
     // 今天額度那一行；這個月的錢已經花完就直接講
-    const quota = k.daily > 0 ? `今天額度 NT$ ${fmt(k.daily)} · 已花 ${fmt(k.today)}${k.spreadToday ? ` · 另有分攤 ${fmt(k.spreadToday)}` : ''}` : '這個月可以花的錢已經用完了';
+    const quota = k.daily > 0 ? `今天額度 NT$ ${fmt(k.daily)} · 已花 ${fmt(k.today)}${k.spreadToday ? ` · 另有分攤 ${fmt(k.spreadToday)}` : ''}<span class="quotadef">額度＝這個月剩下的錢，平均分到剩下的每一天</span>` : '這個月可以花的錢已經用完了';
     // 超支時直接講明天起每天可以花多少；最後一天、整個月都花完各有說法
     let over = '';
     if (k.st === 'over') {
@@ -2060,10 +2092,10 @@ function todayHTML(){
   const todays = D.entries.filter(e => e.date === t).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
   const todayOut = sum(todays.filter(e => e.type === 'out' && !e.fixedId));
   return `
-  <div class="topbar"><span class="date">${n.getMonth() + 1}月${n.getDate()}日 週${WD[n.getDay()]}</span><button type="button" class="iconbtn" data-act="settings" aria-label="設定">${ico('gear')}</button></div>
+  <div class="topbar"><span class="date">${n.getMonth() + 1}月${n.getDate()}日 週${WD[n.getDay()]}</span><button type="button" class="iconbtn topset" data-act="settings" aria-label="設定">${ico('gear')}<span>設定</span></button></div>
   ${SY.uid && !navigator.onLine ? '<p class="offbar">沒有網路，記的帳先存在手機，連上網會自動同步</p>' : ''}
   ${hero}
-  ${T && !(S.rv && S.rvCard) && !S.rvSide ? `<div class="heroback${TS ? ' day' : ''}" aria-hidden="true"></div><div class="herodots" role="group" aria-label="首頁卡片有兩面，左右滑或點這裡切換"><button type="button" data-act="hero-page" data-side="day" aria-label="看今天還能花多少" aria-pressed="${!TS}"><i></i></button><button type="button" data-act="hero-page" data-side="trip" aria-label="看「${esc(T.n)}」這趟花了多少" aria-pressed="${!!TS}"><i></i></button></div>` : ''}
+  ${T && !(S.rv && S.rvCard) && !S.rvSide ? `<div class="heroback${TS ? ' day' : ''}" aria-hidden="true"></div><div class="herodots" role="group" aria-label="首頁卡片有兩面，左右滑或點這裡切換"><button type="button" data-act="hero-page" data-side="day" aria-label="看今天還能花多少" aria-pressed="${!TS}"><i></i></button><button type="button" data-act="hero-page" data-side="trip" aria-label="看「${esc(T.n)}」這趟花了多少" aria-pressed="${!!TS}"><i></i></button><span class="dothint">左右滑或點圓點切換</span></div>` : ''}
   ${TS ? `<div class="hintrow trip">點分類記一筆，會算進「${esc(T.n)}」 · <button type="button" class="linkbtn trip" data-act="all-cats">全部分類</button></div>`
     : `<div class="hintrow">點分類記一筆 · <button type="button" class="linkbtn" data-act="all-cats">全部分類</button> · <button type="button" class="linkbtn" data-act="add-income">記收入</button>${T ? '' : ' · <button type="button" class="linkbtn trip" data-act="trip-start">出遊</button>'}${OWN ? ` · <button type="button" class="linkbtn" data-act="owe-list" aria-label="欠款，${OWN} 個人還沒結清">欠款<span class="owen">${OWN}</span></button>` : ''}</div>`}
   <div class="ringwrap">${cats}${TS
@@ -2234,32 +2266,128 @@ function animateBig(from, to){
 
 /* ===== 明細 ===== */
 const listSegHTML = () => `<div class="seg listseg" role="group" aria-label="觀看方式"><button type="button" data-listmode="list" aria-pressed="${D.listMode !== 'cal' && D.listMode !== 'trip'}">清單</button><button type="button" data-listmode="cal" aria-pressed="${D.listMode === 'cal'}">月曆</button><button type="button" data-listmode="trip" aria-pressed="${D.listMode === 'trip'}">出遊</button></div>`;
-function listHTML(){
-  if (D.listMode === 'trip') return `<div class="listhead"><div class="topbar"><h2>明細</h2></div><div class="pad">${listSegHTML()}</div></div><div class="pad">${tripListHTML()}</div>`;
-  const y = S.listY, m = S.listM, mk = monthKey(y, m), q = S.listQ.trim();
-  let list = D.entries.filter(e => e.date.startsWith(mk));
-  const outM = sum(list.filter(e => e.type === 'out')), inM = sum(list.filter(e => e.type === 'in'));
+/* 明細的篩選：類型（全部／支出／收入／固定收支）與搜尋是原本的；這裡再加日期範圍、分類（可多選）、金額範圍、出遊、欠款、排序。
+   條件都放在 S 裡，「清除篩選」一次回到預設（搜尋也一起清）。 */
+const LIST_DEF = {listRange:'month', listFrom:'', listTo:'', listCats:[], listMin:'', listMax:'', listTrip:'', listOwe:'all', listSort:'date', listF:'all', listQ:''};
+const resetListFilters = () => Object.assign(S, JSON.parse(JSON.stringify(LIST_DEF)));
+const LIST_SORT = {date:'日期 新→舊', old:'日期 舊→新', amtdesc:'金額 大→小', amtasc:'金額 小→大'};
+// 更多篩選裡開著的條件數（不含搜尋；類型收入／固定收支也算）：按鈕上的數字，讓人知道有沒有套用
+const listPanelCount = () => (S.listF === 'in' || S.listF === 'fixed') + (S.listRange !== 'month') +(S.listCats.length > 0) + (S.listMin !== '' || S.listMax !== '') + (S.listTrip !== '') + (S.listOwe !== 'all') + (S.listSort !== 'date');
+// 日期範圍：本月跟著上下月切換；今年是看的那一年；全部不限；自訂用兩個日期
+function listScope(){
+  const y = S.listY, m = S.listM;
+  if (S.listRange === 'month') { const k = monthKey(y, m); return [k + '-01', k + '-' + pad(daysIn(y, m))]; }
+  if (S.listRange === 'year') return [`${y}-01-01`, `${y}-12-31`];
+  if (S.listRange === 'custom') return [S.listFrom || '', S.listTo || ''];
+  return ['', ''];
+}
+function listFiltered(){
+  const q = S.listQ.trim().toLowerCase(), [a, b] = listScope();
+  const lo = a && b && a > b ? b : a, hi = a && b && a > b ? a : b;   // 起迄填反了就自己對調
+  const mn = S.listMin === '' ? null : +S.listMin, mx = S.listMax === '' ? null : +S.listMax;
+  let list = D.entries.filter(e => (!lo || e.date >= lo) && (!hi || e.date <= hi));
   if (S.listF === 'out') list = list.filter(e => e.type === 'out');
   if (S.listF === 'in') list = list.filter(e => e.type === 'in');
   if (S.listF === 'fixed') list = list.filter(e => e.fixedId);
-  if (q) list = list.filter(e => (e.n + ' ' + e.note + ' ' + catOf(e.c).n + (e.owe ? ' ' + e.owe.p.map(p => p.n).join(' ') : '')).includes(q));
-  const days = [...new Set(list.map(e => e.date))].sort().reverse();
-  const n = new Date(), isNow = y === n.getFullYear() && m === n.getMonth(), t = todayStr();
+  if (S.listCats.length) list = list.filter(e => S.listCats.includes(e.c));
+  if (mn != null) list = list.filter(e => e.a >= mn);
+  if (mx != null) list = list.filter(e => e.a <= mx);
+  if (S.listTrip) list = list.filter(e => e.trip === S.listTrip);
+  if (S.listOwe !== 'all') list = list.filter(e => {
+    const open = !!e.owe && e.owe.p.some(p => !p.st && oweLeft(p) > 0);
+    return S.listOwe === 'open' ? open : (!!e.owe && !open);
+  });
+  if (q) list = list.filter(e => {
+    const tr = e.trip && tripById(e.trip);
+    const hay = (e.n + ' ' + e.note + ' ' + catOf(e.c).n + (e.owe ? ' ' + e.owe.p.map(p => p.n).join(' ') : '') + (tr ? ' ' + tr.n : '')).toLowerCase();
+    return hay.includes(q) || (/^\d+$/.test(q) && e.a === +q);   // 打數字也會找金額
+  });
+  const byDayAsc = (x, z) => x.date.localeCompare(z.date) || x.time.localeCompare(z.time) || x.createdAt - z.createdAt;
+  const cmp = {
+    date: (x, z) => -byDayAsc(x, z),
+    old: byDayAsc,
+    amtdesc: (x, z) => z.a - x.a || -byDayAsc(x, z),
+    amtasc: (x, z) => x.a - z.a || -byDayAsc(x, z)
+  }[S.listSort] || ((x, z) => -byDayAsc(x, z));
+  return list.sort(cmp);
+}
+// 更多篩選的面板：放在捲動區（不在固定的上方列裡），打開才出現
+function lfPanelHTML(){
+  const chip = (k, v, label, on) => `<button type="button" class="chip" data-lf="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+  const ids = [...new Set([...activeCats().map(c => c.id), ...D.entries.map(e => e.c)])].filter(Boolean);
+  const rng = [['month','本月'],['year','今年'],['all','全部'],['custom','自訂']].map(([v, l]) => chip('range', v, l, S.listRange === v)).join('');
+  const custom = S.listRange === 'custom' ? `<div class="lfnums"><input type="date" id="lf-from" value="${esc(S.listFrom)}" aria-label="開始日期"><span>到</span><input type="date" id="lf-to" value="${esc(S.listTo)}" aria-label="結束日期"></div>` : '';
+  const cats = ids.map(id => chip('cat', id, catOf(id).n, S.listCats.includes(id))).join('');
+  const trips = tripsByNew();
+  const tripRow = trips.length ? `<div class="lfrow"><span>出遊</span><div class="chips">${chip('trip', '', '全部', !S.listTrip)}${trips.map(tr => chip('trip', tr.id, tr.n, S.listTrip === tr.id)).join('')}</div></div>` : '';
+  const owe = [['all','全部'],['open','欠款中'],['closed','已結清']].map(([v, l]) => chip('owe', v, l, S.listOwe === v)).join('');
+  const sort = Object.entries(LIST_SORT).map(([v, l]) => chip('sort', v, l, S.listSort === v)).join('');
+  const any = listPanelCount() > 0 || S.listF !== 'all' || S.listQ.trim() !== '';
+  const type = [['in','收入'],['fixed','固定收支']].map(([v, l]) => chip('type', v, l, S.listF === v)).join('');
+  return `<div class="lfpanel">
+    <div class="lfrow"><span>類型</span><div class="chips">${type}</div></div>
+    <div class="lfrow"><span>日期</span><div class="chips">${rng}</div>${custom}</div>
+    <div class="lfrow"><span>分類（可多選）</span><div class="chips">${cats}</div></div>
+    <div class="lfrow"><span>金額（元）</span><div class="lfnums"><input id="lf-min" type="text" inputmode="numeric" placeholder="最少" value="${esc(S.listMin)}" aria-label="最少金額"><span>～</span><input id="lf-max" type="text" inputmode="numeric" placeholder="最多" value="${esc(S.listMax)}" aria-label="最多金額"></div></div>
+    ${tripRow}
+    <div class="lfrow"><span>欠款</span><div class="chips">${owe}</div></div>
+    <div class="lfrow"><span>排序</span><div class="chips">${sort}</div></div>
+    ${any ? `<div class="lfend"><button type="button" class="textbtn" data-lf="reset">清除全部篩選</button></div>` : ''}
+  </div>`;
+}
+// 面板與更多篩選按鈕的點擊
+function lfAction(k, v){
+  if (k === 'panel') S.listPanel = !S.listPanel;
+  if (k === 'range') S.listRange = v;
+  if (k === 'type') S.listF = S.listF === v ? 'all' : v;   // 再按一次取消，回到全部
+  if (k === 'cat') S.listCats = S.listCats.includes(v) ? S.listCats.filter(x => x !== v) : [...S.listCats, v];
+  if (k === 'trip') S.listTrip = v;
+  if (k === 'owe') S.listOwe = v;
+  if (k === 'sort') S.listSort = v;
+  if (k === 'reset') { const p = S.listPanel; resetListFilters(); S.listPanel = p; }
+  render();
+}
+function listHTML(){
+  if (D.listMode === 'trip') return `<div class="listhead"><div class="topbar"><h2>明細</h2></div><div class="pad">${listSegHTML()}</div></div><div class="pad">${tripListHTML()}</div>`;
+  const y = S.listY, m = S.listM, q = S.listQ.trim(), t = todayStr(), n = new Date();
+  const cal = D.listMode === 'cal';   // 月曆只看整個月、不套用篩選（篩選只給清單用）
+  const range = cal ? 'month' : S.listRange;
+  const list = cal ? D.entries.filter(e => e.date.startsWith(monthKey(y, m))) : listFiltered();
+  const nf = cal ? 0 : listPanelCount(), filtered = nf > 0 || S.listF !== 'all' || q !== '';
+  const outM = sum(list.filter(e => e.type === 'out')), inM = sum(list.filter(e => e.type === 'in'));
+  const isNow = y === n.getFullYear() && m === n.getMonth();
+  const title = range === 'month' ? `${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月` : range === 'year' ? `${y} 年` : range === 'custom' ? '自訂日期' : '全部紀錄';
+  const nav = range === 'month'
+    ? `<div class="monthnav"><button type="button" class="iconbtn" data-act="m-prev" aria-label="上個月">${ico('back')}</button><b>${title}</b><button type="button" class="iconbtn" data-act="m-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div>`
+    : `<div class="monthnav"><b>${title}</b></div>`;
+  const byDay = S.listSort === 'date' || S.listSort === 'old';
+  let body;
+  if (!list.length) {
+    const msg = q ? `找不到「${esc(q)}」的紀錄` : (filtered ? '沒有符合條件的紀錄' : '這個月還沒有紀錄');
+    body = `<div class="empty">${msg}${filtered ? `<div><button type="button" class="textbtn" data-lf="reset">清除篩選</button></div>` : ''}</div>`;
+  } else if (byDay) {
+    const groups = [];
+    list.forEach(e => { const g = groups[groups.length - 1]; if (g && g.d === e.date) g.es.push(e); else groups.push({d:e.date, es:[e]}); });
+    body = groups.map(g => {
+      const dd = parseYmd(g.d), tot = sum(g.es.filter(e => e.type === 'out'));
+      return `<div class="day"><div class="dayhead"><span>${dd.getMonth() + 1}/${dd.getDate()}（${WD[dd.getDay()]}）${g.d === t ? ' 今天' : ''}</span><span class="num">支出 NT$ ${fmt(tot)}</span></div>${g.es.map(e => rowHTML(e, true)).join('')}</div>`;
+    }).join('');
+  } else {
+    body = `<div class="day"><div class="dayhead"><span>${LIST_SORT[S.listSort]}</span><span class="num">${list.length} 筆</span></div>${list.map(e => rowHTML(e, true)).join('')}</div>`;
+  }
   return `<div class="listhead"><div class="topbar"><h2>明細</h2>
-    <div class="monthnav"><button type="button" class="iconbtn" data-act="m-prev" aria-label="上個月">${ico('back')}</button><b>${y === n.getFullYear() ? '' : y + ' 年 '}${m + 1} 月</b><button type="button" class="iconbtn" data-act="m-next" aria-label="下個月" ${isNow ? 'disabled' : ''}>${ico('chev')}</button></div></div>
+    ${nav}</div>
   <div class="pad">
     ${listSegHTML()}
-    <div class="summary"><span>支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
-    ${D.listMode === 'cal' ? '</div></div><div class="pad">' + calHTML(y, m) : `<div class="listtools"><label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目或備註，例如 手搖" value="${esc(S.listQ)}" aria-label="搜尋"></label><button type="button" class="listadd" data-adddate="${t}" aria-label="記一筆">${ico('plus')}</button></div>
-    <div class="chips" role="group" aria-label="篩選">${[['all','全部'],['out','支出'],['in','收入'],['fixed','固定收支']].map(([v, l]) => `<button type="button" class="chip" data-listf="${v}" aria-pressed="${S.listF === v}">${l}</button>`).join('')}</div>
+    <div class="summary"><span>${filtered ? `符合 <b>${list.length}</b> 筆 ·` : ''} 支出 <b>NT$ ${fmt(outM)}</b></span><span>收入 <b>NT$ ${fmt(inM)}</b></span></div>
+    ${cal ? '</div></div><div class="pad">' + calHTML(y, m) : `<div class="listtools"><label class="search">${ico('search')}<input id="listq" type="search" placeholder="搜尋項目、備註、分類或金額" value="${esc(S.listQ)}" aria-label="搜尋"></label><button type="button" class="listadd" data-adddate="${t}">${ico('plus')}<span>記一筆</span></button></div>
+    <div class="chips" role="group" aria-label="篩選">${[['all','全部'],['out','支出']].map(([v, l]) => `<button type="button" class="chip" data-listf="${v}" aria-pressed="${S.listF === v}">${l}</button>`).join('')}<button type="button" class="chip lfbtn" data-lf="panel" aria-expanded="${S.listPanel}">更多篩選${nf ? ` · ${nf}` : ''}</button></div>${S.listF === 'fixed' ? '<p class="note-p fixnote">固定收支＝時間到自動記一筆的錢，例如房租、薪水、年費。</p>' : ''}
     </div></div><div class="pad">
+    ${S.listPanel ? lfPanelHTML() : ''}
     ${q ? '' : oweListLink()}
     ${stListLink(q)}
-    ${days.length ? days.map(d => {
-      const es = list.filter(e => e.date === d).sort((a, b) => b.time.localeCompare(a.time) || b.createdAt - a.createdAt);
-      const dd = parseYmd(d), tot = sum(es.filter(e => e.type === 'out'));
-      return `<div class="day"><div class="dayhead"><span>${dd.getMonth() + 1}/${dd.getDate()}（${WD[dd.getDay()]}）${d === t ? ' 今天' : ''}</span><span class="num">支出 NT$ ${fmt(tot)}</span></div>${es.map(e => rowHTML(e, true)).join('')}</div>`;
-    }).join('') : `<div class="empty">${q ? `找不到「${esc(q)}」的紀錄` : '這個月還沒有紀錄'}</div>`}`}
+    ${body}
+  </div>`}
   </div>`;
 }
 /* 明細的月曆模式：每格是那天的日常花費（不含固定支出；分攤的照分攤後的金額），跟當天額度比顏色。
@@ -2381,6 +2509,19 @@ function tripPage(id, animate = true){
   const gs = tripGroups(x.l), order = gs.map(g => g[0]), gcol = Object.fromEntries(gs.map(g => [g[0], g[3]])), gname = Object.fromEntries(gs.map(g => [g[0], g[1]]));
   const ppl = t.ppl > 1 ? t.ppl : 0, bud = t.budget > 0 ? t.budget : 0, big = x.l.slice().sort((a, b) => b.a - a.a)[0];
   const perDay = bud ? bud / x.days : 0, dmx = Math.max(1, perDay * 1.08, ...drows.map(r => sum(r[3] || [])));
+  // 連續沒花的日子併成一行（「沒花的 5 天」），不再一天一行佔版面
+  const collapseEmpty = rows => {
+    const out = []; let gap = null;
+    const flush = () => {
+      if (!gap) return; const a = gap.first[2].split(' ')[0], b = gap.last[2].split(' ')[0];
+      out.push(['g' + gap.first[0], gap.count === 1 ? '沒花' : `沒花的 ${gap.count} 天`, a === b ? gap.first[2] : `${a}–${b}`, []]); gap = null;
+    };
+    for (const r of rows) {
+      if (r[0][0] === '1' && !sum(r[3] || [])) { if (!gap) gap = {first: r, last: r, count: 0}; gap.last = r; gap.count++; }
+      else { flush(); out.push(r); }
+    }
+    flush(); return out;
+  };
   const dayRow = ([k, n, sub, es]) => {
     es = es || []; const a = sum(es), by = {}; es.forEach(e => { const g = tripGroupOf(e.c); by[g] = (by[g] || 0) + e.a; });
     const segs = order.filter(g => by[g]).map(g => `<i style="flex:${by[g]};background:${gcol[g]}"></i>`).join('');
@@ -2408,12 +2549,12 @@ function tripPage(id, animate = true){
     </div>
     ${x.n ? `<div class="tripsec"><h4>每天怎麼花</h4>
       <div class="tglg">${gs.map(([k, n, a, c]) => `<span style="--cc:${c}">${n} <b>${fmt(a)}</b><small>${Math.round(a / x.total * 100)}%</small></span>`).join('')}</div>
-      <div class="tdays2">${drows.map(dayRow).join('')}</div>
+      <div class="tdays2">${collapseEmpty(drows).map(dayRow).join('')}</div>
       ${perDay ? `<p class="tbnote"><span class="tblkey"></span>預算平均一天 ${fmt(perDay)}，超過虛線就是那天花得比較多</p>` : ''}
     </div>` : ''}
     <div class="acts"><button type="button" class="btn ghost" data-act="trip-add">${ico('plus')}補一筆</button><button type="button" class="btn ghost" data-act="trip-import">加入以前記的帳</button>${t.end ? '' : '<button type="button" class="btn tripgo" data-act="trip-end">結束出遊</button>'}</div>
     ${list || '<div class="empty">這趟還沒有記帳</div>'}
-    <p class="center-note">提早預付的帳按「加入以前記的帳」勾進來；要拿掉哪一筆，點開那一筆把「出遊」改成不算。</p>
+    <p class="note-block"><span class="blk">提早預付的帳按<span class="q">「加入以前記的帳」</span>勾進來；</span><span class="blk">要拿掉哪一筆，</span><span class="blk">點開那一筆把<span class="q">「出遊」</span>改成不算。</span></p>
   </div>`;
   openFull(esc(t.n), body, true, animate, `<button type="button" class="iconbtn" data-act="trip-edit" aria-label="改這趟的名字或日期">${ico('pen')}</button>`);
   if (keep) { const v = full.querySelector('.view'); if (v) v.scrollTop = keep; }
@@ -2539,7 +2680,7 @@ function tripEditSheet(){
     <div class="field2"><label class="field">開始那天<input id="te-f" type="date" value="${t.from}" max="${todayStr()}"></label>${t.end ? `<label class="field">最後一天<input id="te-e" type="date" value="${t.end}" max="${todayStr()}"></label>` : `<label class="field">哪天回來（可不填）<input id="te-b" type="date" value="${t.back || ''}" min="${t.from}" aria-describedby="te-bad"></label>`}</div>
     ${t.end ? '' : `<p class="note-p" id="te-bad" role="status" style="color:var(--text);font-weight:600" hidden>回來那天不能比開始那天早，再選一次。</p>`}
     <div class="field2"><label class="field">這趟想花多少（可不填）<input id="te-bud" type="number" inputmode="numeric" min="1" value="${t.budget || ''}"></label><label class="field">幾個人（可不填）<input id="te-ppl" type="number" inputmode="numeric" min="1" max="99" value="${t.ppl || ''}" placeholder="1"></label></div>
-    <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，用那一趟頁面的「加入以前記的帳」，或在明細點開那一筆改「出遊」。</p>
+    <p class="note-p">改日期不會自動加進或拿掉帳；要補進或拿掉哪一筆，用那一趟頁面的<span class="q">「加入以前記的帳」</span>，或在明細點開那一筆改<span class="q">「出遊」</span>。</p>
     <div class="acts"><button type="button" class="btn" id="te-save" data-act="trip-edit-save">儲存</button><button type="button" class="btn danger" data-act="trip-del">刪掉這趟</button></div>`);
 }
 function tripFlip(){   // 首頁大卡片翻面：平常那面 ↔ 這一趟花了多少
@@ -2855,6 +2996,8 @@ function settings(){
       <button type="button" class="setrow" data-act="saveplan"><div>每月想存</div><b>${D.savePlan == null ? '還沒設定' : 'NT$ ' + fmt(D.savePlan)}</b>${chev()}</button>
       <button type="button" class="setrow" data-act="fixed-page"><div>固定收支</div><b>${D.fixed.length ? `${D.fixed.length} 筆 · 每月 NT$ ${fmt(fm)}` : '還沒有'}</b>${chev()}</button>
     </div>
+    <div class="h3">鍵盤</div>
+    <div class="cardp"><p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p></div>
     <div class="h3">分類與項目</div>
     <div class="cardp">
       <button type="button" class="setrow" data-act="all-cats-set"><div>全部分類</div><b class="num">${activeCats().length}/${MAX_CATS}</b>${chev()}</button>
@@ -3090,7 +3233,7 @@ function saveHTML(){
       <h2>每個月想存多少？</h2>
       <p>填了以後，每個月結算時會把這筆錢一起放進存錢筒，存錢筒就是你總共存了多少。之後可以在設定裡改。</p>
       <input id="ask-sp" type="number" inputmode="numeric" min="0" placeholder="例如 10000" aria-label="每個月想存的錢">
-      <div class="askacts"><button type="button" class="btn" data-act="ask-sp-save">儲存</button><button type="button" class="linkbtn" data-act="ask-sp-skip">先不要</button></div>
+      <div class="askacts"><button type="button" class="btn" data-act="ask-sp-save">儲存</button><button type="button" class="btn ghost" data-act="ask-sp-skip">先不要</button></div>
     </div>` : '';
   const goals = goalRows().map(g => { const p = Math.min(100, Math.round(g.got / g.target * 100));
     return `<button type="button" class="goal" data-goal="${g.id}"><span class="goalt"><b>${esc(g.name)}</b><span>${fmt(g.got)} ／ ${fmt(g.target)}</span></span><span class="gbar" role="img" aria-label="${esc(g.name)}完成 ${p}%"><i style="width:${p}%"></i></span><span>${goalETA(g)}</span></button>`; }).join('')
@@ -3104,16 +3247,21 @@ function saveHTML(){
   const log = groups.map(g => `<div class="logmon">${monthLabel(g.k)}</div>` + g.rows.map(p => { const [t, c] = POT_TAG(p);
     return `<div class="logrow"><div><i class="ptag ${c}">${t}</i>${esc(p.note)}${p.kind === 'withdraw' && p.date ? `<span>${md(p.date)}</span>` : ''}</div><b class="${p.a < 0 ? 'neg' : ''}">${p.a < 0 ? '−' : '+'} ${fmt(Math.abs(p.a))}</b></div>`; }).join('')).join('')
     || '<p class="note-p">還沒有紀錄。每個月初會自動結算上個月。</p>';
+  // 第一次打開（還沒有任何紀錄、目標，也還沒設每月想存）：只露出一行摘要，點開才看完整的存錢筒、目標、紀錄
+  const fresh = !pot.length && !goalRows().length && D.savePlan == null;
+  const summary = `<button type="button" class="savesum" data-act="save-toggle" aria-expanded="${S.saveOpen ? 'true' : 'false'}"><span>存錢筒 <b class="num">NT$ ${fmt(bal)}</b> · 目標 ${goalRows().length} 個 · 紀錄 ${pot.length} 筆</span><span class="savesum-go" aria-hidden="true">${S.saveOpen ? '收起 ‹' : '展開 ›'}</span></button>`;
+  const full = !fresh || !!S.saveOpen;
   return `<div class="pad savepage">
     ${ask}
-    <div class="hero2"><div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
+    ${fresh ? summary : ''}
+    ${full ? `<div class="hero2"><div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
       ${split}
       <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
       ${bal > 0 ? '<button type="button" class="btn ghost" data-act="pot-out">拿出來用</button>' : ''}</div>
       ${ask ? '' : spCardHTML()}</div>
     <h2 class="sect">存錢目標</h2><div class="panel">${goals}</div>
     <div class="acts-row"><button type="button" class="btn ghost" data-act="goal-new">新增目標</button></div>
-    <h2 class="sect">存錢紀錄</h2><div class="panel">${log}</div>
+    <h2 class="sect">存錢紀錄</h2><div class="panel">${log}</div>` : ''}
   </div>`;
 }
 /* 存錢頁的「每月想存」：拉銅板滑桿先試算（spDraft），按儲存才真的改。
@@ -4750,7 +4898,7 @@ function reviewHTML(){
     ${list.length ? `<div class="rplbl">報告</div><div class="rplist">${list.map(r => `<button type="button" class="rprow" data-act="rp-open" data-rk="${r.kind}:${r.k}"><span class="rpic">${ico(r.kind === 'm' ? 'calendar' : 'report')}</span><span class="t"><b>${rpTitle(r)}</b><span>${rpSub(r)}</span></span>${r.seen ? '' : '<span class="new" aria-label="還沒看"></span>'}${ico('chev')}</button>`).join('')}</div>`
       : `<div class="rpempty">${rvPigSVG('happy')}<b>第一份週報告在 ${md(nextSun)} 週日晚上</b>${rvHour() - 12} 點以後出現，把這一週收起來看：錢花去哪、哪些可以省。月報告在新的月份第一次打開時出現。</div>`}
     ${days.length ? `<div class="rplbl">每天的晚上回顧</div><div class="rplist">${days.map(([d, v]) => `<button type="button" class="rprow" data-act="rv-day" data-day="${d}"><span class="rpic gray">${ico('moon')}</span><span class="t"><b>${md(d)} 週${WD[parseYmd(d).getDay()]}</b><span>${esc(strip(v.ft)) || '回顧好了'}</span></span>${ico('chev')}</button>`).join('')}</div>` : ''}
-    <p class="rpnote rpfoot">報告各留 12 份，每天的晚上回顧留 14 天。</p>`;
+`;
 }
 function rvDayPage(d){
   const v = (D.rv && D.rv.log && D.rv.log[d]) || {}, e = v.ask && D.entries.find(x => x.id === v.ask);
@@ -4783,7 +4931,7 @@ function rpWeekHTML(r){
       ${r.top.map(x => `<div class="rpbar"><span class="cic" style="--cc:${COL(x.c)}">${ico(catIco(x.c))}</span><span class="tr"><span class="nm">${esc(catOf(x.c).n)}</span><em data-grow style="width:${Math.max(3, x.a / r.top[0].a * 100)}%;background:${COL(x.c)}"></em></span><span class="v">NT$ <span data-count="${x.a}">${fmt(x.a)}</span>${x.d != null ? `<small>比上週 ${x.d > 0 ? '+' : x.d < 0 ? '−' : '±'}${fmt(Math.abs(x.d))}</small>` : ''}</span></div>`).join('')}
       </div>${r.rest > 0 ? `<p class="rpnote">其他分類一共 NT$ ${fmt(r.rest)}。</p>` : ''}</div></div>` : ''}
     ${r.sug.length ? `<div class="rpsec"><h4>可以省的地方 <small>只從你覺得不值得、重複的小錢來</small></h4><div class="rppanel">${r.sug.map((s, i) => `<div class="rpan"><div class="k">發現</div><div class="v">${s.find}</div><div class="k">如果一直這樣</div><div class="v">${s.impact}</div><div class="rpsg"><p>${s.sg}</p>${rpSugBtn(s, i)}</div></div>`).join('')}</div></div>`
-      : r.rookie ? '' : `<div class="rpsec"><h4>可以省的地方</h4><div class="rppanel"><p class="rpnote" style="margin:0">這週沒有重複買很多次的小東西，也沒有你覺得不值得的錢。保持下去就好。</p></div></div>`}
+      : r.rookie ? '' : `<div class="rpsec"><h4>可以省的地方</h4><div class="rppanel"><p class="rpnote" style="margin:0">這週沒有重複買很多次的小東西，<span style="white-space:nowrap">也沒有你覺得不值得的錢。</span>保持下去就好。</p></div></div>`}
     ${r.res.length ? `<div class="rpsec"><h4>這週的挑戰</h4><div class="rppanel">${r.res.map((x, i) => `<div class="rpch"><span class="rpic gray">${ico(x.ic)}</span><span class="t"><b>${x.t}</b><span>${x.txt}</span></span><span class="rpres ${x.st === 'done' ? 'y' : ''}" data-stamp="${x.st}">${x.st === 'done' ? '做到了' : '差一點'}</span></div>
       ${x.retry ? `<div class="rpsg"><p>${x.retry.sg}</p>${rpSugBtn(x.retry, 'r' + i)}</div>` : ''}`).join('')}</div></div>` : ''}
     ${r.rookie ? '<p class="rpnote rpfoot">新手期的週報告只有兩段。記滿 14 天以後，會告訴你哪些可以省，還能接受挑戰。</p>' : ''}
@@ -4975,6 +5123,12 @@ function stTrend(){
   const ks = stKeys(), cur = curKey(), first = stFirst(), n = new Date(), day = n.getDate(), dim = daysIn(n.getFullYear(), n.getMonth());
   const ms = ks.map(k => { const m = stMonth(k), allow = k >= first ? monthAllow(k) : null; const o = {k, fixed:m.fixed, daily:m.daily, allow, has:k >= first && (m.fixed + m.daily > 0 || k === cur)};
     if (k === cur && day >= 5 && m.daily > 0) o.proj = Math.round(m.daily / day * dim); return o; });
+  // 資料不到兩個月：圖沒有比較的意義，改成一句話加這個月的數字（不畫空的長條）
+  if (ms.filter(m => m.has).length < 2) {
+    const cm = ms.find(m => m.k === cur) || {fixed:0, daily:0};
+    return `<p class="rpnote">記滿兩個月，這裡就會開始比較。</p>
+    <p class="rpnote">${+cur.slice(5)} 月到今天：NT$ ${fmt(cm.fixed + cm.daily)}</p>`;
+  }
   const mx = Math.max(1, ...ms.map(m => Math.max(m.fixed + m.daily, m.allow || 0, (m.proj || 0) + m.fixed))) * 1.06;
   const W = 330, H = 140, bw = 30, gap = (W - 6 * bw) / 6, y = v => H - v / mx * H;
   const g = ms.map((m, i) => {
@@ -4986,7 +5140,8 @@ function stTrend(){
       ${isCur && m.proj ? `<rect x="${x}" y="${y(m.fixed + m.proj)}" width="${bw}" height="${Math.max(fy - y(m.fixed + m.proj), 0)}" rx="6" style="fill:none;stroke:color-mix(in srgb,var(--c-blue) 55%,var(--surface));stroke-dasharray:4 3"/>` : ''}
       ${m.fixed ? `<rect class="stbar" x="${x}" y="${fy}" width="${bw}" height="${H - fy}" rx="4" style="fill:color-mix(in srgb,var(--c-slate) 20%,var(--surface))"/>` : ''}
       <rect class="stbar anc" x="${x}" y="${dy}" width="${bw}" height="${Math.max(fy - dy - (m.fixed ? 2 : 0), m.daily ? 2 : 0)}" rx="6" style="fill:color-mix(in srgb,var(--c-blue) ${isCur ? 28 : 58}%,var(--surface))"/>
-      ${m.allow != null ? `<line x1="${x - 4}" x2="${x + bw + 4}" y1="${y(m.allow)}" y2="${y(m.allow)}" style="stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:3 3"/>` : ''}</g>${lb}`;
+      ${m.allow != null ? `<line x1="${x - 4}" x2="${x + bw + 4}" y1="${y(m.allow)}" y2="${y(m.allow)}" style="stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:3 3"/>` : ''}
+      <text x="${x + bw / 2}" y="${Math.max(dy - 5, 9)}" text-anchor="middle" style="font-size:10px;fill:var(--ink-soft);font-variant-numeric:tabular-nums">${fmt(tot)}</text></g>${lb}`;
   }).join('');
   const full = ms.filter(m => m.has && m.k !== cur);
   return `<div class="stchart"><svg viewBox="0 -6 ${W} ${H + 26}" role="img" aria-label="近 6 個月的支出：${ms.filter(m => m.has).map(m => `${+m.k.slice(5)} 月 ${fmt(m.fixed + m.daily)}`).join('、')}">${g}</svg></div>
@@ -5042,7 +5197,7 @@ function stLines(){
   if (day >= 5 && m.daily > 0 && pk >= first) { const pd = stMonth(pk).daily, proj = r100(m.daily / day * daysIn(n.getFullYear(), n.getMonth())); if (pd > 0) out.push(`照這樣，這個月日常大約 ${fmt(proj)}，${Math.abs(proj - pd) < 300 ? '跟上個月差不多' : `比上個月${proj < pd ? '少' : '多'} ${fmt(r100(Math.abs(proj - pd)))}`}`); }
   const rk = stRank()[0]; if (rk && rk.cnt >= 3) out.push(`${stSpanLabel()}最常買的是${esc(rk.n)}，${rk.cnt} 次`);
   if ((D.pot || []).length) out.push(`存錢筒現在 NT$ ${fmt(potBalance())}`);
-  if (!out.length) out.push('記久一點，這裡的圖會越來越完整');
+  if (!out.length) out.push('記下幾筆，這裡就會畫出錢花在哪、每個月花多少。');
   out.push('點分類或項目，我幫你整理');
   return out;
 }
@@ -5165,10 +5320,10 @@ function stPlay(el){
   el.querySelectorAll('.stchart .stbar').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:560, delay:100 + i * 45, easing:'cubic-bezier(.34,1.3,.64,1)', fill:'backwards'}));
   el.querySelectorAll('.stline').forEach(p => p.animate([{strokeDashoffset:1}, {strokeDashoffset:0}], {duration:1000, delay:150, easing:'cubic-bezier(.65,0,.35,1)', fill:'backwards'}));
   el.querySelectorAll('.starea').forEach(a => a.animate([{opacity:0}, {opacity:1}], {duration:600, delay:800, fill:'backwards'}));
-  const pts = el.querySelectorAll('.stpt'); pts.forEach((p, i) => p.animate([{transform:'scale(0)'}, {transform:'none'}], {duration:320, delay:150 + i * (950 / Math.max(1, pts.length - 1)), easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+  const pts = el.querySelectorAll('.stpt'); pts.forEach((p, i) => p.animate([{transform:'scale(0)'}, {transform:'none'}], {duration:280, delay:150 + i * (950 / Math.max(1, pts.length - 1)), easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
   const last = el.querySelector('.stpt.last'); if (last) setTimeout(() => stBurstAt(last), 1250);
-  el.querySelectorAll('.stwd i:not(.z)').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:520, delay:100 + i * 55, easing:'cubic-bezier(.34,1.4,.64,1)', fill:'backwards'}));
-  el.querySelectorAll('.sttod div').forEach((b, i) => b.animate([{transform:'scale(.7)', opacity:0}, {transform:'none', opacity:1}], {duration:380, delay:120 + i * 80, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'}));
+  el.querySelectorAll('.stwd i:not(.z)').forEach((b, i) => b.animate([{transform:'scaleY(0)'}, {transform:'none'}], {duration:420, delay:100 + i * 55, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
+  el.querySelectorAll('.sttod div').forEach((b, i) => b.animate([{transform:'scale(.7)', opacity:0}, {transform:'none', opacity:1}], {duration:300, delay:120 + i * 80, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
   el.querySelectorAll('.strank button, .stleg button').forEach((r, i) => r.animate([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}], {duration:340, delay:80 + i * 50, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}));
 }
 // 翻月份：只換圓環那塊，圓環重新轉一圈、數字跟著跳
@@ -5228,6 +5383,7 @@ app.addEventListener('click', ev => {
   if (d.owsplit && S.entry) { S.entry.split = d.owsplit; renderEntry(); if (d.owsplit === 'custom') { const i = sheet.querySelector('[data-owc]'); i && i.focus({preventScroll:true}); } return; }
   if (d.edspread !== undefined) { S.edSpread = d.edspread === '1'; const r = sheet.querySelector('.spreadrow'); if (r) r.outerHTML = spreadRowHTML(S.edSpread, +$('ed-a').value, 'edspread', ($('ed-d').value || todayStr()) !== todayStr()); return; }
   if (d.listf) { S.listF = d.listf; return render(); }
+  if (d.lf) return lfAction(d.lf, d.v || '');
   if (d.entry) return editSheet(d.entry);
   if (d.fixed) return fixedSheet(d.fixed);
   if (d.fxtype) return fixedSheetRefresh(d.fxtype, S.fx.freq);
@@ -5389,7 +5545,7 @@ app.addEventListener('click', ev => {
     case 'overview': { const n = new Date(); S.ovY = n.getFullYear(); S.ovM = n.getMonth(); return overviewSheet(); }
     case 'ov-prev': if (S.ovM-- === 0) { S.ovM = 11; S.ovY--; } return overviewSheet();
     case 'ov-next': if (S.ovM++ === 11) { S.ovM = 0; S.ovY++; } return overviewSheet();
-    case 'ov-list': S.listY = S.ovY; S.listM = S.ovM; S.listF = 'all'; S.listQ = ''; S.tab = 'list'; closeSheet(); return render({resetScroll:true});
+    case 'ov-list': S.listY = S.ovY; S.listM = S.ovM; resetListFilters(); S.tab = 'list'; closeSheet(); return render({resetScroll:true});
     case 'intro-ok': D.catsIntro = false; save(); render(); return;
     case 'intro-edit': D.catsIntro = false; save(); render(); S.fromSettings = false; S.homeSel = null; S.homeEditShown = false; return homeEdit();
     case 'sug-yes': { const id = d.sid, i = +d.sslot, was = catOf(D.home[i]); D.home[i] = id; D.sugNo.push(id); save(); render();
@@ -5456,6 +5612,7 @@ app.addEventListener('click', ev => {
     }
     case 'sp-sug': { const i = $('sp-a'); if (i) { i.value = d.v; $('sp-calc').innerHTML = spCalcHTML(...spInputs()); i.focus(); } return; }
     case 'ask-sp-skip': D.saveAsked = true; save(); render(); return toast('之後可以在存錢分頁或設定裡設');
+    case 'save-toggle': S.saveOpen = !S.saveOpen; return render();
     case 'pot-out-save': {
       const v = Math.round(+$('pt-a').value), note = $('pt-n').value.trim();
       if (!(v > 0)) return toast('請輸入金額');
@@ -5584,6 +5741,11 @@ function onInput(e){
   if ((e.target.id === 'sp-a' || e.target.id === 'sp-sal') && $('sp-calc')) $('sp-calc').innerHTML = spCalcHTML(...spInputs());
   if (e.target.matches && e.target.matches('[data-spr]')) return spSlide(e.target);
   if (e.target.id === 'listq') { S.listQ = e.target.value; render({focus:'listq'}); }
+  if (e.target.id === 'lf-min' || e.target.id === 'lf-max') {   // 金額只收數字；輸入框要保持焦點，所以用 focus 回到原框
+    const v = e.target.value.replace(/\D/g, ''); e.target.value = v;
+    if (e.target.id === 'lf-min') S.listMin = v; else S.listMax = v;
+    render({focus:e.target.id});
+  }
   if (e.target.id === 'tiq' && S.tiPick) { S.tiQ = e.target.value; tiRefresh(); }
   if (e.target.id === 'tripq') { S.tripQ = e.target.value; render({focus:'tripq'}); }
   if ((e.target.id === 'tr-from' || e.target.id === 'tr-back') && $('tr-pick')) tripPickRefresh();
@@ -5609,6 +5771,10 @@ app.addEventListener('click', e => {
 app.addEventListener('change', e => {
   if (e.target.matches('[data-spr]') && SPFX) SPFX.talk();
   if (e.target.id === 'e-date' && S.entry && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) setEntryDate(e.target.value);
+  if ((e.target.id === 'lf-from' || e.target.id === 'lf-to') && (e.target.value === '' || /^\d{4}-\d{2}-\d{2}$/.test(e.target.value))) {
+    if (e.target.id === 'lf-from') S.listFrom = e.target.value; else S.listTo = e.target.value;
+    render();
+  }
 });
 app.addEventListener('compositionend', e => onInput({target:e.target, isComposing:false}));
 document.addEventListener('keydown', e => {
@@ -5633,6 +5799,14 @@ document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pressKey(e.key); }
   else if (e.key === 'Backspace') { e.preventDefault(); pressKey('del'); }
   else if (e.key === 'Enter') { const b = sheet.querySelector('.save'); if (b && !b.disabled) { e.preventDefault(); saveEntry(); } }
+});
+// 鍵盤快捷鍵（只在沒有開著視窗、沒有在打字時生效）：N 記一筆、/ 到明細搜尋，設定頁有說明
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || S.ob || S.entry) return;
+  if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (sheet.classList.contains('on') || full.classList.contains('on') || full2.classList.contains('on')) return;
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); S.addDate = todayStr(); return allCatsSheet(false); }
+  if (e.key === '/') { e.preventDefault(); S.tab = 'list'; return render({resetScroll:true, focus:'listq'}); }
 });
 // 從背景回來（可能已經過了午夜或到了扣款日）：補記固定收支、重算
 document.addEventListener('visibilitychange', () => {
