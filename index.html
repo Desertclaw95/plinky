@@ -155,6 +155,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .strow.done .stmk{border:0;color:var(--primary)}
 .strow.done .stmk svg{width:30px;height:30px}
 .stlist.inrv{margin:0 14px;gap:6px}.stlist.inrv .strow{background:var(--surface);border:1px solid var(--line)}
+.stwrap{overflow:hidden;flex:none}
+button.strow{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.strow.next{border-color:var(--primary)!important}
+.strow.later .stmk,.strow.later .t{opacity:.6}
+.stmk.prg{border:0;position:relative;place-items:center}
+.stmk .rg{grid-area:1/1;width:34px;height:34px;transform:rotate(-90deg)}
+.stmk.prg b{grid-area:1/1;font-size:11px;color:var(--muted)}
+.rg .bg{fill:none;stroke:var(--line);stroke-width:3}
+.rg .fg{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round}
+.stdone{margin:0 14px;width:calc(100% - 28px);display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:left;font:inherit;color:var(--text)}
+.stdone .fl{width:40px;height:40px;border-radius:12px;display:grid;place-content:center;background:var(--primary-soft);flex:none}
+.stdone .fl svg{width:30px;height:30px}
+.stdone .t{flex:1;display:grid;gap:1px}.stdone .t b{font-size:14px}.stdone .t span{font-size:12.5px;color:var(--muted)}
+.stdone.pre,.stdlbl.pre{display:none}
 .rpnote.stnote{margin:8px 22px 4px;font-size:12.5px}
 .ringwrap .center{cursor:pointer;border-radius:50%}
 .ringwrap .center:active .ring{transform:rotate(-90deg) scale(.97)}
@@ -5193,10 +5207,13 @@ function starterSlotHTML(){
   return `<button type="button" class="slot starter" data-act="st-open" aria-label="新手小任務第 ${n + 1} 個，共 6 個：${title}，點一下看全部"><span class="badge">${ST_STAMP}</span><span class="t"><span class="lbl">新手小任務 · ${n}/6</span><b>${title}</b><span>${stSubText(id)}</span>${dots}
     <span class="stcard" aria-hidden="true">${ST_TASKS.map(([x]) => `<i class="${s.done[x] ? 'done' : x === id ? 'cur' : ''}" data-st="${x}">${s.done[x] ? '✓' : ''}</i>`).join('')}</span></span>${ico('chev')}</button>`;
 }
-function stRowsHTML(){
-  const s = stD();
+const ST_C = 2 * Math.PI * 15;   // 進度小圓環的周長
+function stRowsHTML(inrv){   // inrv：回顧 → 挑戰分頁（做完的可以點、小豬會講那個章）
+  const s = stD(), cur = (stCur() || [])[0];
   return ST_TASKS.map(([id, t, need]) => { const d = s.done[id], p = Math.min(need, stProg(id));
-    return `<div class="strow${d ? ' done' : ''}"><span class="stmk">${d ? ST_STAMP : `<b>${p}/${need}</b>`}</span><span class="t"><b>${t}</b><span>${d ? `${md(d)} 完成` : stSubText(id)}</span></span></div>`; }).join('');
+    const mk = d ? ST_STAMP : `<svg class="rg" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/>${p ? `<circle class="fg" cx="18" cy="18" r="15" style="stroke-dasharray:${(p / need * ST_C).toFixed(1)} ${ST_C.toFixed(1)}"/>` : ''}</svg><b>${p}/${need}</b>`;
+    const cls = `strow${d ? ' done' : id === cur ? ' next' : ' later'}`, inner = `<span class="stmk${d ? '' : ' prg'}">${mk}</span><span class="t"><b>${t}</b><span>${d ? `${md(d)} 完成` : stSubText(id)}</span></span>`;
+    return d && inrv ? `<button type="button" class="${cls}" data-act="st-say" data-st="${id}" aria-label="${t}，${md(d)} 完成">${inner}</button>` : `<div class="${cls}" data-st="${id}">${inner}</div>`; }).join('');
 }
 function starterSheet(){
   const s = stD(), n = ST_TASKS.filter(([id]) => s.done[id]).length;
@@ -5411,10 +5428,12 @@ function reviewHTML(){
   if (seg === 'st') return `${top}${statsHTML()}`;
   if (seg === 'ch') {
     const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
-    const stOn = starterOn();
-    return `${top}${chOfferHTML('inrv')}${stOn ? `<div class="rplbl">新手小任務 · ${ST_TASKS.filter(([id]) => stD().done[id]).length}/6</div><div class="stlist inrv">${stRowsHTML()}</div><p class="rpnote stnote">做到了自動蓋章，6 個都完成送小豬的衣服「小花」。</p>` : ''}<div class="rplbl">進行中 · ${on.length}/2</div>
+    const st = stD(), stOn = starterOn(), stFin = !!st.all && dayDiff(st.all, t) <= 7, stFirst = stFin && localStorage.getItem('plinky.stAll') !== st.all;
+    const stList = stOn || stFirst ? `<div class="stwrap"${stFirst ? ' data-stfin' : ''}><div class="rplbl">新手小任務 · ${ST_TASKS.filter(([id]) => st.done[id]).length}/6</div><div class="stlist inrv">${stRowsHTML(true)}</div><p class="rpnote stnote">做到了自動蓋章，6 個都完成送小豬的衣服「小花」。</p></div>` : '';
+    const stCard = stFin ? `<div class="rplbl stdlbl${stFirst ? ' pre' : ''}">新手小任務</div><button type="button" class="stdone${stFirst ? ' pre' : ''}" data-act="wardrobe"><span class="fl"><svg viewBox="0 0 28 28" aria-hidden="true">${WEAR.find(w => w[0] === 'flower')[3]}</svg></span><span class="t"><b>6 個都完成了</b><span>${md(st.all)} 做完 · 小花放進衣櫃了，點這裡去看</span></span>${ico('chev')}</button>` : '';
+    return `${top}${chOfferHTML('inrv')}${stList}${stCard}<div class="rplbl">進行中 · ${on.length}/2</div>
       ${on.length ? `<div class="rplist">${on.map(c => `<button type="button" class="rprow" data-chid="${c.id}" data-act="ch-sheet"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`).join('')}</div>`
-        : stOn ? `<p class="rpnote stnote">${rvRecDays() < 7 ? `還沒有。記滿 7 天後（還差 ${7 - rvRecDays()} 天），我每週會從你的帳裡挑一個小挑戰。` : '還沒有。每週我會從你的帳裡挑一個小挑戰，出現在首頁。'}</p>`
+        : stOn || stFin ? `<p class="rpnote stnote">${rvRecDays() < 7 ? `還沒有。記滿 7 天後（還差 ${7 - rvRecDays()} 天），我每週會從你的帳裡挑一個小挑戰。` : '還沒有。每週我會從你的帳裡挑一個小挑戰，出現在首頁。'}</p>`
         : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b><span class="ln">${rvRecDays() < 7 ? `<span>記滿 7 天後（還差 ${7 - rvRecDays()} 天），</span><span>我每週會從你的帳裡挑一個小挑戰。</span>` : `<span>每週我會從你的帳裡挑一個小挑戰，</span><span>出現在首頁；週報告的建議也能接。</span>`}</span><small>一週最多 2 個</small></div>`}
       ${past.length ? `<div class="rplbl">做過的</div><div class="rplist">${past.map(c => `<div class="rprow"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c, true)}</b><span>${chResText(c)}</span></span><span class="rpres ${c.st === 'done' ? 'y' : ''}">${c.st === 'done' ? '做到了' : '差一點'}</span></div>`).join('')}</div>` : ''}
       <p class="rpnote rpfoot"><span>App 用項目名稱和分類自動算，不用自己打勾。</span><span>做到了，首頁的小豬會替你高興。</span></p>`;
@@ -5563,9 +5582,49 @@ function rpFx(root, first){
   }
 }
 function reviewAfter(v, tabChanged){
+  if ((S.rvTab || 'rp') === 'ch') stRvFx(v, tabChanged || S.rvSegAnim);
   if (rvRM()) return;
   if (tabChanged || S.rvSegAnim) { rpFx(v); S.rvSegAnim = false; }
   const pig = v.querySelector('.rvwtop .minipig'); if (tabChanged && pig) pig.animate([{transform:'translateY(-30px) rotate(-12deg)', opacity:0}, {transform:'translateY(3px) scale(1.08,.9)', opacity:1, offset:.7}, {transform:'none'}], {duration:620, delay:120, easing:'ease-out', fill:'backwards'});
+}
+// 回顧 → 挑戰的新手小任務（v62）：一列列浮上來、章蓋一下、小圓環畫到目前進度；上次看過以後才完成的，章從大蓋下去、那列閃一下粉色；
+// 下一個要做的那列亮一圈；6 個都完成第一次看到時，清單收起來換成「6 個都完成了」卡片、小花飄出來。看過的記在 localStorage（plinky.stSeen、plinky.stAll）。
+function stRvFx(v, ent){
+  const s = stD(), done = ST_TASKS.map(([id]) => id).filter(id => s.done[id]);
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('plinky.stSeen') || '[]'); } catch (e) {}
+  const fresh = done.filter(id => !seen.includes(id)); localStorage.setItem('plinky.stSeen', JSON.stringify(done));
+  const wrap = v.querySelector('.stwrap'), fin = wrap && wrap.hasAttribute('data-stfin');
+  const showCard = () => { v.querySelectorAll('.stdone.pre, .stdlbl.pre').forEach(e => e.classList.remove('pre')); if (s.all) localStorage.setItem('plinky.stAll', s.all); };
+  if (rvRM()) { if (fin) { wrap.remove(); showCard(); } return; }
+  if (!wrap) return;
+  const rows = [...wrap.querySelectorAll('.strow')], soft = getComputedStyle(document.documentElement).getPropertyValue('--primary-soft').trim() || '#F7E3EA', E2 = 'cubic-bezier(.16,1,.3,1)';
+  if (ent) rows.forEach((r, i) => r.animate([{opacity:0, transform:'translateY(14px)'}, {opacity:1, transform:'none'}], {duration:420, delay:80 + i * 55, easing:E2, fill:'backwards'}));
+  const base = ent ? 80 + rows.length * 55 : 0;
+  rows.forEach((r, i) => {
+    const id = r.dataset.st, mk = r.querySelector('.stmk');
+    if (r.classList.contains('done')) {
+      if (fresh.includes(id)) {
+        mk.animate([{transform:'scale(2.6) rotate(-24deg)', opacity:0}, {transform:'scale(.82) rotate(4deg)', opacity:1, offset:.6}, {transform:'none'}], {duration:560, delay:base + 200 + i * 120, easing:'ease-out', fill:'backwards'});
+        r.animate([{background:soft}, {background:soft, offset:.4}, {}], {duration:1400, delay:base + 260 + i * 120, easing:'ease-out'});
+      } else if (ent) mk.animate([{transform:'scale(1.25)'}, {transform:'none'}], {duration:320, delay:base + i * 40, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'});
+    } else if (ent) {
+      const fg = r.querySelector('.rg .fg'); if (fg) fg.animate([{strokeDasharray:`0 ${ST_C}`}, {strokeDasharray:fg.style.strokeDasharray}], {duration:700, delay:base + i * 40, easing:E2, fill:'backwards'});
+    }
+  });
+  const nx = wrap.querySelector('.strow.next'); if (nx && (ent || fresh.length)) nx.animate([{boxShadow:`0 0 0 0 ${soft}`}, {boxShadow:`0 0 0 6px ${soft}`, offset:.4}, {boxShadow:'0 0 0 0 transparent'}], {duration:900, delay:base + 350 + fresh.length * 120});
+  if (fin) setTimeout(() => {   // 全部完成：清單收起來 → 完成卡片彈出來、小花往上飄
+    const h = wrap.offsetHeight;
+    wrap.animate([{height:h + 'px', opacity:1}, {height:'0px', opacity:0}], {duration:480, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'}).onfinish = () => {
+      wrap.remove(); showCard();
+      const card = v.querySelector('.stdone'); if (!card) return;
+      card.animate([{opacity:0, transform:'scale(.9) translateY(10px)'}, {opacity:1, transform:'scale(1.03)', offset:.65}, {transform:'none'}], {duration:520, easing:'ease-out'});
+      const fl = card.querySelector('.fl svg'), b = fl.getBoundingClientRect(), f = fl.cloneNode(true);
+      Object.assign(f.style, {position:'fixed', left:b.left + 'px', top:b.top + 'px', width:b.width + 'px', height:b.height + 'px', zIndex:60, pointerEvents:'none'}); document.body.appendChild(f);
+      f.animate([{transform:'none', opacity:1}, {transform:'translate(10px,-60px) rotate(40deg) scale(1.4)', opacity:1, offset:.6}, {transform:'translate(-6px,-110px) rotate(90deg) scale(.8)', opacity:0}], {duration:1300, delay:250, easing:'ease-out'}).onfinish = () => f.remove();
+      burst(card.querySelector('.fl'));
+      const pig = v.querySelector('.rvwtop .minipig'); pigHop(pig, true); sayIn($('rvw-say'), '新手畢業了～');
+    };
+  }, ent ? base + 900 : 600);
 }
 // 首頁的報告卡片：第一次出現時從下面滑上來、紙張圖示晃一下；挑戰卡片的次數格一格格長出來
 function rpHomeFx(v, tabChanged){
@@ -6165,6 +6224,9 @@ app.addEventListener('click', ev => {
     case 'goal-new': return goalSheet(null);
     case 'log-all': S.logAll = !S.logAll; return render();
     case 'st-open': return starterSheet();
+    case 'st-say': { const x = ST_TASKS.find(w => w[0] === d.st), dd = stD().done[d.st]; if (!x || !dd) return;
+      const mk = t.querySelector('.stmk'); if (mk && !rvRM()) mk.animate([{transform:'none'}, {transform:'rotate(-14deg) scale(1.15)', offset:.35}, {transform:'rotate(8deg)', offset:.7}, {transform:'none'}], {duration:460});
+      pigHop(document.querySelector('.rvwtop .minipig'), false); return sayIn($('rvw-say'), `${md(dd)} 蓋的：${x[1]}！`); }
     case 'cha-ok': return chOfferAct('ok');
     case 'cha-next': return chOfferAct('next');
     case 'cha-no': return chOfferAct('no');
