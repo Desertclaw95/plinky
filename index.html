@@ -133,6 +133,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .slot .acts2{display:flex;gap:6px;margin-top:8px}
 .slot .acts2 .btn{min-height:38px;padding:0 14px;font-size:14px}
 .slot.tall{align-items:flex-start}
+/* 新手小任務（v60） */
+.slot.starter{align-items:flex-start}
+.slot.starter .badge{color:var(--primary);background:color-mix(in oklab,var(--primary) 12%,var(--surface))}
+.slot.starter .badge svg{width:20px;height:20px}
+.slot.starter .t .lbl{font-size:11.5px;font-weight:600;color:var(--primary);letter-spacing:.02em}
+.slot.starter > .ico{align-self:center}
+.stcard{display:flex;gap:6px;margin-top:8px}
+.stcard i{width:20px;height:20px;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--muted) 55%,transparent);display:grid;place-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;line-height:1}
+.stcard i.done{background:var(--primary);border:1.5px solid var(--primary)}
+.stcard i.cur{border:1.5px solid var(--primary)}
+.stdays{display:flex;gap:5px;margin-top:6px}
+.stdays i{width:8px;height:8px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line)}
+.stdays i.on{background:#F2B544;border-color:#F2B544}
+.stlist{display:grid;gap:8px;margin:4px 0 12px}
+.strow{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
+.strow .t{display:grid;gap:1px;min-width:0}
+.strow .t b{font-size:14px;font-weight:600}
+.strow .t span{font-size:12.5px;color:var(--muted)}
+.stmk{width:34px;height:34px;flex:none;display:grid;place-content:center;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--muted) 55%,transparent);font-size:12px;color:var(--muted)}
+.strow.done .stmk{border:0;color:var(--primary)}
+.strow.done .stmk svg{width:30px;height:30px}
 .ringwrap .center{cursor:pointer;border-radius:50%}
 .ringwrap .center:active .ring{transform:rotate(-90deg) scale(.97)}
 .hintrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 18px 4px}
@@ -3336,7 +3357,8 @@ function helpPage(){
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
     <section><h3>收入</h3><p>收入不影響今天還能花，只會出現在明細的合計。</p></section>
     <section><h3>想買清單</h3><p>在「存錢」分頁按「加一個」，把想買的東西和大約的價錢放進來。3,000 以下隔天問你，3,000 以上等 3 天（也可以自己換 1、3、7 天）。時間到了，存錢頁和晚上回顧會問一次：「買了」會打開記一筆，金額和名字都帶好；「不要了」就是忍住了，存錢頁會寫這個月忍住多少；「再想想」過幾天再問。忍住的錢本來就會留在月底結餘、放進存錢筒，不會另外再加一次。</p></section>
-    <section><h3>每週的小挑戰</h3><p>記帳滿 14 天後，每週第一次打開時，我會從你的帳裡挑一個小挑戰放在首頁，例如「手搖這週最多 3 次」。只挑想花才花的分類、你設成要留意的項目，或晚上回顧覺得不值得的錢；目標只比平常少一點。按「好，試試看」就開始，「換一個」看別的，「這週不要」就這週不出現。做到了下次會再緊一點，沒做到就放鬆一點。週報告裡的建議也一樣可以接。</p></section>
+    <section><h3>新手小任務</h3><p>開始用的前 3 週，首頁會出現 6 個新手小任務，例如「連續記帳 3 天」「有 3 天沒超過額度」。不用按開始，做到了自動蓋章，小豬會慶祝；6 個都完成，解鎖小豬的衣服「小花」。點首頁那張卡片可以看全部。</p></section>
+    <section><h3>每週的小挑戰</h3><p>記帳滿 7 天後，每週第一次打開時，我會從你的帳裡挑一個小挑戰放在首頁（前兩週只挑很明顯的），例如「手搖這週最多 3 次」。只挑想花才花的分類、你設成要留意的項目，或晚上回顧覺得不值得的錢；目標只比平常少一點。按「好，試試看」就開始，「換一個」看別的，「這週不要」就這週不出現。做到了下次會再緊一點，沒做到就放鬆一點。週報告裡的建議也一樣可以接。</p></section>
     <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
     <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
     <section><h3>跟小豬玩</h3><ul>
@@ -3605,9 +3627,9 @@ function wardrobeSheet(){   // 小豬衣櫃：解鎖過的點一下戴上、再�
   const got = D.pigGot || [], k = pigWear(), bal = potBalance();
   openSheet(`${head('小豬衣櫃')}
     <div class="wardpig">${crownOn() ? rvPigSVG('happy').replace('</svg>', `${PIG_CROWN}</svg>`) : rvPigSVG('happy')}</div>
-    <p class="note-p">存錢筒存到 1 萬、3 萬、5 萬、10 萬，各解鎖一件。解鎖過就一直是你的，錢拿出來用也不會收回。現在存錢筒 NT$ ${fmt(bal)}。</p>
+    <p class="note-p">存錢筒存到 1 萬、3 萬、5 萬、10 萬，各解鎖一件；小花是完成 6 個新手小任務送的。解鎖過就一直是你的，錢拿出來用也不會收回。現在存錢筒 NT$ ${fmt(bal)}。</p>
     <div class="ward">${WEAR.map(([w, n, at, ic]) => { const lock = !got.includes(w);
-      return `<button type="button" data-act="wear" data-k="${w}" class="${lock ? 'lock' : ''}${k === w ? ' on' : ''}" ${lock ? 'aria-disabled="true"' : `aria-pressed="${k === w}"`}><svg viewBox="0 0 28 28" aria-hidden="true">${ic}</svg>${n}<small>${lock ? `存到 ${at / 10000} 萬` : k === w ? '戴著' : '點一下戴'}</small></button>`; }).join('')}</div>
+      return `<button type="button" data-act="wear" data-k="${w}" class="${lock ? 'lock' : ''}${k === w ? ' on' : ''}" ${lock ? 'aria-disabled="true"' : `aria-pressed="${k === w}"`}><svg viewBox="0 0 28 28" aria-hidden="true">${ic}</svg>${n}<small>${lock ? (at === Infinity ? '完成新手任務' : `存到 ${at / 10000} 萬`) : k === w ? '戴著' : '點一下戴'}</small></button>`; }).join('')}</div>
     <p class="note-p">${recStreak() >= 7 ? (k === 'hat' ? `已經連續記帳 ${recStreak()} 天；戴著帽子，所以皇冠先收起來。` : (crownOn() ? `已經連續記帳 ${recStreak()} 天，首頁小豬戴著皇冠。` : `已經連續記帳 ${recStreak()} 天，下次打開首頁，小豬就會戴上皇冠。`)) : `連續記帳 7 天，首頁小豬會戴上皇冠${recStreak() ? `；現在連續 ${recStreak()} 天` : ''}。`}</p>
     <div class="wardtips"><b>跟小豬玩</b><ul><li>點一下摸摸；連點 3、5、8 下有不同反應（存錢頁的小豬也是）</li><li>按住小豬可以拎起來</li><li>按住首頁的分類拖給牠，就是記一筆</li></ul></div>`, false);
 }
@@ -3677,7 +3699,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips','wish','chAuto'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips','wish','chAuto','starter'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -3885,6 +3907,7 @@ views.today.addEventListener('pointercancel', () => { heroSwipe = null; }, {pass
 views.list.addEventListener('scroll', () => { const h = views.list.querySelector('.listhead'); if (h) h.classList.toggle('stuck', views.list.scrollTop > 4); }, {passive:true});
 function render(opts = {}){
   const v = views[S.tab], sc = v.scrollTop;
+  if (S.tab === 'today') { const nw = starterTick(); if (nw) S.stNew = [...(S.stNew || []), ...nw]; }   // 新手小任務：在首頁才結算，完成的到首頁再慶祝
   if (S.tab === 'today') v.innerHTML = todayHTML();
   if (S.tab === 'list') v.innerHTML = listHTML();
   if (S.tab === 'save') v.innerHTML = saveHTML();
@@ -3899,7 +3922,7 @@ function render(opts = {}){
   if (S.tab === 'today' && S.rv && S.rvCard) rvStep(S.rv.step, false, false);
   if (S.tab === 'today') skyTick();
   if (S.tab === 'today') { const k = calc(), ts = S.tripSide && tripNow(); if (k && !ts) animateBig(opts.from ?? null, k.left); PIG.mount(v.querySelector('.yard'), k && !ts ? k.st : 'ok', D.entries.filter(e => e.date === todayStr() && e.type === 'out').length);
-    if (pigBoot && D.setupDone) { const nw = wearCheck(); if (nw) PIG.queue('unlock', nw[1]); } }
+    if (pigBoot && D.setupDone) { const nw = wearCheck(); if (nw) PIG.queue('unlock', nw[1]); starterCele(v); } }
   if (opts.focus) { const el = $(opts.focus); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 }
 
@@ -3916,6 +3939,7 @@ const PIG_ACC = {
   bow:'<g class="pa-bow"><path d="M300 190 l-34 -22 l2 40z M300 190 l34 -22 l-2 40z" fill="#F08A8A"/><circle cx="300" cy="190" r="10" fill="#D96B7E"/></g>',
   scarf:'<g class="pa-scarf"><path d="M318 352 q50 26 112 -6 l6 24 q-62 34 -124 4z" fill="#5B7DB1"/><path d="M350 372 l-8 52 l20 4 l6 -50z" fill="#4A6A9E"/></g>',
   hat:'<g class="pa-hat"><path d="M210 186 q40 -10 110 0 l-14 -60 q-40 -16 -80 0z" fill="#8E6A9E"/><rect x="190" y="176" width="150" height="16" rx="8" fill="#6F4F80"/><circle cx="268" cy="118" r="12" fill="#F2B544"/></g>',
+  flower:'<g class="pa-flower">' + [0, 72, 144, 216, 288].map(a => `<circle cx="${(340 + 15 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(208 + 15 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="12" fill="#FFF4F7" stroke="#E79BB0" stroke-width="3"/>`).join('') + '<circle cx="340" cy="208" r="9" fill="#F2B544"/></g>',
   glasses:'<g class="pa-glasses"><rect x="296" y="250" width="44" height="32" rx="10" fill="#1E2533"/><path d="M340 262 h22" stroke="#1E2533" stroke-width="7"/><rect x="304" y="256" width="12" height="6" rx="3" fill="#fff" opacity=".5"/></g>'
 };
 const PIG_STRAW = '<g class="pa-straw" transform="rotate(-6 266 184)"><ellipse cx="266" cy="184" rx="94" ry="18" fill="#E7B95C"/><path d="M212 182 q4 -62 54 -62 q50 0 54 62z" fill="#F1CB72"/><path d="M214 168 q52 13 104 0 l2 13 q-54 13 -108 0z" fill="#C9545F"/></g>';   // 出遊時首頁小豬戴的草帽（蓋過衣櫃的帽子，結束就拿掉）
@@ -3924,6 +3948,7 @@ const WEAR = [   // [代號, 名稱, 存錢筒要到多少, 衣櫃小圖]
   ['bow', '蝴蝶結', 10000, '<path d="M14 12 l-9 -6 v12z M14 12 l9 -6 v12z" fill="#F08A8A"/><circle cx="14" cy="12" r="3" fill="#D96B7E"/>'],
   ['scarf', '圍巾', 30000, '<path d="M3 9 q11 6 22 0 v5 q-11 6 -22 0z" fill="#5B7DB1"/><path d="M16 14 l-2 10 h4 l1 -9z" fill="#4A6A9E"/>'],
   ['hat', '帽子', 50000, '<path d="M7 18 q7 -2 14 0 l-2 -10 q-5 -3 -10 0z" fill="#8E6A9E"/><rect x="4" y="17" width="20" height="4" rx="2" fill="#6F4F80"/>'],
+  ['flower', '小花', Infinity, '<g fill="#FFF4F7" stroke="#E79BB0" stroke-width="1.2"><circle cx="14" cy="8.5" r="4"/><circle cx="19.2" cy="12.3" r="4"/><circle cx="17.2" cy="18.4" r="4"/><circle cx="10.8" cy="18.4" r="4"/><circle cx="8.8" cy="12.3" r="4"/></g><circle cx="14" cy="14" r="3.2" fill="#F2B544"/>'],   // 新手小任務 6 個都完成才有（存錢筒多少都不會解鎖）
   ['glasses', '墨鏡', 100000, '<rect x="3" y="10" width="9" height="7" rx="2.5" fill="#1E2533"/><rect x="16" y="10" width="9" height="7" rx="2.5" fill="#1E2533"/><path d="M12 13 h4" stroke="#1E2533" stroke-width="2"/>']
 ];
 const pigWear = () => D && D.pigWear && (D.pigGot || []).includes(D.pigWear) && PIG_ACC[D.pigWear] ? D.pigWear : '';
@@ -4058,7 +4083,7 @@ const PIG = (() => {
   const LINES = {ok:['今天很穩喔', '還能吃頓好的～', '錢錢有存起來', '今天也慢慢來', '照這樣就很好', '今天過得還不錯吧'], tight:['今天剩不多囉', '今天快用完了', '今天還剩一點點'], over:['明天起慢慢補回來', '沒關係啦', '明天再一起加油']};
   const any = a => a[Math.random() * a.length | 0];
   const SAVE_LINES = {ok:['照這樣存得到喔', '存錢中～'], tight:['存錢的計畫還在進行'], over:['想存的錢還在喔']};
-  const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : any((LINES[P.st] || LINES.ok).concat(D.savePlan > 0 ? SAVE_LINES[P.st] || [] : []));
+  const line = () => P.today === 0 && new Date().getHours() >= 12 ? '今天還沒記帳喔' : (Math.random() < .3 && starterHint()) || any((LINES[P.st] || LINES.ok).concat(D.savePlan > 0 ? SAVE_LINES[P.st] || [] : []));
   const roam = () => maxX() - minX() > 140;   // 小豬夠小、可以走整條進度條
   let sliding = false;
   function placeBubble(){   // 跟在小豬旁邊：小豬在左半邊就放右邊，反之放左邊
@@ -4957,8 +4982,8 @@ function chResText(c){
 /* ---- 每週的小挑戰：App 自己從帳裡找（2026-12-14，plinky-v59）----
    使用者不想自己設定，所以這週第一次打開時 App 挑好最多 3 個候選，首頁卡片位置問一個：「好／換一個／這週不要」。
    只從想花才花的分類、要留意的項目、晚上回顧覺得不值得／衝動的錢裡找；必要的不碰。目標只少一點點（次數少 1、金額少一成五）。
-   同一件事上次做到了就再緊一點，沒做到就鬆一點。一週只出一個；新手期（記帳不到 14 天）不出。資料 D.chAuto（跟著設定同步）。 */
-function chCands(wk){
+   同一件事上次做到了就再緊一點，沒做到就鬆一點。一週只出一個；記帳不到 7 天不出，不到 14 天只出很明顯的。資料 D.chAuto（跟著設定同步）。 */
+function chCands(wk, strict){   // strict：記帳還不到 14 天，只出很明顯的（次數類、平常一週 3 次以上）
   const from = addDays(wk, -28), to = addDays(wk, -1), st = D.startDate && D.startDate > from ? D.startDate : from;
   const weeks = Math.max(1, (dayDiff(st, to) + 1) / 7), es = rvOuts().filter(e => e.date >= from && e.date <= to);
   const bad = {}; rvOuts().filter(e => e.date >= addDays(wk, -90) && e.date <= to && (e.worth === 'bad' || e.why === 'impulse')).forEach(e => { bad['c:' + e.c] = (bad['c:' + e.c] || 0) + 1; bad['i:' + e.n] = (bad['i:' + e.n] || 0) + 1; });
@@ -4984,13 +5009,13 @@ function chCands(wk){
     if (avg >= 300) { const c = {k:'cat', c:cid}, base = r100(avg), max = tune(c, r100(avg * .85), base);
       if (max != null && !busy.has(chKey(c))) out.push({...c, max, base, save:base - max, why:b ? 'bad' : '', score:30 + b * 12 + avg / 100}); }
   });
-  return out.sort((a, b) => b.score - a.score).slice(0, 3).map(({score, ...x}) => x);
+  return out.filter(x => !strict || (chCnt(x) && x.base >= 3)).sort((a, b) => b.score - a.score).slice(0, 3).map(({score, ...x}) => x);
 }
 function chAutoGen(){
   const wk = weekStart(todayStr()), A = D.chAuto;
   if (A && A.wk === wk) return false;
-  if (rvRecDays() < 14) return false;
-  D.chAuto = {wk, list:chCands(wk), i:0, st:'offer'}; if (!D.chAuto.list.length) D.chAuto.st = 'none';
+  if (rvRecDays() < 7) return false;
+  D.chAuto = {wk, list:chCands(wk, rvRecDays() < 14), i:0, st:'offer'}; if (!D.chAuto.list.length) D.chAuto.st = 'none';
   return true;
 }
 function chOffer(){   // 這週還沒回答、還有名額的候選
@@ -5090,6 +5115,98 @@ function wishHTML(){
   const empty = '<div class="wempty"><b>看到想買的，先放進來</b><span>過一天再決定要不要買，很多時候就不想要了。忍住的錢，這裡會幫你記著。</span></div>';
   return `<div class="sect-h"><h2 class="sect">想買清單</h2><button type="button" class="linkbtn" data-act="wish-new">${ico('plus')}加一個</button></div>
     <div class="panel wishp">${wait.length ? wait.map(row).join('') : empty}${hist}</div>`;
+}
+
+/* ---- 新手小任務（2026-12-14，plinky-v60）----
+   真的挑戰要有帳才挑得準，新手前幾天會覺得沒東西可玩，所以開始用的前 3 週，首頁卡片位置先放 6 個不用歷史資料的小任務，
+   照順序一個一個出、自動算、不用按開始；每完成一個蓋一個章、小豬放彩帶；6 個都完成解鎖衣服「小花」。
+   「沒超過額度」的那一天：晚上回顧時間後、今天有記帳、今天還能花 ≥ 0，就記下那天（D.starter.ok）。資料 D.starter（跟著設定同步）。 */
+const ST_TASKS = [
+  ['rec3', '連續記帳 3 天', 3],
+  ['under1', '今天不超過額度', 1],
+  ['under3', '有 3 天沒超過額度', 3],
+  ['item5', '記帳時選常用項目 5 次', 5],
+  ['rv3', '晚上回顧做 3 天', 3],
+  ['wish1', '放一樣東西進想買清單', 1]
+];
+const stD = () => D.starter || (D.starter = {done:{}, ok:[]});
+function starterOn(){ return !!(D.setupDone && D.startDate && !stD().all && dayDiff(D.startDate, todayStr()) < 21); }
+function stBestRun(){   // 開始用以來最長連續記帳幾天
+  const s = new Set(D.entries.filter(e => !e.fixedId).map(e => e.date)); let best = 0, n = 0;
+  for (let d = D.startDate; d <= todayStr(); d = addDays(d, 1)) { n = s.has(d) ? n + 1 : 0; best = Math.max(best, n); }
+  return best;
+}
+function stProg(id){
+  const s = stD();
+  switch (id) {
+    case 'rec3': return stBestRun();
+    case 'under1': case 'under3': return s.ok.length;
+    case 'item5': return D.entries.filter(e => e.type === 'out' && !e.fixedId && e.date >= D.startDate && e.n !== catOf(e.c).n).length;
+    case 'rv3': return Object.values((D.rv && D.rv.log) || {}).filter(v => v.done).length;
+    case 'wish1': return wishes().length;
+  }
+  return 0;
+}
+const stNeed = id => (ST_TASKS.find(x => x[0] === id) || [])[2] || 1;
+const stCur = () => ST_TASKS.find(([id]) => !stD().done[id]);
+function starterTick(){   // 回傳這次新完成的任務代號（'all'＝全部完成）
+  if (!starterOn()) return null;
+  const s = stD(), t = todayStr(), k = calc(); let ch = false;
+  if (k && !s.ok.includes(t) && new Date().getHours() >= rvHour() && k.left >= 0 && D.entries.some(e => e.date === t && e.type === 'out' && !e.fixedId)) { s.ok.push(t); ch = true; }
+  const nw = ST_TASKS.filter(([id, , need]) => !s.done[id] && stProg(id) >= need).map(([id]) => id);
+  nw.forEach(id => { s.done[id] = t; ch = true; });
+  if (ST_TASKS.every(([id]) => s.done[id])) { s.all = t; D.pigGot = [...new Set([...(D.pigGot || []), 'flower'])]; if (!pigWear()) D.pigWear = 'flower'; nw.push('all'); ch = true; }
+  if (ch) save();
+  return nw.length ? nw : null;
+}
+function stSubText(id){
+  const p = stProg(id), need = stNeed(id), left = need - p, h = new Date().getHours() >= rvHour();
+  switch (id) {
+    case 'rec3': return p ? `最長連續 ${p} 天，還差 ${left} 天` : '今天記一筆就是第 1 天';
+    case 'under1': return h ? '今天有記帳、沒超過額度就算' : `晚上 ${rvHour() - 12} 點後，今天有記帳、沒超過額度就算`;
+    case 'under3': return `已經 ${p} 天，還差 ${left} 天`;
+    case 'item5': return `已經 ${p} 次 · 記帳時點分類下面的常用項目`;
+    case 'rv3': return `已經 ${p} 天 · 晚上 ${rvHour() - 12} 點後卡片右上角`;
+    case 'wish1': return '在「存錢」分頁的想買清單按「加一個」';
+  }
+  return '';
+}
+const ST_STAMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 12.5l2.6 2.6L16 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function starterSlotHTML(){
+  if (!starterOn()) return '';
+  const cur = stCur(); if (!cur) return '';
+  const s = stD(), n = ST_TASKS.filter(([id]) => s.done[id]).length, [id, title, need] = cur;
+  const dots = id === 'under3' ? `<span class="stdays" aria-hidden="true">${Array.from({length:3}, (_, i) => `<i class="${i < s.ok.length ? 'on' : ''}"></i>`).join('')}</span>` : '';
+  return `<button type="button" class="slot starter" data-act="st-open" aria-label="新手小任務第 ${n + 1} 個，共 6 個：${title}，點一下看全部"><span class="badge">${ST_STAMP}</span><span class="t"><span class="lbl">新手小任務 · ${n}/6</span><b>${title}</b><span>${stSubText(id)}</span>${dots}
+    <span class="stcard" aria-hidden="true">${ST_TASKS.map(([x]) => `<i class="${s.done[x] ? 'done' : x === id ? 'cur' : ''}" data-st="${x}">${s.done[x] ? '✓' : ''}</i>`).join('')}</span></span>${ico('chev')}</button>`;
+}
+function starterSheet(){
+  const s = stD(), n = ST_TASKS.filter(([id]) => s.done[id]).length;
+  openSheet(`${head('新手小任務')}
+    <p class="note-p">開始用的前 3 週，先做這幾件小事。不用按開始，做到了我就幫你蓋章。6 個都完成，解鎖小豬的衣服「小花」。</p>
+    <div class="stlist">${ST_TASKS.map(([id, t, need]) => { const d = s.done[id], p = Math.min(need, stProg(id));
+      return `<div class="strow${d ? ' done' : ''}"><span class="stmk">${d ? ST_STAMP : `<b>${p}/${need}</b>`}</span><span class="t"><b>${t}</b><span>${d ? `${md(d)} 完成` : stSubText(id)}</span></span></div>`; }).join('')}</div>
+    <p class="note-p">已經完成 ${n} 個${s.all ? '，小花解鎖了，在設定的小豬衣櫃' : ''}。記帳滿一週後，我也會開始從你的帳裡挑真正的小挑戰。</p>
+    <div class="acts"><button type="button" class="btn" data-act="close-sheet">好</button></div>`);
+}
+function starterCele(v){   // 首頁：剛完成的新手任務蓋章、小豬慶祝（全部完成＝解鎖小花）
+  const nw = S.stNew; S.stNew = null; if (!nw || !nw.length) return false;
+  const ids = nw.filter(x => x !== 'all');
+  if (!rvRM()) ids.forEach((id, i) => { const el = v.querySelector(`.stcard i[data-st="${id}"]`); if (el) el.animate([{transform:'scale(2.6) rotate(-24deg)', opacity:0}, {transform:'scale(.82) rotate(4deg)', opacity:1, offset:.6}, {transform:'none'}], {duration:560, delay:350 + i * 180, easing:'ease-out', fill:'backwards'}); });
+  if (nw.includes('all')) { PIG.queue('cheer', '新手任務全部完成，你已經是記帳高手了'); PIG.queue('unlock', '小花'); }
+  else if (ids.length) PIG.queue('cheer', `蓋章！${(ST_TASKS.find(x => x[0] === ids[ids.length - 1]) || [])[1]}`);
+  return true;
+}
+/* 新手期間首頁小豬偶爾提一下已經能用的東西（一天最多一句） */
+function starterHint(){
+  if (!starterOn() || localStorage.getItem('plinky.stHint') === todayStr()) return '';
+  const opts = [];
+  if (!wishes().length) opts.push('看到想買的，先丟想買清單');
+  if (!(D.goals || []).length) opts.push('設個存錢目標，我幫你看進度');
+  const c = stCur(); if (c) opts.push(`新手任務：${c[1]}`);
+  if (!opts.length) return '';
+  localStorage.setItem('plinky.stHint', todayStr());
+  return opts[Math.random() * opts.length | 0];
 }
 
 /* ---- 產生週報告 ---- */
@@ -5233,7 +5350,7 @@ function rpSlotHTML(){
   const t = todayStr(), on = chOn().filter(c => c.wk <= t);
   const c = on.sort((a, b) => chUsed(b) / b.max - chUsed(a) / a.max)[0] || chOn()[0];
   if (c) return `<button type="button" class="slot" data-act="ch-go" data-chid="${c.id}"><span class="badge">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`;
-  return '';
+  return starterSlotHTML();
 }
 
 /* ---- 小豬（回顧分頁和報告頁）---- */
@@ -5279,7 +5396,7 @@ function reviewHTML(){
     const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
     return `${top}${chOfferHTML('inrv')}<div class="rplbl">進行中 · ${on.length}/2</div>
       ${on.length ? `<div class="rplist">${on.map(c => `<button type="button" class="rprow" data-chid="${c.id}" data-act="ch-sheet"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`).join('')}</div>`
-        : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b><span class="ln">${rvRecDays() < 14 ? `<span>記滿 14 天後（還差 ${14 - rvRecDays()} 天），</span><span>我每週會從你的帳裡挑一個小挑戰。</span>` : `<span>每週我會從你的帳裡挑一個小挑戰，</span><span>出現在首頁；週報告的建議也能接。</span>`}</span><small>一週最多 2 個</small></div>`}
+        : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b><span class="ln">${rvRecDays() < 7 ? `<span>記滿 7 天後（還差 ${7 - rvRecDays()} 天），</span><span>我每週會從你的帳裡挑一個小挑戰。</span>` : `<span>每週我會從你的帳裡挑一個小挑戰，</span><span>出現在首頁；週報告的建議也能接。</span>`}</span><small>一週最多 2 個</small></div>`}
       ${past.length ? `<div class="rplbl">做過的</div><div class="rplist">${past.map(c => `<div class="rprow"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c, true)}</b><span>${chResText(c)}</span></span><span class="rpres ${c.st === 'done' ? 'y' : ''}">${c.st === 'done' ? '做到了' : '差一點'}</span></div>`).join('')}</div>` : ''}
       <p class="rpnote rpfoot"><span>App 用項目名稱和分類自動算，不用自己打勾。</span><span>做到了，首頁的小豬會替你高興。</span></p>`;
   }
@@ -6028,6 +6145,7 @@ app.addEventListener('click', ev => {
     }
     case 'goal-new': return goalSheet(null);
     case 'log-all': S.logAll = !S.logAll; return render();
+    case 'st-open': return starterSheet();
     case 'cha-ok': return chOfferAct('ok');
     case 'cha-next': return chOfferAct('next');
     case 'cha-no': return chOfferAct('no');
@@ -6087,7 +6205,7 @@ app.addEventListener('click', ev => {
     case 'splash': localStorage.setItem('plinky.splashMode', {full:'day', day:'short', short:'off', off:'full'}[localStorage.getItem('plinky.splashMode') || 'full']); return refreshSettings();
     case 'wardrobe': return wardrobeSheet();
     case 'wear': {
-      const k = d.k; if (!(D.pigGot || []).includes(k)) return toast(`存錢筒存到 NT$ ${fmt((WEAR.find(w => w[0] === k) || [])[2] || 0)} 就會解鎖`);
+      const k = d.k; if (!(D.pigGot || []).includes(k)) return toast(k === 'flower' ? '完成 6 個新手小任務就會解鎖' : `存錢筒存到 NT$ ${fmt((WEAR.find(w => w[0] === k) || [])[2] || 0)} 就會解鎖`);
       const y = ($('full').querySelector('.view') || {}).scrollTop || 0;
       D.pigWear = pigWear() === k ? '' : k; save(); render(); refreshSettings();
       const fv = $('full').querySelector('.view'); if (fv) fv.scrollTop = y;
@@ -6361,8 +6479,9 @@ splashDone.then(() => setTimeout(() => {
   const nw = wearCheck(); if (nw) localStorage.setItem('plinky.unlockSay', nw[1]);
   const last = settled0[settled0.length - 1], net = last ? last.plan + (last.left > 0 ? last.left : -last.used) : 0;
   if (net > 0) return PIG.queue('settle', `${+last.k.slice(5)} 月存下 ${fmt(net)} 了～`);
+  if (starterCele(views.today)) return;
   const since = addDays(todayStr(), -14), done = chs().filter(c => c.st === 'done' && !c.cele && addDays(c.wk, 6) >= since);
-  if (done.length) { const c = done[done.length - 1]; c.cele = 1; save(); return PIG.queue('cheer', `做到了～ ${c.k === 'item' ? `${c.n} 一週最多 ${c.max} 次` : `${catOf(c.c).n} 一週 ${fmt(c.max)} 以內`}`); }
+  if (done.length) { const c = done[done.length - 1]; c.cele = 1; save(); return PIG.queue('cheer', `做到了～ ${chTitle(c, true).replace(/&amp;/g, '&')}`); }
   const un = localStorage.getItem('plinky.unlockSay'); if (un) { localStorage.removeItem('plinky.unlockSay'); return PIG.queue('unlock', un); }
   const n = recStreak(); if (n >= 7 && pigWear() !== 'hat' && localStorage.getItem('plinky.crown') !== recStreak.from) return PIG.queue('crown', {txt:`連續記帳 ${n} 天了～`, k:recStreak.from});
   if (rpNew0 && rpUnseen()) PIG.say(rpUnseen().kind === 'm' ? '月報告好了喔' : '週報告好了喔', 3000);
