@@ -391,6 +391,38 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .orow .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;flex-wrap:nowrap}
 .otk{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}
 .otk.soft{border-color:transparent;background:none;color:var(--muted);font-weight:500;padding:0 8px}
+/* 2026-12-14 欠款優化：明細列下面的細條、修改紀錄裡一人一行、欠款面板同一個人合成一行 */
+.row.hasowe{border-bottom:0}
+.dstrip{padding:0 0 9px 42px;border-bottom:1px solid var(--line);overflow:hidden}
+.dstrip:last-child{border-bottom:0}
+.dstrip .in{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 11px;border-radius:12px;background:var(--surface-2);font-size:12.5px;color:var(--ink-soft)}
+.dstrip .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dstrip .tx b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+.otk.pri{border-color:var(--primary);color:var(--primary-ink)}
+.otk.pri:active{background:var(--primary-soft)}
+.owebox.ed{margin:0 0 12px;gap:0}
+.oprow{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+.oprow+.oplinks+.oprow,.oprow.closed+.oprow{border-top:1px solid var(--line)}
+.oprow .t{flex:1;min-width:0}
+.oprow .t b{display:block;font-size:14px;font-weight:500}
+.oprow .t span{display:block;font-size:12px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.oprow.closed{opacity:.6;padding-bottom:8px}
+.owebox .oprow .av{background:var(--surface)}
+.oplinks{display:flex;gap:16px;padding:0 0 8px 46px}
+.oplinks .linkbtn{min-height:28px;padding:0;font-size:12.5px;font-weight:500;color:var(--muted)}
+.oper{padding:0}
+.oper .opbtn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.oper .t b{display:flex;align-items:center}
+.caret{display:inline-block;width:7px;height:7px;border-right:1.6px solid var(--hint);border-bottom:1.6px solid var(--hint);transform:rotate(-45deg);margin:0 0 1px 8px;transition:transform .25s var(--ease)}
+.oper.open .caret{transform:rotate(45deg) translate(-1px,-1px)}
+.oper.open{border-bottom:0}
+.osub{margin:0 0 6px 46px;padding:0 0 6px 10px;border-left:2px solid var(--line);border-bottom:1px solid var(--line)}
+.osub:last-of-type{border-bottom:0}
+.osrow{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px}
+.osrow .st{flex:1;min-width:0;color:var(--ink-soft)}
+.osrow .st small{display:block;color:var(--muted);font-size:11.5px}
+.osrow .sa{font-variant-numeric:tabular-nums;font-weight:600;margin-right:2px}
+.osub .linkbtn{min-height:30px;padding:0;font-size:12.5px;font-weight:500;color:var(--muted)}
 .owenote{font-size:12.5px;color:var(--muted);line-height:1.6;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .owenums{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13.5px}
 .owenums div{display:flex;justify-content:space-between;gap:8px}
@@ -1839,7 +1871,8 @@ function rowHTML(e, button, noTrip){
   const inner = `<span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span>
     <span class="n"><b>${esc(e.n)}${tag}</b><span>${sub}</span></span>
     <span class="a ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : ''}NT$ ${fmt(e.a)}${e.paid && e.paid !== e.a ? `<small>付了 ${fmt(e.paid)}</small>` : ''}</span>`;
-  return button ? `<button type="button" class="row" data-entry="${e.id}">${inner}</button>` : `<div class="row">${inner}</div>`;
+  const strip = button ? oweStrip(e) : '';
+  return button ? `<button type="button" class="row${strip ? ' hasowe' : ''}" data-entry="${e.id}">${inner}</button>${strip}` : `<div class="row">${inner}</div>`;
 }
 
 /* ===== 代墊（2026-12-11，設計稿 設計稿/欠款/）=====
@@ -1936,6 +1969,59 @@ function oweTag(e){
   if (open.length) return `<span class="tag">${open.length > 2 ? `${esc(open[0].n)}等 ${open.length} 人` : open.map(p => esc(p.n)).join('、')}還沒還</span>`;
   return `<span class="tag">${P.some(p => p.st === 'void') ? '有人沒還' : '都收回了'}</span>`;
 }
+/* 明細列下面的欠款細條（2026-12-14，設計稿 設計稿/欠款優化/）：還沒結清才有。
+   一個人：直接按「還了／收到了」＝剩下的全部結清（有復原）；好幾個人：按「收錢」打開這一筆的小面板。
+   「算了／他請客」會改你花的錢、要先看額度怎麼變，所以不放這裡，只在點進去和欠款面板裡。 */
+function oweStrip(e){
+  if (!e.owe || e.type !== 'out') return '';
+  const open = e.owe.p.map((p, i) => ({p, i})).filter(x => !x.p.st && oweLeft(x.p) > 0); if (!open.length) return '';
+  const them = e.owe.d === 'them', tot = open.reduce((s, x) => s + oweLeft(x.p), 0);
+  const tx = them ? `要還${esc(open[0].p.n)}` : open.length === 1 ? `等${esc(open[0].p.n)}還` : `${open.length > 2 ? `${esc(open[0].p.n)}等 ${open.length} 人` : open.map(x => esc(x.p.n)).join('、')}還沒還`;
+  const btn = open.length === 1
+    ? `<button type="button" class="otk pri" data-act="owe-quick" data-oe="${e.id}" data-op="${open[0].i}" aria-label="${them ? `還${esc(open[0].p.n)}` : `${esc(open[0].p.n)}還了`} NT$ ${fmt(tot)}">${them ? '還了' : '收到了'}</button>`
+    : `<button type="button" class="otk pri" data-act="owe-entry" data-oe="${e.id}">收錢</button>`;
+  return `<div class="dstrip"><div class="in"><span class="tx">${tx} <b>NT$ ${fmt(tot)}</b></span>${btn}</div></div>`;
+}
+/* 一次結清好幾筆（或只還一部分時從最舊的開始抵）；回傳復原用的函式 */
+function owePayItems(xs, amt){
+  const t = todayStr(), snap = xs.map(x => ({p:x.p, b:(x.p.b || []).slice(), st:x.p.st}));
+  let rest = amt == null ? Infinity : amt;
+  xs.forEach(x => { const l = oweLeft(x.p); if (x.p.st || !(l > 0) || rest <= 0) return; const v = Math.min(l, rest); rest -= v;
+    x.p.b = [...(x.p.b || []), {a:v, d:t}]; if (oweLeft(x.p) <= 0) x.p.st = 'done'; });
+  return () => snap.forEach(s => { s.p.b = s.b; if (s.st) s.p.st = s.st; else delete s.p.st; });
+}
+/* 還完之後：首頁、明細重畫；面板開著就照原本在哪一頁重畫（修改紀錄只換代墊那一塊，免得沖掉正在改的欄位） */
+function oweAfter(from, eid){
+  render();
+  if (!sheet.classList.contains('on')) return;
+  if (from === 'edit') { const e = D.entries.find(x => x.id === eid), box = sheet.querySelector('.owebox.ed'); if (e && box) { box.outerHTML = oweEditBox(e); return; } }
+  if (from === 'entry') { const e = D.entries.find(x => x.id === eid); if (e && oweStrip(e)) return oweEntrySheet(eid); return closeSheet(); }
+  if (from === 'edit') return editSheet(eid);
+  oweSheet();
+}
+function oweQuick(eid, i, from){
+  const x = oweRef(eid, i); if (!x || x.p.st || !(oweLeft(x.p) > 0)) return;
+  const undo = owePayItems([x]); save(); oweAfter(from, eid);
+  toast(x.d === 'them' ? `還清${x.p.n}了` : `${x.p.n}還清了`, () => { undo(); save(); oweAfter(from, eid); });
+}
+/* 好幾個人的那一筆：小面板，一人一行，下面「都收到了」 */
+function oweEntrySheet(eid){
+  const e = D.entries.find(x => x.id === eid); if (!e || !e.owe) return;
+  const open = e.owe.p.map((p, i) => ({e, p, i, d:e.owe.d})).filter(x => !x.p.st && oweLeft(x.p) > 0);
+  oweShow(`${head(`${esc(e.n)} · ${md(e.date)}`)}
+    <p class="note-p">你付了 NT$ ${fmt(e.paid || e.a)}，你自己花 NT$ ${fmt(e.a)}。</p>
+    ${open.map(x => owePersonRow(x, 'entry')).join('')}
+    ${open.length > 1 ? `<div class="acts"><button type="button" class="btn" data-act="owe-entry-all" data-oe="${e.id}">${open.length === 2 ? '兩個都收到了' : '都收到了'}</button></div>` : ''}`);
+}
+/* 一個人一行（修改紀錄、小面板共用）：名字、還差多少、按鈕；下面「只收到一部分・算了」 */
+function owePersonRow(x, from){
+  const p = x.p, th = x.d === 'them', left = oweLeft(p), got = sum(p.b || []);
+  const st = p.st === 'void' ? (th ? `${esc(p.n)}請客了` : '收不回來') : p.st === 'done' || !(left > 0) ? '還清了' : `${got ? `已${th ? '還' : '收'} ${fmt(got)} · ` : ''}還差 NT$ ${fmt(left)}`;
+  const open = !p.st && left > 0, a = `data-oe="${x.e.id}" data-op="${x.i}" data-from="${from}"`;
+  return `<div class="oprow${open ? '' : ' closed'}"><span class="av" aria-hidden="true">${esc(p.n.slice(-1))}</span><div class="t"><b>${esc(p.n)}</b><span>${st}</span></div>
+    ${open ? `<button type="button" class="otk pri" data-act="owe-quick" ${a}>${th ? '還了' : '收到了'}</button>` : ''}</div>
+    ${open ? `<div class="oplinks"><button type="button" class="linkbtn" data-act="owe-pay" ${a}>${th ? '只還一部分' : '只收到一部分'}</button><button type="button" class="linkbtn" data-act="owe-void" ${a}>${th ? '他請客' : '算了'}</button></div>` : ''}`;
+}
 function oweListLink(){
   const o = oweOpen(); if (!o.length) return '';
   const owe = o.filter(x => x.d === 'them').reduce((s, x) => s + oweLeft(x.p), 0), get = o.filter(x => x.d === 'me').reduce((s, x) => s + oweLeft(x.p), 0);
@@ -1950,35 +2036,60 @@ function oweSheet(){
   const them = o.filter(x => x.d === 'them'), me = o.filter(x => x.d === 'me');
   const row = x => { const p = x.p, days = dayDiff(x.e.date, t), got = sum(p.b || []), th = x.d === 'them', av = oweAv(p.n, o);
     return `<div class="orow"><span class="av${av.length > 1 ? ' two' : ''}" aria-hidden="true">${esc(av)}</span><div class="t"><b>${esc(p.n)}</b><span>${esc(x.e.n)} · ${md(x.e.date)}${got ? ` · 已${th ? '還' : '收'} ${fmt(got)}` : ''}${days >= 7 ? ` · <em class="old">${days} 天了</em>` : ''}</span></div>
-      <div class="m">NT$ ${fmt(oweLeft(p))}<div class="acts"><button type="button" class="otk soft" data-act="owe-void" data-oe="${x.e.id}" data-op="${x.i}">${th ? '他請客' : '算了'}</button><button type="button" class="otk" data-act="owe-pay" data-oe="${x.e.id}" data-op="${x.i}">${th ? '還了' : '收到了'}</button></div></div></div>`; };
-  const grp = (l, xs) => xs.length ? `<div class="owegrp"><span>${l}</span><b>NT$ ${fmt(xs.reduce((s, x) => s + oweLeft(x.p), 0))}</b></div>${xs.map(row).join('')}` : '';
+      <div class="m">NT$ ${fmt(oweLeft(p))}<div class="acts"><button type="button" class="otk soft" data-act="owe-void" data-oe="${x.e.id}" data-op="${x.i}">${th ? '他請客' : '算了'}</button><button type="button" class="otk" data-act="owe-quick" data-oe="${x.e.id}" data-op="${x.i}" data-from="list">${th ? '還了' : '收到了'}</button></div></div></div>`; };
+  /* 同一個人好幾筆：合成一行「2 筆 · 一共」＋「全部收到了」，點名字展開看每一筆（2026-12-14） */
+  const person = xs => { const x0 = xs[0], p = x0.p, th = x0.d === 'them', av = oweAv(p.n, o), k = `${x0.d}|${p.n}`, op = S.oweOpenP === k, days = dayDiff(x0.e.date, t);
+    const tot = xs.reduce((s, x) => s + oweLeft(x.p), 0), kk = esc(k);
+    const sub = xs.map(x => { const got = sum(x.p.b || []);
+      return `<div class="osrow"><span class="st">${esc(x.e.n)}<small>${md(x.e.date)}${got ? ` · 已${th ? '還' : '收'} ${fmt(got)}` : ''}</small></span><span class="sa">${fmt(oweLeft(x.p))}</span><button type="button" class="otk soft" data-act="owe-void" data-oe="${x.e.id}" data-op="${x.i}">${th ? '他請客' : '算了'}</button><button type="button" class="otk" data-act="owe-quick" data-oe="${x.e.id}" data-op="${x.i}" data-from="list">${th ? '還了' : '收到了'}</button></div>`; }).join('');
+    return `<div class="orow oper${op ? ' open' : ''}"><button type="button" class="opbtn" data-act="owe-toggle" data-k="${kk}" aria-expanded="${op}"><span class="av${av.length > 1 ? ' two' : ''}" aria-hidden="true">${esc(av)}</span><span class="t"><b>${esc(p.n)}<span class="caret" aria-hidden="true"></span></b><span>${xs.length} 筆${days >= 7 ? ` · <em class="old">最久 ${days} 天</em>` : ''}</span></span></button>
+      <div class="m">NT$ ${fmt(tot)}<div class="acts"><button type="button" class="otk" data-act="owe-all" data-k="${kk}">${th ? '全部還了' : '全部收到了'}</button></div></div></div>
+      ${op ? `<div class="osub">${sub}<button type="button" class="linkbtn" data-act="owe-pay-p" data-k="${kk}">${th ? '只還了一部分' : '只收到一部分'}</button></div>` : ''}`; };
+  const grp = (l, xs) => { if (!xs.length) return ''; const by = new Map(); xs.forEach(x => { const k = x.p.n; by.has(k) ? by.get(k).push(x) : by.set(k, [x]); });
+    return `<div class="owegrp"><span>${l}</span><b>NT$ ${fmt(xs.reduce((s, x) => s + oweLeft(x.p), 0))}</b></div>${[...by.values()].map(g => g.length > 1 ? person(g) : row(g[0])).join('')}`; };
   const note = !o.length ? '要記代墊，記一筆時打開「有人先墊／要還我」。'
     : [them.length ? '朋友先付的，記帳那天已經算你花了，還錢時不會再扣一次。' : '', me.length ? '別人要還你的不算你的花費；收不回來按「算了」，才會算成你花的。' : ''].join('');
   oweShow(`${head('欠款')}${o.length ? grp('我要還', them) + grp('要還我', me) : '<div class="empty">都結清了</div>'}
     <p class="owenote">${note}</p>`);
 }
 function oweRef(eid, i){ const e = D.entries.find(x => x.id === eid), p = e && e.owe && e.owe.p[i]; return p ? {e, p, i, d:e.owe.d} : null; }
-function paySheet(eid, i, rv){   // rv：從晚上回顧「只收到一部分」來的，記完回到回顧
+/* 同一個人（同方向）所有還沒結清的，最舊的在前 */
+const owePersonItems = k => { const [d, ...r] = k.split('|'), n = r.join('|'); return oweOpen().filter(x => x.d === d && x.p.n === n).sort((a, b) => a.e.date.localeCompare(b.e.date) || a.e.createdAt - b.e.createdAt); };
+/* 從哪裡來就回哪裡：from＝list 欠款面板／edit 修改紀錄／entry 那一筆的小面板／rv 晚上回顧 */
+const oweBackBtn = (from, label) => from === 'rv' ? '<button type="button" class="btn ghost" data-act="close-sheet">回去</button>'
+  : `<button type="button" class="btn ghost" data-act="owe-back">${label || (from === 'edit' ? '回去' : from === 'entry' ? '回去' : '回欠款')}</button>`;
+function paySheet(eid, i, rv, from){   // rv：從晚上回顧「只收到一部分」來的，記完回到回顧
   const x = oweRef(eid, i); if (!x) return rv ? null : oweSheet();
-  const them = x.d === 'them', left = oweLeft(x.p); S.owePay = {eid, i, rv:!!rv};
+  from = rv ? 'rv' : from || 'list';
+  const them = x.d === 'them', left = oweLeft(x.p); S.owePay = {eid, i, rv:!!rv, from};
   oweShow(`${head(them ? `還${esc(x.p.n)}錢` : `${esc(x.p.n)}還你錢`)}
     <p class="note-p">${esc(x.e.n)} · ${md(x.e.date)}，${them ? '還欠' : '還差'} NT$ ${fmt(left)}</p>
     <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" type="number" inputmode="numeric" min="1" max="${left}" value="${left}"></label>
     <p class="note-p">只${them ? '還' : '收到'}一部分的話，改成實際的金額，剩下的會留在欠款裡。</p>
-    <div class="acts"><button type="button" class="btn ghost" data-act="${rv ? 'close-sheet' : 'owe-list'}">${rv ? '回去' : '回欠款'}</button><button type="button" class="btn" data-act="owe-pay-ok">記下來</button></div>`);
+    <div class="acts">${oweBackBtn(from)}<button type="button" class="btn" data-act="owe-pay-ok">記下來</button></div>`);
+}
+/* 一個人好幾筆一起還一部分：從最舊的那筆開始抵 */
+function payPersonSheet(k){
+  const xs = owePersonItems(k); if (!xs.length) return oweSheet();
+  const x0 = xs[0], them = x0.d === 'them', left = xs.reduce((s, x) => s + oweLeft(x.p), 0); S.owePay = {k, from:'list'};
+  oweShow(`${head(them ? `還${esc(x0.p.n)}錢` : `${esc(x0.p.n)}還你錢`)}
+    <p class="note-p">${xs.length} 筆，${them ? '一共還欠' : '一共還差'} NT$ ${fmt(left)}</p>
+    <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" type="number" inputmode="numeric" min="1" max="${left}" value="${left}"></label>
+    <p class="note-p">會從最舊的那筆開始抵（${md(x0.e.date)} ${esc(x0.e.n)}），剩下的留在欠款裡。</p>
+    <div class="acts">${oweBackBtn('list')}<button type="button" class="btn" data-act="owe-pay-ok">記下來</button></div>`);
 }
 function payOk(){
-  const x = S.owePay && oweRef(S.owePay.eid, S.owePay.i); if (!x) return oweSheet();
-  const left = oweLeft(x.p), v = Math.round(+$('op-a').value), them = x.d === 'them';
+  const P = S.owePay || {}, xs = P.k ? owePersonItems(P.k) : [oweRef(P.eid, P.i)].filter(Boolean);
+  if (!xs.length) return oweSheet();
+  const x = xs[0], left = xs.reduce((s, y) => s + oweLeft(y.p), 0), v = Math.round(+$('op-a').value), them = x.d === 'them';
   if (!(v > 0)) return toast('金額要大於 0');
   if (v > left) return toast(`最多 NT$ ${fmt(left)}`);
-  x.p.b = x.p.b || []; x.p.b.push({a:v, d:todayStr()});
-  const done = oweLeft(x.p) <= 0; if (done) x.p.st = 'done';
-  const rv = S.owePay.rv && S.rv;
+  const undo = owePayItems(xs, v), rest = xs.reduce((s, y) => s + oweLeft(y.p), 0), done = rest <= 0;
+  const rv = P.rv && S.rv;
   if (rv) { x.p.ask = todayStr(); S.rv.oweVoid = false; }
-  save(); render();
-  if (rv) { closeSheet(); rvStep(S.rv.step + 1); } else oweSheet();
-  toast(done ? (them ? `還清${x.p.n}了` : `${x.p.n}還清了`) : `記下了，還差 NT$ ${fmt(oweLeft(x.p))}`, () => { x.p.b.pop(); delete x.p.st; save(); render(); if (sheet.classList.contains('on')) oweSheet(); });
+  save();
+  if (rv) { render(); closeSheet(); rvStep(S.rv.step + 1); } else oweAfter(P.from, P.eid);
+  toast(done ? (them ? `還清${x.p.n}了` : `${x.p.n}還清了`) : `記下了，還差 NT$ ${fmt(rest)}`, () => { undo(); save(); if (rv) render(); else oweAfter(P.from, P.eid); });
 }
 /* 不用還了：要還我的收不回來（算了）＝剩下的加進你花的；我欠人的被請客（他請客）＝剩下的從你花的扣掉。都算在原本那天 */
 const oweVoidDelta = x => x.d === 'them' ? -oweLeft(x.p) : oweLeft(x.p);
@@ -1995,26 +2106,36 @@ function oweVoidApply(x){   // 回傳復原用的函式
   return () => { e.a -= dv; delete p.st; delete p.vd; };
 }
 const oweVoidMsg = (x, left) => x.d === 'them' ? `${x.p.n}請客，NT$ ${fmt(left)} 不算你花的了` : `${x.p.n}的 NT$ ${fmt(left)} 算你花的了`;
-function voidSheet(eid, i){
+function voidSheet(eid, i, from){
   const x = oweRef(eid, i); if (!x) return oweSheet();
   const left = oweLeft(x.p), them = x.d === 'them';
-  S.owePay = {eid, i};
+  from = from || 'list'; S.owePay = {eid, i, from};
   oweShow(`${head(them ? `${esc(x.p.n)}說不用還了？` : `${esc(x.p.n)}的 ${fmt(left)} 不用還了？`)}
     <p class="note-p">${them ? `等於${esc(x.p.n)}請你，這 NT$ ${fmt(left)} 會從你在 ${md(x.e.date)} 花的（${esc(x.e.n)}）扣掉。` : `這 NT$ ${fmt(left)} 會算成你在 ${md(x.e.date)} 花的（${esc(x.e.n)}）。`}之後就不會再出現在欠款裡。</p>
     ${oweVoidNums(x)}
-    <div class="acts"><button type="button" class="btn ghost" data-act="owe-list">再等等</button><button type="button" class="btn" data-act="owe-void-ok">${them ? '他請客了' : '收不回來了'}</button></div>`);
+    <div class="acts">${oweBackBtn(from, '再等等')}<button type="button" class="btn" data-act="owe-void-ok">${them ? '他請客了' : '收不回來了'}</button></div>`);
 }
 function voidOk(){
-  const x = S.owePay && oweRef(S.owePay.eid, S.owePay.i); if (!x || x.p.st) return oweSheet();
-  const left = oweLeft(x.p), from = calc(), undo = oweVoidApply(x);
-  save(); render({from: from ? from.left : null}); oweSheet();
-  toast(oweVoidMsg(x, left), () => { undo(); save(); render(); if (sheet.classList.contains('on')) oweSheet(); });
+  const P = S.owePay || {}, x = oweRef(P.eid, P.i); if (!x || x.p.st) return oweSheet();
+  const left = oweLeft(x.p), k0 = calc(), undo = oweVoidApply(x), back = () => P.from === 'edit' ? editSheet(P.eid) : P.from === 'entry' ? (oweStrip(x.e) ? oweEntrySheet(P.eid) : closeSheet()) : oweSheet();
+  save(); render({from: k0 ? k0.left : null}); back();
+  toast(oweVoidMsg(x, left), () => { undo(); save(); render(); if (sheet.classList.contains('on')) back(); });
+}
+/* 「回去」：部分還款、算了的小面板回到原本那一頁 */
+function oweBack(){
+  const P = S.owePay || {};
+  if (P.from === 'edit' && D.entries.some(x => x.id === P.eid)) return editSheet(P.eid);
+  if (P.from === 'entry' && D.entries.some(x => x.id === P.eid)) return oweEntrySheet(P.eid);
+  oweSheet();
+}
+/* 修改紀錄最上面的代墊區塊（2026-12-14）：每個人一行，按鈕就在旁邊，不用再跳去欠款面板 */
+function oweEditBox(e){
+  const them = e.owe.d === 'them', P = e.owe.p;
+  const hd = them ? `代墊 · ${esc(P[0].n)}先幫你付的` : `代墊 · 你付了 ${fmt(e.paid || e.a)}，你自己花 ${fmt(e.a)}`;
+  return `<div class="owebox ed"><div class="owehd"><span>${hd}</span></div>${P.map((p, i) => owePersonRow({e, p, i, d:e.owe.d}, 'edit')).join('')}</div>`;
 }
 function oweEditNote(e){
-  const P = e.owe.p, them = e.owe.d === 'them';
-  const what = them ? `這筆是${esc(P[0].n)}先幫你付的${P[0].st === 'void' ? `，後來${esc(P[0].n)}請客了` : oweLeft(P[0]) > 0 && !P[0].st ? '，還沒還' : '，已經還了'}。`
-    : `這筆你付了 NT$ ${fmt(e.paid || e.a)}，${P.map(p => `${esc(p.n)} ${fmt(p.a)}${p.st === 'void' ? '（收不回來）' : p.st === 'done' || !oweLeft(p) ? '（還清了）' : sum(p.b || []) ? `（還欠 ${fmt(oweLeft(p))}）` : ''}`).join('、')}，你自己花 NT$ ${fmt(e.a)}。`;
-  return `<p class="note-p">${what}金額不能在這裡改，要改的話刪掉重記，欠款才不會算錯。還錢、算了請到 <button type="button" class="linkbtn" data-act="owe-list" style="min-height:0;padding:0;font-size:13px">欠款</button>。</p>`;
+  return `${oweEditBox(e)}<p class="note-p">金額不能在這裡改，要改的話刪掉重記，欠款才不會算錯。</p>`;
 }
 /* 晚上回顧：超過 7 天還沒結清的，一次問一筆最久的；問過 7 天內不再問 */
 function owePickRemind(){
@@ -2495,8 +2616,9 @@ function editSheet(id){
   S.editId = id;
   const list = e.type === 'in' ? INCATS : activeCats().concat(catOf(e.c).off ? [catOf(e.c)] : []);
   openSheet(`${head('修改紀錄')}
+    ${e.owe ? oweEditNote(e) : ''}
     <div class="field2"><label class="field">日期<input id="ed-d" type="date" value="${e.date}" max="${todayStr()}"></label><label class="field">${e.owe ? '你花的' : '金額'}<input id="ed-a" type="number" inputmode="numeric" min="1" value="${e.a}"${e.owe ? ' readonly' : ''}></label></div>
-    ${e.owe ? oweEditNote(e) : e.type === 'out' && !e.fixedId ? `<button type="button" class="oweline" data-act="owe-later">${OWE_ICO}<span>其實是朋友先付的／我幫別人付</span>${ico('chev')}</button>` : ''}
+    ${e.owe ? '' : e.type === 'out' && !e.fixedId ? `<button type="button" class="oweline" data-act="owe-later">${OWE_ICO}<span>其實是朋友先付的／我幫別人付</span>${ico('chev')}</button>` : ''}
     <label class="field">分類<select id="ed-c">${list.map(c => `<option value="${c.id}" ${c.id === e.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
     <label class="field">備註<input id="ed-note" type="text" value="${esc(e.note)}"></label>
@@ -3170,7 +3292,7 @@ function helpPage(){
       <li>存錢筒存到 1 萬、3 萬、5 萬、10 萬各解鎖一件衣服（設定 → 小豬衣櫃），解鎖了就不會收回；連續記帳 7 天會戴皇冠。</li>
       <li>手機開了「減少動態效果」，小豬只換表情和說話。</li></ul></section>
     <section><h3>出遊</h3><p>出門前在首頁「點分類記一筆」那一行按「出遊」，取個名字，之後記的每一筆都會算進這一趟（記一筆時可以取消勾選），首頁小豬會戴草帽。出遊時點首頁的大卡片就會翻面：大數字、分類金額和中間的圓環都換成這一趟的，再點一下翻回來。回來後按「結束出遊」看總結。結束後 7 天內記帳，還能勾「剛回來的那一趟」，例如朋友算好錢之後轉給他的那筆；之後也隨時能在「明細 → 出遊」補一筆，或在明細點開任何一筆選要算進哪一趟。出遊只是幫帳分組，預算和今天還能花都照常算。</p></section>
-      <section><h3>代墊</h3><p>朋友先幫你付，或你先幫朋友付，記一筆時打開「有人先墊／要還我」。選「朋友先付的」：這筆當天就算你花的（你用掉了），之後還他錢按「還了」，不會再扣一次。選「我幫別人付」：可以選好幾個人，平分、我不用出或自己填每個人那份，只有你自己那份算你花的，別人那份等他還，不扣你的額度。首頁「點分類記一筆」那一行和明細上面會出現「欠款」，點進去可以還錢、收錢，只還一部分也可以記；收不回來按「算了」，剩下的就算成你在那天花的；朋友說不用還了按「他請客」，那筆就從你花的扣掉。記完才想到是朋友先付的，點那一筆，按「其實是朋友先付的／我幫別人付」補上就好。超過 7 天還沒結清的，晚上回顧會問你一次。多人一起分錢、一大群人的旅行帳，還是交給分帳 App 比較好算。</p></section>
+      <section><h3>代墊</h3><p>朋友先幫你付，或你先幫朋友付，記一筆時打開「有人先墊／要還我」。選「朋友先付的」：這筆當天就算你花的（你用掉了），之後還他錢按「還了」，不會再扣一次。選「我幫別人付」：可以選好幾個人，平分、我不用出或自己填每個人那份，只有你自己那份算你花的，別人那份等他還，不扣你的額度。明細裡還沒結清的那一筆下面有一條細條，直接按「還了／收到了」就好（好幾個人的按「收錢」）；點進那一筆，最上面也能一個一個還。首頁「點分類記一筆」那一行和明細上面會出現「欠款」，同一個人好幾筆會合成一行，可以「全部收到了」，只還一部分也可以記（從最舊的那筆開始抵）；收不回來按「算了」，剩下的就算成你在那天花的；朋友說不用還了按「他請客」，那筆就從你花的扣掉。記完才想到是朋友先付的，點那一筆，按「其實是朋友先付的／我幫別人付」補上就好。超過 7 天還沒結清的，晚上回顧會問你一次。多人一起分錢、一大群人的旅行帳，還是交給分帳 App 比較好算。</p></section>
     <section><h3>明細的月曆</h3><p>每一格是那天的日常花費（不含固定支出，分攤的那筆照分攤後的金額算），跟當天額度比：綠色是沒超過，琥珀色是用到八成以上，紅色是超過。當天額度 = 這個月可以花 ÷ 這個月的天數。小圓點代表那天有固定支出或收入。</p></section>
   </div>`);
 }
@@ -5504,9 +5626,19 @@ app.addEventListener('click', ev => {
     case 'owname': S.entry.owAdding = true; return renderEntry();
     case 'owname-ok': return addOweName();
     case 'owe-list': return oweSheet();
-    case 'owe-pay': return paySheet(d.oe, +d.op);
+    case 'owe-pay': return paySheet(d.oe, +d.op, false, d.from);
     case 'owe-pay-ok': return payOk();
-    case 'owe-void': return voidSheet(d.oe, +d.op);
+    case 'owe-void': return voidSheet(d.oe, +d.op, d.from);
+    case 'owe-quick': return oweQuick(d.oe, +d.op, d.from || 'row');
+    case 'owe-entry': return oweEntrySheet(d.oe);
+    case 'owe-entry-all': { const e = D.entries.find(x => x.id === d.oe); if (!e || !e.owe) return;
+      const xs = e.owe.p.map((p, i) => ({e, p, i, d:e.owe.d})).filter(x => !x.p.st && oweLeft(x.p) > 0), undo = owePayItems(xs); save(); oweAfter('entry', e.id);
+      return toast(`${xs.map(x => x.p.n).join('、')}都還清了`, () => { undo(); save(); oweAfter('entry', e.id); }); }
+    case 'owe-toggle': S.oweOpenP = S.oweOpenP === d.k ? null : d.k; oweSheet(); { const b = sheet.querySelector(`[data-act="owe-toggle"][data-k="${CSS.escape(d.k)}"]`); b && b.focus({preventScroll:true}); } return;
+    case 'owe-all': { const xs = owePersonItems(d.k); if (!xs.length) return; const n = xs[0].p.n, them = xs[0].d === 'them', tot = xs.reduce((s, x) => s + oweLeft(x.p), 0), undo = owePayItems(xs); save(); oweAfter('list');
+      return toast(`${them ? `還清${n}了` : `${n}還清了`}，${xs.length} 筆一共 NT$ ${fmt(tot)}`, () => { undo(); save(); oweAfter('list'); }); }
+    case 'owe-pay-p': return payPersonSheet(d.k);
+    case 'owe-back': return oweBack();
     case 'owe-void-ok': return voidOk();
     case 'rv-owe-back': S.rv.oweVoid = false; return rvStep(S.rv.step);
     case 'rv-owe-part': { const x = S.rv && oweRemindRef(S.rv.owe); return x && paySheet(x.e.id, x.i, true); }
@@ -6217,7 +6349,8 @@ document.addEventListener('click', ev => {
   const row = document.querySelector(`#v-${S.tab} [data-entry="${e.id}"]`); if (!row) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
   closeSheet(); delInfo = {date:e.date};
-  const h = row.offsetHeight;
+  const h = row.offsetHeight, strip = row.nextElementSibling;
+  if (strip && strip.classList.contains('dstrip')) strip.animate([{opacity:1}, {opacity:0, height:'0px', paddingBottom:'0px'}], {duration:300, delay:180, easing:EZ, fill:'forwards'});   // 欠款細條跟著一起收
   row.style.overflow = 'hidden';
   row.animate([{transform:'none', opacity:1}, {transform:'translateX(-100%)', opacity:0}], {duration:260, delay:180, easing:'ease-in', fill:'forwards'});
   row.animate([{height:h + 'px', paddingTop:getComputedStyle(row).paddingTop, paddingBottom:getComputedStyle(row).paddingBottom}, {height:'0px', paddingTop:'0px', paddingBottom:'0px'}], {duration:240, delay:440, easing:EZ, fill:'forwards'})
