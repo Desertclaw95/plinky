@@ -391,6 +391,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .orow .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;flex-wrap:nowrap}
 .otk{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}
 .otk.soft{border-color:transparent;background:none;color:var(--muted);font-weight:500;padding:0 8px}
+/* 2026-12-14（v59）這週的小挑戰：首頁卡片位置／回顧的挑戰分頁，三顆按鈕 */
+.slot.choffer{align-items:flex-start}
+.slot.choffer .badge{margin-top:2px;background:var(--primary-soft);color:var(--primary-ink)}
+.slot.choffer .t .lbl{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--primary-ink)}
+.slot.choffer .t span.why{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.slot.choffer .chacts{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;align-items:center}
+.slot.choffer .chacts .otk.soft{min-height:32px}
+.slot.choffer.inrv{margin:4px 0 14px;width:100%}
+/* 想買清單（v59） */
+.sect-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sect-h .linkbtn{display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:0 2px;font-size:13.5px;text-decoration:none}
+.sect-h .linkbtn .ico{width:16px;height:16px}
+.wishp{padding-top:2px;padding-bottom:2px}
+.witem{border-bottom:1px solid var(--line)}
+.witem:last-of-type{border-bottom:0}
+.wrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;min-height:52px}
+.wic{width:32px;height:32px;border-radius:10px;display:grid;place-content:center;flex:none;background:var(--surface-2);color:var(--ink-soft)}
+.wic .ico{width:18px;height:18px}
+.witem.due .wic{background:var(--primary-soft);color:var(--primary-ink)}
+.wrow .t{flex:1;min-width:0;display:grid;gap:2px}
+.wrow .t b{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .t>span{font-size:12px;color:var(--muted)}
+.witem.due .wrow .t>span{color:var(--primary-ink);font-weight:600}
+.wbar{display:block;height:4px;border-radius:2px;background:var(--track);overflow:hidden;max-width:140px;margin-top:3px}
+.wbar i{display:block;height:100%;background:var(--muted);opacity:.55;border-radius:2px}
+.wrow .a{font-size:14px;font-weight:600}
+.wacts{display:flex;gap:8px;padding:0 0 10px 42px;flex-wrap:wrap}
+.wempty{display:grid;gap:4px;padding:12px 0}
+.wempty b{font-size:14px;font-weight:600}
+.wempty span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.whist{border-top:1px dashed var(--line);margin-top:2px;padding:6px 0 4px}
+.wdone{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:3px 0}
+.wdone span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wdone .ptag{font-style:normal}
+.kept{font-size:12.5px;color:var(--ink-soft);margin:6px 0 0}
+.kept b{color:var(--primary-ink)}
+.wiseg{display:flex}
+.wiseg button{flex:1;min-height:36px}
+.wimp{min-height:1.4em;color:var(--ink-soft)}
+.wdec{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.wdel{display:block;margin:8px auto 0;font-size:13px;color:var(--muted);font-weight:500}
+.logmore{display:block;margin:4px 0 2px;font-size:13px}
+/* 撲滿小豬：存越多肚子越圓、目標存到一半背小背包（v59） */
+.potpig .pp-belly{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.potpig[data-belly="1"] .pp-belly{transform:scale(1.04,1.05)}
+.potpig[data-belly="2"] .pp-belly{transform:scale(1.08,1.1)}
+.potpig[data-belly="3"] .pp-belly{transform:scale(1.12,1.15)}
+.potpig .pp-pack,.potpig .pp-packstar{display:none}
+.potpig[data-pack="1"] .pp-pack,.potpig[data-pack="2"] .pp-pack,.potpig[data-pack="2"] .pp-packstar{display:inline}
+.pp-ding{color:#B98A1E}
+@media (prefers-reduced-motion: reduce){.potpig .pp-belly{transition:none}}
 /* 2026-12-14 欠款優化：明細列下面的細條、修改紀錄裡一人一行、欠款面板同一個人合成一行 */
 .row.hasowe{border-bottom:0}
 .dstrip{padding:0 0 9px 42px;border-bottom:1px solid var(--line);overflow:hidden}
@@ -2415,8 +2466,11 @@ function saveEntry(){
   }
   // 常用項目記住手動選過的「算今天／分攤」，下次點這個項目就照這樣
   if (E.item && E.spreadManual) { const it = D.items.find(x => x.n === E.item); if (it) it.spread = !!E.spread; }
+  const wsh = E.wish && wishes().find(x => x.id === E.wish && x.st === 'wait');
+  if (wsh) { wsh.st = 'bought'; wsh.dd = todayStr(); wsh.eid = e.id; }
   D.entries.push(e); save();
-  closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out') PIG.dong();
+  closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out' && !wsh) PIG.dong();
+  if (wsh && typeof WPFX !== 'undefined' && WPFX) WPFX.bought(wsh);
   toast(`已記下「${e.n}」NT$ ${fmt(e.paid || e.a)}${e.owe ? (e.owe.d === 'me' ? `，算你花 ${fmt(e.a)}` : `，要還${e.owe.p[0].n}`) : ''}${past ? `，記在 ${md(day)}` : ''}${e.trip ? `，算進「${tripById(e.trip).n}」` : ''}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
   if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }
   if (e.type === 'out') chOnEntry(e);   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
@@ -3281,6 +3335,8 @@ function helpPage(){
     <section><h3>超支怎麼辦</h3><p>首頁會寫出明天起每天可以花多少，照著花，月底就能打平。</p></section>
     <section><h3>固定收支</h3><p>時間到自動記一筆，紀錄會標「固定」。自動記的固定支出不算進今天花的錢，因為月初已經先扣了；但首頁分類旁的金額和圓環會算進去（圓環上是淡色那段），這樣才看得出錢實際花去哪。某一期要跳過，就到明細把那筆刪掉；要改金額，就改那一筆。</p></section>
     <section><h3>收入</h3><p>收入不影響今天還能花，只會出現在明細的合計。</p></section>
+    <section><h3>想買清單</h3><p>在「存錢」分頁按「加一個」，把想買的東西和大約的價錢放進來。3,000 以下隔天問你，3,000 以上等 3 天（也可以自己換 1、3、7 天）。時間到了，存錢頁和晚上回顧會問一次：「買了」會打開記一筆，金額和名字都帶好；「不要了」就是忍住了，存錢頁會寫這個月忍住多少；「再想想」過幾天再問。忍住的錢本來就會留在月底結餘、放進存錢筒，不會另外再加一次。</p></section>
+    <section><h3>每週的小挑戰</h3><p>記帳滿 14 天後，每週第一次打開時，我會從你的帳裡挑一個小挑戰放在首頁，例如「手搖這週最多 3 次」。只挑想花才花的分類、你設成要留意的項目，或晚上回顧覺得不值得的錢；目標只比平常少一點。按「好，試試看」就開始，「換一個」看別的，「這週不要」就這週不出現。做到了下次會再緊一點，沒做到就放鬆一點。週報告裡的建議也一樣可以接。</p></section>
     <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
     <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
     <section><h3>跟小豬玩</h3><ul>
@@ -3414,16 +3470,19 @@ function saveHTML(){
     </div>` : '';
   const goals = goalRows().map(g => { const p = Math.min(100, Math.round(g.got / g.target * 100));
     return `<button type="button" class="goal" data-goal="${g.id}"><span class="goalt"><b>${esc(g.name)}</b><span>${fmt(g.got)} ／ ${fmt(g.target)}</span></span><span class="gbar" role="img" aria-label="${esc(g.name)}完成 ${p}%"><i style="width:${p}%"></i></span><span>${goalETA(g)}</span></button>`; }).join('')
-    || '<p class="note-p">還沒有目標。例如「日本旅行 30,000」，首頁和這裡都會看到進度。</p>';
+    || '<div class="wempty"><b>想存給什麼？</b><span>例如「日本旅行 30,000」，首頁和這裡都會看到進度。存到一半，小豬會背上小背包。</span></div>';
   // 紀錄依月份分組，新的在上面
   const groups = [];
   [...pot].reverse().forEach(p => { const k = potMonth(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = {k, rows:[]}); g.rows.push(p); });
   groups.sort((a, b) => b.k.localeCompare(a.k));
   const ord = p => p.kind === 'plan' ? 0 : p.kind === 'settle' ? 1 : 2;   // 同一個月：計畫存的、結算的在前，拿出來的照新到舊
   groups.forEach(g => g.rows.sort((a, b) => ord(a) - ord(b)));
-  const log = groups.map(g => `<div class="logmon">${monthLabel(g.k)}</div>` + g.rows.map(p => { const [t, c] = POT_TAG(p);
+  const allLog = groups.length > 3 && !S.logAll, shown = allLog ? groups.slice(0, 3) : groups;   // 平常只放最近 3 個月
+  const log = shown.map(g => `<div class="logmon">${monthLabel(g.k)}</div>` + g.rows.map(p => { const [t, c] = POT_TAG(p);
     return `<div class="logrow"><div><i class="ptag ${c}">${t}</i>${esc(p.note)}${p.kind === 'withdraw' && p.date ? `<span>${md(p.date)}</span>` : ''}</div><b class="${p.a < 0 ? 'neg' : ''}">${p.a < 0 ? '−' : '+'} ${fmt(Math.abs(p.a))}</b></div>`; }).join('')).join('')
     || '<p class="note-p">還沒有紀錄。每個月初會自動結算上個月。</p>';
+  const logMore = groups.length > 3 ? `<button type="button" class="linkbtn logmore" data-act="log-all">${S.logAll ? '只看最近 3 個月' : `看全部 ${groups.length} 個月`}</button>` : '';
+  const kept = wishKept(), keptLine = kept.n ? `<p class="kept">這個月忍住 ${kept.n} 樣 · 留下 <b class="num">NT$ ${fmt(kept.a)}</b></p>` : '';
   // 第一次打開（還沒有任何紀錄、目標，也還沒設每月想存）：只露出一行摘要，點開才看完整的存錢筒、目標、紀錄
   const fresh = !pot.length && !goalRows().length && D.savePlan == null;
   const summary = `<button type="button" class="savesum" data-act="save-toggle" aria-expanded="${S.saveOpen ? 'true' : 'false'}"><span>存錢筒 <b class="num">NT$ ${fmt(bal)}</b> · 目標 ${goalRows().length} 個 · 紀錄 ${pot.length} 筆</span><span class="savesum-go" aria-hidden="true">${S.saveOpen ? '收起 ‹' : '展開 ›'}</span></button>`;
@@ -3431,20 +3490,20 @@ function saveHTML(){
   const full = !fresh || !!S.saveOpen;
   return `<div class="pad savepage">
     ${ask}
-    ${fresh ? summary + (S.saveOpen ? '' : emptyCard) : ''}
+    ${fresh ? summary + (S.saveOpen ? '' : emptyCard + wishHTML()) : ''}
     ${full ? `<div class="hero2"><div class="potbox"><span class="lbl">存錢筒</span><div class="potbig num"><small>NT$</small>${fmt(bal)}</div>
-      ${split}
+      ${split}${keptLine}
       <p class="note-p">這是帳面上的數字，建議把這筆錢真的轉到存款帳戶。</p>
       ${bal > 0 ? '<button type="button" class="btn ghost" data-act="pot-out">拿出來用</button>' : ''}</div>
       ${ask ? '' : spCardHTML()}</div>
-    <h2 class="sect">存錢目標</h2><div class="panel">${goals}</div>
-    <div class="acts-row"><button type="button" class="btn ghost" data-act="goal-new">新增目標</button></div>
-    <h2 class="sect">存錢紀錄</h2><div class="panel">${log}</div>` : ''}
+    ${wishHTML()}
+    <div class="sect-h"><h2 class="sect">存錢目標</h2><button type="button" class="linkbtn" data-act="goal-new">${ico('plus')}新增目標</button></div><div class="panel">${goals}</div>
+    <h2 class="sect">存錢紀錄</h2><div class="panel">${log}${logMore}</div>` : ''}
   </div>`;
 }
 /* 存錢頁的「每月想存」：拉銅板滑桿先試算（spDraft），按儲存才真的改。
    拉的時候只換掉卡片裡的數字，不整頁重畫，手指才不會被打斷；小豬的反應在下面全頁動態的 SPFX。 */
-let spDraft = null, SPFX = null, spOpen = false;   // spOpen：卡片展開中（平常收起來，按「調整」才展開）
+let spDraft = null, SPFX = null, WPFX = null, spOpen = false;   // WPFX：想買清單的小豬反應（在下面全頁動態裡）   // spOpen：卡片展開中（平常收起來，按「調整」才展開）
 function spFold(open, done){   // 展開／收起的高度動畫；收起來的話動畫完才重畫
   const f = document.querySelector('#v-save .spfold'), ez = 'cubic-bezier(.16,1,.3,1)';
   if (open) { if (f && !rvRM()) f.animate([{height:'0px'}, {height:f.scrollHeight + 'px'}], {duration:380, easing:ez}); return done && done(); }
@@ -3618,7 +3677,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips','wish','chAuto'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -4639,6 +4698,15 @@ function rvFact(k){
 
 /* ---- 面板 ---- */
 const RV_STEP = {
+  wish(){   // 想買清單冷靜期到了：還想要嗎？
+    const w = wishes().find(x => x.id === S.rv.wish);
+    if (!w || w.st !== 'wait') return `<p class="rvq">想買的都決定好了</p><div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`;
+    const dd = dayDiff(w.at, todayStr());
+    return `<p class="rvq">還想要「${esc(w.n)}」嗎？</p><p class="rvmuted">${dd ? `${dd} 天前` : '今天'}放進想買清單的。想不好也沒關係，過幾天再問你。</p>
+      <div class="rvlist"><div class="rvit"><span class="n">${esc(w.n)}<span class="t">放了 ${dd} 天</span></span><span class="a">NT$ ${fmt(w.a)}</span></div></div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-wish" data-how="skip">不要了</button><button type="button" class="btn ghost" data-act="rv-wish" data-how="buy">還是要買</button></div>
+      <div class="rvowelinks"><button type="button" class="linkbtn" data-act="rv-wish" data-how="later">再想想</button></div>`;
+  },
   owe(){   // 代墊超過 7 天：問一次（還了／還沒／算了）
     const x = oweRemindRef(S.rv.owe);
     if (!x) return `<p class="rvq">代墊都處理好了</p><div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`;
@@ -4696,8 +4764,9 @@ function rvOpen(){
   else {
     if (L.ask === undefined) { L.ask = rvPickAsk(); if (L.ask) rvData().lastAsk = todayStr(); save(); }
     if (L.owe === undefined) { L.owe = owePickRemind(); save(); }   // 超過 7 天的代墊：今天問哪一筆（兩台手機問同一筆）
+    if (L.wish === undefined) { const w = wishes().filter(x => wishDue(x) && x.ask !== todayStr()).sort((a, b) => a.due.localeCompare(b.due))[0]; L.wish = w ? w.id : ''; save(); }   // 想買清單冷靜期到了：問一樣
     const e = L.ask && D.entries.find(x => x.id === L.ask && x.type === 'out');
-    S.rv = {step:1, ask:e ? e.id : null, w:e ? e.worth || null : null, y:e ? e.why || null : null, owe:oweRemindRef(L.owe) ? L.owe : null};
+    S.rv = {step:1, ask:e ? e.id : null, w:e ? e.worth || null : null, y:e ? e.why || null : null, owe:oweRemindRef(L.owe) ? L.owe : null, wish:L.wish && wishes().some(x => x.id === L.wish && x.st === 'wait') ? L.wish : null};
   }
   // 在首頁：卡片往上翻成夜晚那面，直接在卡片上回顧；不在首頁才用面板
   if (S.tab === 'today' && !full.classList.contains('on') && views.today.querySelector('.hero')) {
@@ -4723,7 +4792,7 @@ function rvClose(){   // 叉叉、晚安：卡片上的回顧翻回平常那面�
   heroFlip(() => { S.rv = null; S.rvCard = false; S.rvSide = false; }, 'close');
 }
 function rvTw(){ return `-${((performance.now() % 7200) / 1000).toFixed(2)}s`; }   // 夜晚卡片重畫時星星接著閃，不從頭開始
-function rvSeq(){ return ['check', ...(S.rv.owe ? ['owe'] : []), 'fact', ...(S.rv.ask ? ['ask'] : []), 'end']; }   // 有超過 7 天的代墊才多一步
+function rvSeq(){ return ['check', ...(S.rv.owe ? ['owe'] : []), ...(S.rv.wish ? ['wish'] : []), 'fact', ...(S.rv.ask ? ['ask'] : []), 'end']; }   // 有超過 7 天的代墊才多一步
 function rvSteps(){ return rvSeq().length; }
 function rvKind(n){ return rvSeq()[n - 1] || 'end'; }
 function rvFocus(){ setTimeout(() => { const b = $('rv') && $('rv').querySelector('.rvbody .btn:not(:disabled), .rvbody .chip'); b && b.focus({preventScroll:true}); }, 60); }
@@ -4846,12 +4915,17 @@ function rpGoalEarlier(perYear){
 const rpSaveLine = (perYear, lead = '少一半，') => { const g = rpGoalEarlier(perYear); return g ? `${lead}${g}。` : `${lead}存錢筒一年多 NT$ ${fmt(r100(perYear))}。`; };
 
 /* ---- 挑戰 ---- */
+/* 挑戰三種（2026-12-14 加 catn）：item＝某個項目一週幾次、catn＝某個分類一週幾次（沒點常用項目也算得到）、cat＝某個分類一週多少錢 */
+const chCnt = c => c.k !== 'cat';
+const chName = c => c.k === 'item' ? c.n : catOf(c.c).n;
+const chHit = (c, e) => c.k === 'item' ? e.n === c.n : e.c === c.c;
+const chKey = c => c.k === 'item' ? 'i:' + c.n : c.k === 'catn' ? 'n:' + c.c : 'c:' + c.c;
 function chUsed(ch, upto = todayStr()){   // 那一週到今天（或到週日）：次數或金額
   const end = addDays(ch.wk, 6), to = upto < end ? upto : end;
-  if (ch.k === 'item') return rvOuts().filter(e => e.date >= ch.wk && e.date <= to && e.n === ch.n).length;
+  if (chCnt(ch)) return rvOuts().filter(e => e.date >= ch.wk && e.date <= to && chHit(ch, e)).length;
   return Math.round(sum(rpPieces(ch.wk, to).filter(p => p.c === ch.c)));
 }
-const chTitle = (ch, past) => ch.k === 'item' ? `${esc(ch.n)} ${past ? '一週' : '這週'}最多 ${ch.max} 次` : `${esc(catOf(ch.c).n)} ${past ? '一週' : '這週'} ${fmt(ch.max)} 以內`;
+const chTitle = (ch, past) => chCnt(ch) ? `${esc(chName(ch))} ${past ? '一週' : '這週'}最多 ${ch.max} 次` : `${esc(catOf(ch.c).n)} ${past ? '一週' : '這週'} ${fmt(ch.max)} 以內`;
 const chIcon = ch => catIco(ch.c);
 const chOn = () => chs().filter(c => c.st === 'on');
 const chSlots = () => chOn().filter(c => addDays(c.wk, 6) > todayStr()).length;   // 佔名額的（今天就結束的不算，週日晚上可以接下週的）
@@ -4866,18 +4940,156 @@ function chSub(c){   // 進行中：已經幾次、還剩幾天
   const t = todayStr();
   if (c.wk > t) return `${md(c.wk)} 週一開始`;
   const used = chUsed(c), left = dayDiff(t, addDays(c.wk, 6)) + 1;
-  return c.k === 'item' ? `已經 ${used} 次 · 還剩 ${left} 天` : `已花 NT$ ${fmt(used)} / ${fmt(c.max)} · 還剩 ${left} 天`;
+  return chCnt(c) ? `已經 ${used} 次 · 還剩 ${left} 天` : `已花 NT$ ${fmt(used)} / ${fmt(c.max)} · 還剩 ${left} 天`;
 }
 function chMeter(c){   // 次數格（次數）或細長條（金額）
   const used = c.wk > todayStr() ? 0 : chUsed(c);
-  if (c.k === 'item' && c.max <= 7) return `<span class="pips" aria-hidden="true">${Array.from({length:Math.max(c.max, used)}, (_, i) => `<i class="${i < used ? (i >= c.max ? 'x' : 'u') : ''}"></i>`).join('')}</span>`;
-  const max = c.k === 'item' ? c.max : c.max || 1;
+  if (chCnt(c) && c.max <= 7) return `<span class="pips" aria-hidden="true">${Array.from({length:Math.max(c.max, used)}, (_, i) => `<i class="${i < used ? (i >= c.max ? 'x' : 'u') : ''}"></i>`).join('')}</span>`;
+  const max = chCnt(c) ? c.max : c.max || 1;
   return `<span class="chbar" aria-hidden="true"><i style="width:${Math.min(100, used / max * 100)}%"></i></span>`;
 }
 function chResText(c){
-  const unit = c.k === 'item' ? n => `${n} 次` : n => `NT$ ${fmt(n)}`;
-  const diff = c.base != null && c.got < c.base ? `，比之前少${c.k === 'item' ? ` ${c.base - c.got} 次` : ` NT$ ${fmt(c.base - c.got)}`}` : '';
+  const unit = chCnt(c) ? n => `${n} 次` : n => `NT$ ${fmt(n)}`;
+  const diff = c.base != null && c.got < c.base ? `，比之前少${chCnt(c) ? ` ${c.base - c.got} 次` : ` NT$ ${fmt(c.base - c.got)}`}` : '';
   return `${md(c.wk)}–${md(addDays(c.wk, 6))} · ${unit(c.got)}${diff}`;
+}
+
+/* ---- 每週的小挑戰：App 自己從帳裡找（2026-12-14，plinky-v59）----
+   使用者不想自己設定，所以這週第一次打開時 App 挑好最多 3 個候選，首頁卡片位置問一個：「好／換一個／這週不要」。
+   只從想花才花的分類、要留意的項目、晚上回顧覺得不值得／衝動的錢裡找；必要的不碰。目標只少一點點（次數少 1、金額少一成五）。
+   同一件事上次做到了就再緊一點，沒做到就鬆一點。一週只出一個；新手期（記帳不到 14 天）不出。資料 D.chAuto（跟著設定同步）。 */
+function chCands(wk){
+  const from = addDays(wk, -28), to = addDays(wk, -1), st = D.startDate && D.startDate > from ? D.startDate : from;
+  const weeks = Math.max(1, (dayDiff(st, to) + 1) / 7), es = rvOuts().filter(e => e.date >= from && e.date <= to);
+  const bad = {}; rvOuts().filter(e => e.date >= addDays(wk, -90) && e.date <= to && (e.worth === 'bad' || e.why === 'impulse')).forEach(e => { bad['c:' + e.c] = (bad['c:' + e.c] || 0) + 1; bad['i:' + e.n] = (bad['i:' + e.n] || 0) + 1; });
+  const busy = new Set(chOn().map(chKey)), out = [];
+  const tune = (c, max, base) => {   // 上次同一件事的結果：做到了再緊一點、沒做到鬆一點；目標一定要比平常少
+    const last = chs().filter(x => (x.st === 'done' || x.st === 'miss') && chKey(x) === chKey(c)).pop();
+    if (last) max = last.st === 'done' ? (chCnt(c) ? Math.min(max, last.max - 1) : Math.min(max, r100(last.max * .9))) : (chCnt(c) ? Math.max(max, last.max + 1) : Math.max(max, r100(last.max * 1.1)));
+    if (chCnt(c)) { max = Math.max(1, max); return max < base ? max : null; }
+    return max >= 100 && max < base ? max : null;
+  };
+  const items = {};
+  es.filter(e => e.n !== catOf(e.c).n).forEach(e => { const o = items[e.n] || (items[e.n] = {n:e.n, c:e.c, cnt:0, s:0}); o.cnt++; o.s += e.a; });
+  Object.values(items).forEach(o => { const per = o.cnt / weeks, it = D.items.find(x => x.n === o.n);
+    if (per < 2 || !smallRepeat(o.n, o.c, per)) return;
+    const c = {k:'item', n:o.n, c:o.c}, base = Math.round(per), max = tune(c, base - 1, base); if (max == null || busy.has(chKey(c))) return;
+    out.push({...c, max, base, save:Math.round((base - max) * o.s / o.cnt), why:bad['i:' + o.n] ? 'bad' : it && it.watch ? 'watch' : '', score:per * 5 + (it && it.watch ? 20 : 0) + (bad['i:' + o.n] || 0) * 15 + o.s / weeks / 50}); });
+  const cats = {}; es.forEach(e => { const o = cats[e.c] || (cats[e.c] = {cnt:0, s:0}); o.cnt++; o.s += e.a; });
+  Object.entries(cats).forEach(([cid, o]) => { const cat = catOf(cid), b = bad['c:' + cid] || 0; if (!cat.w && b < 2) return;
+    if (out.some(x => x.c === cid)) return;   // 同一個分類已經有項目的挑戰，就不再出分類的
+    const per = o.cnt / weeks, avg = o.s / weeks;
+    if (cat.w && per >= 2.5 && per < 5.5) { const c = {k:'catn', c:cid}, base = Math.round(per), max = tune(c, base - 1, base);
+      if (max != null && !busy.has(chKey(c))) return out.push({...c, max, base, save:Math.round((base - max) * o.s / o.cnt), why:b ? 'bad' : '', score:per * 4 + b * 15 + avg / 100}); }
+    if (avg >= 300) { const c = {k:'cat', c:cid}, base = r100(avg), max = tune(c, r100(avg * .85), base);
+      if (max != null && !busy.has(chKey(c))) out.push({...c, max, base, save:base - max, why:b ? 'bad' : '', score:30 + b * 12 + avg / 100}); }
+  });
+  return out.sort((a, b) => b.score - a.score).slice(0, 3).map(({score, ...x}) => x);
+}
+function chAutoGen(){
+  const wk = weekStart(todayStr()), A = D.chAuto;
+  if (A && A.wk === wk) return false;
+  if (rvRecDays() < 14) return false;
+  D.chAuto = {wk, list:chCands(wk), i:0, st:'offer'}; if (!D.chAuto.list.length) D.chAuto.st = 'none';
+  return true;
+}
+function chOffer(){   // 這週還沒回答、還有名額的候選
+  const A = D.chAuto; if (!A || A.wk !== weekStart(todayStr()) || A.st !== 'offer' || chSlots() >= 2) return null;
+  return A.list[A.i] || null;
+}
+function chOfferHTML(cls = ''){
+  const o = chOffer(); if (!o) return '';
+  const A = D.chAuto, shop = catOf(o.c).n === '購物' || /網購|蝦皮|購物/.test(o.n || '');
+  const sub = `${chCnt(o) ? `平常一週 ${o.base} 次` : `平常一週 NT$ ${fmt(o.base)}`}${o.save > 0 ? ` · 做到了省 NT$ ${fmt(o.save)}` : ''}`;
+  const why = o.why === 'bad' ? '晚上回顧時，你覺得這類有些不值得' : o.why === 'watch' ? '你把它設成要留意' : shop ? '想買的東西可以先放想買清單，隔天再決定' : '';
+  return `<div class="slot choffer ${cls}"><span class="badge">${ico(chIcon(o))}</span><span class="t"><span class="lbl">這週的小挑戰</span><b>${chTitle(o)}</b><span>${sub}</span>${why ? `<span class="why">${why}</span>` : ''}
+    <span class="chacts"><button type="button" class="otk pri" data-act="cha-ok">好，試試看</button>${A.list.length > 1 ? '<button type="button" class="otk soft" data-act="cha-next">換一個</button>' : ''}<button type="button" class="otk soft" data-act="cha-no">這週不要</button></span></span></div>`;
+}
+function chOfferAct(act){
+  const A = D.chAuto, o = chOffer(); if (!o) return;
+  if (act === 'next') { A.i = (A.i + 1) % A.list.length; save(); return render(); }
+  if (act === 'no') { A.st = 'no'; save(); render(); return toast('好，這週不挑戰', () => { A.st = 'offer'; save(); render(); }); }
+  const t = todayStr(), {why, save:sv, ...ch} = o, c = {id:uid(), ...ch, wk:weekStart(t), st:'on', at:t, auto:1};
+  D.challenges = [...chs(), c]; A.st = 'took'; A.id = c.id; save(); render();
+  if (S.tab === 'today' && typeof PIG !== 'undefined') PIG.say(`好，${chTitle(c).replace(/&amp;/g, '&')}，我幫你算`, 3200);
+  toast(`挑戰開始：${chTitle(c).replace(/&amp;/g, '&')}`, () => { const x = chs().find(y => y.id === c.id); if (x) x.st = 'quit'; A.st = 'offer'; delete A.id; save(); render(); });
+}
+
+/* ---- 想買清單（2026-12-14，plinky-v59）----
+   想買的東西先放進來，冷靜一下再決定：3,000 以下隔天問、3,000 以上 3 天（加的時候可以換 1／3／7 天，也可以「現在就決定」）。
+   時間到了，存錢頁和晚上回顧會問一次：買了（打開記一筆，金額、名字帶好）／不要了（＝忍住了，存錢頁寫這個月忍住多少）／再想想。
+   忍住的錢只是讓你看到成果：沒花的錢本來就會留在月底結餘、放進存錢筒，不另外加，免得算兩次。資料 D.wish（跟著設定同步）。 */
+const wishes = () => D.wish || (D.wish = []);
+const wishDays = a => a >= 3000 ? 3 : 1;
+const wishDue = w => w.st === 'wait' && w.due <= todayStr();
+const wishLeft = w => Math.max(0, dayDiff(todayStr(), w.due));
+function wishKept(k = curKey()){ const xs = wishes().filter(w => w.st === 'skip' && (w.dd || '').startsWith(k)); return {n:xs.length, a:sum(xs)}; }
+function wishImpact(a){   // 買了會怎樣：這個月每天少多少；有存錢目標的話晚幾天存到
+  const k = calc(); if (!(a > 0) || !k) return '';
+  const per = Math.round(a / Math.max(1, k.daysLeft)), g = goalRows().find(x => x.got < x.target);
+  let avg = avgSaved(); if (avg == null && D.savePlan > 0) avg = D.savePlan;
+  const late = g && avg > 0 ? Math.round(a / avg * 30) : 0;
+  return `買了的話，這個月剩下 ${k.daysLeft} 天每天少 NT$ ${fmt(per)}${late >= 1 ? `；「${esc(g.name)}」大約晚 ${late} 天存到` : ''}。`;
+}
+const wishShop = () => { const a = activeCats(); return (a.find(c => c.p === 'shop' || c.id === 'shop' || c.n === '購物') || a.find(c => c.w) || a[0]).id; };
+function wishSheet(){
+  S.wishNew = {n:'', a:'', days:null};
+  openSheet(`${head('想買的東西')}
+    <p class="note-p">先放進來，冷靜一下再決定。時間到了，存錢頁和晚上回顧會問你一次。</p>
+    <label class="field">是什麼<input id="wi-n" type="text" maxlength="20" autocomplete="off" placeholder="例如 藍牙耳機"></label>
+    <label class="field">大約多少錢<input id="wi-a" type="number" inputmode="numeric" min="1" placeholder="0"></label>
+    <div class="field"><span>冷靜幾天</span><div class="seg wiseg" role="group" aria-label="冷靜幾天">${[1, 3, 7].map(d => `<button type="button" data-wdays="${d}" aria-pressed="${d === 1}">${d === 1 ? '隔天' : d + ' 天'}</button>`).join('')}</div></div>
+    <p class="note-p wimp" id="wi-imp" aria-live="polite"></p>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">取消</button><button type="button" class="btn" data-act="wish-add">放進清單</button></div>`);
+}
+function wishSheetSync(){   // 打金額時：冷靜天數照金額換（自己按過就不換）、算給你看
+  const W = S.wishNew; if (!W) return;
+  const a = +($('wi-a') || {}).value || 0, d = W.days || wishDays(a);
+  sheet.querySelectorAll('[data-wdays]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.wdays === d));
+  const imp = $('wi-imp'); if (imp) imp.innerHTML = a > 0 ? wishImpact(a) : '';
+}
+function wishAdd(){
+  const n = ($('wi-n').value || '').trim(), a = Math.round(+$('wi-a').value), W = S.wishNew || {};
+  if (!n) { toast('寫一下是什麼'); return $('wi-n').focus(); }
+  if (!(a > 0)) { toast('大約多少錢？'); return $('wi-a').focus(); }
+  const t = todayStr(), days = W.days || wishDays(a), w = {id:uid(), n, a, at:t, ts:Date.now(), days, due:addDays(t, days), st:'wait'};
+  wishes().push(w); save(); closeSheet(); S.wishFx = {add:w.id}; render();
+  toast(`放進想買清單了，${days === 1 ? '明天' : `${days} 天後`}再問你`, () => { D.wish = wishes().filter(x => x.id !== w.id); save(); render(); });
+}
+function wishDecideSheet(id){
+  const w = wishes().find(x => x.id === id); if (!w) return;
+  const due = wishDue(w), dd = dayDiff(w.at, todayStr());
+  openSheet(`${head(esc(w.n))}
+    <p class="note-p">NT$ ${fmt(w.a)} · ${dd ? `放了 ${dd} 天` : '今天放進來的'}${due ? '，可以決定了。' : `，冷靜期還有 ${wishLeft(w)} 天；等不及也可以現在決定。`}</p>
+    <p class="note-p wimp">${wishImpact(w.a)}</p>
+    <div class="wdec"><button type="button" class="btn" data-act="wish-buy" data-wid="${w.id}">買了</button><button type="button" class="btn ghost" data-act="wish-skip" data-wid="${w.id}">不要了</button><button type="button" class="btn ghost" data-act="wish-later" data-wid="${w.id}">${due ? '再想想' : '再等等'}</button></div>
+    <button type="button" class="linkbtn wdel" data-act="wish-del" data-wid="${w.id}">從清單拿掉</button>`);
+}
+/* 決定：buy 買了／skip 不要了（忍住了）／later 再想想（再冷靜一次）／del 拿掉（不算忍住） */
+function wishDecide(id, how, from){
+  const w = wishes().find(x => x.id === id); if (!w) return;
+  const before = {...w}, t = todayStr(), undo = () => { Object.assign(w, before); Object.keys(w).forEach(k => { if (!(k in before)) delete w[k]; }); };
+  if (how === 'del') { const i = wishes().indexOf(w); wishes().splice(i, 1); save(); if (from !== 'rv') { closeSheet(); render(); } return toast(`拿掉「${w.n}」了`, () => { wishes().splice(i, 0, w); save(); render(); }); }
+  if (how === 'later') { w.due = addDays(t, Math.max(1, w.days)); w.ask = t; save(); if (from !== 'rv') { closeSheet(); render(); } return toast(`好，${w.days <= 1 ? '明天' : `${w.days} 天後`}再問你`, () => { undo(); save(); render(); }); }
+  if (how === 'skip') { const row = from === 'rv' ? null : document.querySelector(`#v-save [data-wish="${w.id}"]`), rq = row && row.getBoundingClientRect(), fromPt = rq ? {x:rq.right - 40, y:rq.top + rq.height / 2} : null;
+    w.st = 'skip'; w.dd = t; w.ask = t; save(); if (from !== 'rv') { closeSheet(); S.wishFx = {skip:w.id, a:w.a, pt:fromPt}; render(); }
+    return toast(`忍住了，留下 NT$ ${fmt(w.a)}`, () => { undo(); save(); render(); }); }
+  // 買了：從晚上回顧來的只記下「買了」，提醒記一筆；其他打開記一筆，金額、名字帶好，記下去才算買了
+  if (from === 'rv') { w.st = 'bought'; w.dd = t; w.ask = t; save(); return toast('好，記帳時記得記一筆', () => { undo(); save(); }); }
+  closeSheet(); S.wishFx = {buy:w.id};
+  openEntry('out', wishShop()); Object.assign(S.entry, {amount:String(w.a), note:w.n, wish:w.id}); renderEntry();
+}
+function wishHTML(){
+  const W = wishes(), t = todayStr(), wait = W.filter(w => w.st === 'wait').sort((a, b) => a.due.localeCompare(b.due) || a.ts - b.ts);
+  const box = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 5h18v4H3z"/><path d="M10 13h4"/></svg>';
+  const row = w => { const due = wishDue(w), dd = dayDiff(w.at, t), pct = Math.max(0, Math.min(100, Math.round((w.days - wishLeft(w)) / Math.max(1, w.days) * 100)));   // 冷靜期走了多少（按過再想想就從頭算）
+    return `<div class="witem${due ? ' due' : ''}"><button type="button" class="wrow" data-act="wish-open" data-wish="${w.id}"><span class="wic">${box}</span><span class="t"><b>${esc(w.n)}</b><span>${due ? `可以決定了 · 放了 ${dd} 天` : `還要 ${wishLeft(w)} 天${wishLeft(w) === 1 ? ' · 明天問你' : ''}`}</span>${due ? '' : `<span class="wbar" aria-hidden="true"><i style="width:${pct}%"></i></span>`}</span><span class="a num">NT$ ${fmt(w.a)}</span></button>
+      ${due ? `<div class="wacts"><button type="button" class="otk pri" data-act="wish-skip" data-wid="${w.id}">不要了</button><button type="button" class="otk" data-act="wish-buy" data-wid="${w.id}">買了</button><button type="button" class="otk soft" data-act="wish-later" data-wid="${w.id}">再想想</button></div>` : ''}</div>`; };
+  const done = W.filter(w => w.st !== 'wait' && w.dd && dayDiff(w.dd, t) <= 30).sort((a, b) => (b.dd + b.ts).localeCompare(a.dd + a.ts)).slice(0, 5);
+  const hist = done.length ? `<div class="whist">${done.map(w => `<div class="wdone"><i class="ptag ${w.st === 'skip' ? '' : 'wd'}">${w.st === 'skip' ? '忍住了' : '買了'}</i><span>${esc(w.n)}</span><b class="num">${fmt(w.a)}</b></div>`).join('')}</div>` : '';
+  const empty = '<div class="wempty"><b>看到想買的，先放進來</b><span>過一天再決定要不要買，很多時候就不想要了。忍住的錢，這裡會幫你記著。</span></div>';
+  return `<div class="sect-h"><h2 class="sect">想買清單</h2><button type="button" class="linkbtn" data-act="wish-new">${ico('plus')}加一個</button></div>
+    <div class="panel wishp">${wait.length ? wait.map(row).join('') : empty}${hist}</div>`;
 }
 
 /* ---- 產生週報告 ---- */
@@ -4915,21 +5127,21 @@ function rpWeekly(wk){
   const cw = byCat(P), cp = byCat(PP);
   const top = Object.entries(cw).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, a]) => ({c, a:Math.round(a), d:hasPrev ? Math.round(a - (cp[c] || 0)) : null}));
   const rookie = rvRecDays() < 14;
-  const on = chOn(), exclude = new Set(on.map(c => c.k === 'item' ? 'i:' + c.n : 'c:' + c.c));
+  const on = chOn(), exclude = new Set(on.map(chKey));
   const sug = rookie ? [] : rpWeekSug(wk, end, exclude);
   // 這週做的挑戰：結果；沒做到的提議調簡單一點
   const res = chs().filter(c => c.wk === wk && (c.st === 'done' || c.st === 'miss' || c.st === 'on')).map(c => {
     const got = c.st === 'on' ? chUsed(c, end) : c.got, st = got <= c.max ? 'done' : 'miss', x = {id:c.id, t:chTitle(c, true), st, txt:chResText({...c, got}), k:c.k, ic:chIcon(c)};
-    if (st === 'miss' && !chOn().some(o => o.id !== c.id && o.wk > c.wk && (c.k === 'item' ? o.n === c.n : o.c === c.c))) {
-      const easier = c.k === 'item' ? c.max + 1 : r100(c.max * 1.2);
-      x.retry = {sg:`${c.base != null && got < c.base ? '比之前少了，已經很好。' : ''}下週改成${c.k === 'item' ? `最多 ${easier} 次` : ` ${fmt(easier)} 以內`}試試？`, ch:{k:c.k, n:c.n, c:c.c, max:easier, base:got}};
+    if (st === 'miss' && !chOn().some(o => o.id !== c.id && o.wk > c.wk && chKey(o) === chKey(c))) {
+      const easier = chCnt(c) ? c.max + 1 : r100(c.max * 1.2);
+      x.retry = {sg:`${c.base != null && got < c.base ? '比之前少了，已經很好。' : ''}下週改成${chCnt(c) ? `最多 ${easier} 次` : ` ${fmt(easier)} 以內`}試試？`, ch:{k:c.k, n:c.n, c:c.c, max:easier, base:got}};
     }
     return x;
   });
   const d = prev == null ? null : total - prev, done = res.filter(r => r.st === 'done').length;
   let line = rookie ? `第一段週報告。再記 ${14 - rvRecDays()} 天，就能找出可以省的地方。`
     : d == null ? `這週花了 ${fmt(total)}。` : d < 0 ? `這週比上週少花 ${fmt(-d)}。` : d > 0 ? `這週比上週多花 ${fmt(d)}。` : '這週跟上週花得一樣多。';
-  if (!rookie && sug.length) line += `${sug.map(s => s.ch.k === 'item' ? esc(s.ch.n) : esc(catOf(s.ch.c).n)).join('和')}還可以再省一點。`;
+  if (!rookie && sug.length) line += `${sug.map(s => esc(chName(s.ch))).join('和')}還可以再省一點。`;
   if (done) line += `上週的挑戰做到了${done > 1 ? ` ${done} 個` : ''}。`;
   return {kind:'w', k:wk, total, prev, days, zero, avg:Math.round(total / used), topDay:Math.max(...days) > 0 ? topDay : -1, top, rest:Math.round(total - top.reduce((s, x) => s + x.a, 0)),
     rookie, sug, res, line, cnt:rvOuts().filter(e => e.date >= wk && e.date <= end).length, at:t, seen:false};
@@ -5002,6 +5214,7 @@ function rpGenerate(){
   if (addDays(wk, 6) >= D.startDate && !R.w[wk]) { R.w[wk] = rpWeekly(wk); changed = true; }
   const pk = prevKey(curKey());
   if (D.startMonth && pk >= D.startMonth && D.settled && D.settled >= pk && !R.m[pk]) { R.m[pk] = rpMonthly(pk); changed = true; }
+  if (chAutoGen()) changed = true;   // 這週的小挑戰（App 自己找）
   ['w', 'm'].forEach(x => Object.keys(R[x]).sort().slice(0, -12).forEach(k => delete R[x][k]));   // 各留 12 份
   if (changed) save();
   return changed;
@@ -5016,6 +5229,7 @@ const rpSub = r => r.kind === 'm' ? (r.over ? `超出 NT$ ${fmt(-r.left)}` : `�
 function rpSlotHTML(){
   const r = rpUnseen();
   if (r) return `<button type="button" class="slot am" data-act="rp-open" data-rk="${r.kind}:${r.k}"><span class="badge">${ico(r.kind === 'm' ? 'calendar' : 'report')}</span><span class="t"><b>${r.kind === 'm' ? `${+r.k.slice(5)} 月報告好了` : '這週報告好了'}</b><span>${rpSub(r)}</span></span>${ico('chev')}</button>`;
+  const off = chOfferHTML(); if (off) return off;
   const t = todayStr(), on = chOn().filter(c => c.wk <= t);
   const c = on.sort((a, b) => chUsed(b) / b.max - chUsed(a) / a.max)[0] || chOn()[0];
   if (c) return `<button type="button" class="slot" data-act="ch-go" data-chid="${c.id}"><span class="badge">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`;
@@ -5046,7 +5260,7 @@ function burst(el, n = 6){   // 在元素周圍冒星星
 const REV_LINES = () => {
   const on = chOn(), r = rpList()[0], t = todayStr(), out = [];
   on.forEach(c => { if (c.wk > t) return; const u = chUsed(c), left = c.max - u;
-    out.push(c.k === 'item' ? (left > 0 ? `${esc(c.n)}這週還可以 ${left} 次` : left === 0 ? `${esc(c.n)}這週剛好用完了` : `${esc(c.n)}超過了，下週再來`) : (left >= 0 ? `${esc(catOf(c.c).n)}這週還有 ${fmt(left)}` : `${esc(catOf(c.c).n)}這週超過 ${fmt(-left)}`)); });
+    out.push(chCnt(c) ? (left > 0 ? `${esc(chName(c))}這週還可以 ${left} 次` : left === 0 ? `${esc(chName(c))}這週剛好用完了` : `${esc(chName(c))}超過了，下週再來`) : (left >= 0 ? `${esc(catOf(c.c).n)}這週還有 ${fmt(left)}` : `${esc(catOf(c.c).n)}這週超過 ${fmt(-left)}`)); });
   if (r) out.push(r.kind === 'w' ? `上一份週報告：${rpSub(r)}` : `${+r.k.slice(5)} 月：${rpSub(r)}`);
   const n = new Date(), toSun = (7 - n.getDay()) % 7;
   out.push(toSun === 0 ? (n.getHours() >= rvHour() ? '這週報告好了喔' : `今天晚上 ${rvHour() - 12} 點有週報告`) : toSun === 1 ? '明天晚上有週報告' : `再 ${toSun} 天有週報告`);
@@ -5063,9 +5277,9 @@ function reviewHTML(){
   if (seg === 'st') return `${top}${statsHTML()}`;
   if (seg === 'ch') {
     const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
-    return `${top}<div class="rplbl">進行中 · ${on.length}/2</div>
+    return `${top}${chOfferHTML('inrv')}<div class="rplbl">進行中 · ${on.length}/2</div>
       ${on.length ? `<div class="rplist">${on.map(c => `<button type="button" class="rprow" data-chid="${c.id}" data-act="ch-sheet"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`).join('')}</div>`
-        : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b><span class="ln"><span>週報告裡的建議按「接受挑戰」，</span><span>就會出現在這裡。</span></span><small>一週最多 2 個</small></div>`}
+        : `<div class="rpempty">${rvPigSVG('open')}<b>還沒有進行中的挑戰</b><span class="ln">${rvRecDays() < 14 ? `<span>記滿 14 天後（還差 ${14 - rvRecDays()} 天），</span><span>我每週會從你的帳裡挑一個小挑戰。</span>` : `<span>每週我會從你的帳裡挑一個小挑戰，</span><span>出現在首頁；週報告的建議也能接。</span>`}</span><small>一週最多 2 個</small></div>`}
       ${past.length ? `<div class="rplbl">做過的</div><div class="rplist">${past.map(c => `<div class="rprow"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c, true)}</b><span>${chResText(c)}</span></span><span class="rpres ${c.st === 'done' ? 'y' : ''}">${c.st === 'done' ? '做到了' : '差一點'}</span></div>`).join('')}</div>` : ''}
       <p class="rpnote rpfoot"><span>App 用項目名稱和分類自動算，不用自己打勾。</span><span>做到了，首頁的小豬會替你高興。</span></p>`;
   }
@@ -5180,8 +5394,8 @@ function chSheet(id){
   const c = chs().find(x => x.id === id); if (!c) return;
   S.chId = id;
   openSheet(`${head(chTitle(c))}
-    <div class="rpch"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chSub(c)}</b><span>${c.base != null ? `訂目標時是${c.k === 'item' ? ` ${c.base} 次` : ` NT$ ${fmt(c.base)}`}，目標減掉一些` : ''}</span>${chMeter(c)}</span></div>
-    <p class="note-p">${c.k === 'item' ? `記帳時項目是「${esc(c.n)}」的都會算進來。` : `記在「${esc(catOf(c.c).n)}」分類的日常支出都會算進來。`}週日過完會告訴你結果，放棄的不算失敗，報告也不會提。</p>
+    <div class="rpch"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chSub(c)}</b><span>${c.base != null ? `訂目標時是${chCnt(c) ? ` ${c.base} 次` : ` NT$ ${fmt(c.base)}`}，目標減掉一些` : ''}</span>${chMeter(c)}</span></div>
+    <p class="note-p">${c.k === 'item' ? `記帳時項目是「${esc(c.n)}」的都會算進來。` : c.k === 'catn' ? `記在「${esc(catOf(c.c).n)}」分類的每一筆日常支出都算一次。` : `記在「${esc(catOf(c.c).n)}」分類的日常支出都會算進來。`}週日過完會告訴你結果，放棄的不算失敗，報告也不會提。</p>
     <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">好</button><button type="button" class="btn danger" data-act="ch-quit">放棄這個挑戰</button></div>`);
 }
 
@@ -5231,9 +5445,9 @@ function rpHomeFx(v, tabChanged){
 function rpTabDot(){ const b = document.querySelector('.tabs [data-tab="review"]'); if (b) b.classList.toggle('has-new', !!rpUnseen()); }
 // 記一筆時算到進行中的挑戰：首頁小豬說一句
 function chOnEntry(e){
-  const t = todayStr(), c = chOn().find(x => x.wk <= t && (x.k === 'item' ? x.n === e.n : x.c === e.c)); if (!c) return;
+  const t = todayStr(), c = chOn().find(x => x.wk <= t && chHit(x, e)); if (!c) return;
   const u = chUsed(c), left = c.max - u;
-  const txt = c.k === 'item' ? (left > 0 ? `${c.n}第 ${u} 次，還有 ${left} 次` : left === 0 ? `${c.n}這週剛好用完` : '超過挑戰了，沒關係') : (left >= 0 ? `這週還有 ${fmt(left)}` : '超過挑戰了，沒關係');
+  const txt = chCnt(c) ? (left > 0 ? `${chName(c)}第 ${u} 次，還有 ${left} 次` : left === 0 ? `${chName(c)}這週剛好用完` : '超過挑戰了，沒關係') : (left >= 0 ? `這週還有 ${fmt(left)}` : '超過挑戰了，沒關係');
   setTimeout(() => PIG.say && PIG.say(txt, 3000), 3300);
   setTimeout(() => { const pip = document.querySelector('#v-today .slot .pips i.u:last-of-type, #v-today .slot .pips i.x:last-of-type'); if (pip && !rvRM()) pip.animate([{transform:'scaleY(1)'}, {transform:'scaleY(2.2)', offset:.4}, {transform:'none'}], {duration:420}); }, 600);
 }
@@ -5586,6 +5800,7 @@ app.addEventListener('click', ev => {
   if (d.rvtab) { S.rvTab = d.rvtab; S.rvSegAnim = true; return render(); }
   if (d.rvworth) return rvAskPick('w', d.rvworth, t);
   if (d.rvwhy) return rvAskPick('y', d.rvwhy, t);
+  if (d.wdays) { if (S.wishNew) S.wishNew.days = +d.wdays; return wishSheetSync(); }
   switch (d.act) {
     case 'rv-open': return rvOpen();
     case 'sky-sun': return skyTap(t, 'sun');
@@ -5812,6 +6027,18 @@ app.addEventListener('click', ev => {
       save(); closeSheet(); render(); return toast(`從存錢筒拿出 NT$ ${fmt(v)}`);
     }
     case 'goal-new': return goalSheet(null);
+    case 'log-all': S.logAll = !S.logAll; return render();
+    case 'cha-ok': return chOfferAct('ok');
+    case 'cha-next': return chOfferAct('next');
+    case 'cha-no': return chOfferAct('no');
+    case 'wish-new': return wishSheet();
+    case 'wish-add': return wishAdd();
+    case 'wish-open': return wishDecideSheet(d.wish);
+    case 'wish-buy': return wishDecide(d.wid, 'buy');
+    case 'wish-skip': return wishDecide(d.wid, 'skip');
+    case 'wish-later': return wishDecide(d.wid, 'later');
+    case 'wish-del': return wishDecide(d.wid, 'del');
+    case 'rv-wish': { const w = S.rv && wishes().find(x => x.id === S.rv.wish); if (w) wishDecide(w.id, d.how, 'rv'); return rvStep(S.rv.step + 1); }
     case 'goal-save': {
       const name = $('gl-n').value.trim(), target = Math.round(+$('gl-a').value);
       if (!name) return toast('請輸入目標名稱');
@@ -5912,6 +6139,7 @@ $('toast-act').addEventListener('click', () => { if (toastAct) { const f = toast
 // 備註打「午餐 120」：自動帶出金額，備註裡有常用項目的字就選起來
 function onInput(e){
   if (e.isComposing) return;
+  if (e.target.id === 'wi-a') return wishSheetSync();   // 想買清單：打金額時換冷靜天數、算給你看
   if (e.target.matches && e.target.matches('[data-owc]') && S.entry) {   // 自己填每個人那份：只換算式和按鈕，輸入框的焦點不跑掉
     S.entry.cust[e.target.dataset.owc] = e.target.value;
     const oc = sheet.querySelector('.owecalc'); if (oc) oc.innerHTML = oweCalcHTML(S.entry);
@@ -5975,6 +6203,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); S.entry.owAdding = false; return renderEntry(); }
   }
   if (e.target.id === 'op-a' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); return payOk(); }
+  if ((e.target.id === 'wi-a' || e.target.id === 'wi-n') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); return wishAdd(); }
   if (e.target.id === 'newitem' && !e.isComposing) {
     if (e.key === 'Enter') { e.preventDefault(); return addItemInline(); }
     if (e.key === 'Escape') { e.preventDefault(); S.entry.adding = false; return renderEntry(); }
@@ -6172,7 +6401,7 @@ const RMQ = matchMedia('(prefers-reduced-motion: reduce)'), rm = () => RMQ.match
 const EZ = 'cubic-bezier(.16,1,.3,1)', wait = ms => new Promise(r => setTimeout(r, ms));
 const COIN = '<svg viewBox="-50 -50 100 100"><circle r="46" fill="#F2B544"/><circle r="37.5" fill="none" stroke="#D99129" stroke-width="7.7"/><path d="M-24 -17 a30.7 30.7 0 0 1 18.7 -13.6" fill="none" stroke="#FFF3D1" stroke-width="6.8" stroke-linecap="round"/></svg>';
 // 存錢頁的撲滿小豬（第三版會動：眨眼、搖尾巴、轉頭、跳一下、晚上打瞌睡；有事會轉過去看；戴著衣櫃選的衣服）
-const potPigSVG = () => `<svg viewBox="40 -60 440 520" aria-hidden="true"><g class="pp-flip"><g class="pp-body"><rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/><path class="pp-tail" d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/><ellipse cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/><path d="M296 204 l34 -58 l30 74z" fill="#E995A9"/><ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/>`
+const potPigSVG = () => `<svg viewBox="40 -60 440 520" aria-hidden="true"><g class="pp-flip"><g class="pp-body"><rect x="164" y="350" width="44" height="76" rx="20" fill="#E995A9"/><rect x="300" y="350" width="44" height="76" rx="20" fill="#E995A9"/><path class="pp-tail" d="M100 300 q-36 -10 -32 -42 q4 -24 28 -16" fill="none" stroke="#E995A9" stroke-width="13" stroke-linecap="round"/><ellipse class="pp-belly" cx="250" cy="300" rx="158" ry="118" fill="#F6B3C2"/><g class="pp-pack"><path d="M146 238 q0 -24 24 -24 h44 q24 0 24 24 v60 q0 14 -14 14 h-64 q-14 0 -14 -14z" fill="#C98A4B"/><path d="M146 256 h92" stroke="#A86F36" stroke-width="7"/><rect x="176" y="266" width="34" height="24" rx="8" fill="#E0A866"/><path d="M238 244 q30 40 16 82" fill="none" stroke="#A86F36" stroke-width="9" stroke-linecap="round"/><path class="pp-packstar" d="M192 186 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#F2B544"/></g><path d="M296 204 l34 -58 l30 74z" fill="#E995A9"/><ellipse cx="398" cy="306" rx="46" ry="38" fill="#EE93A8"/><ellipse cx="385" cy="306" rx="8" ry="12" fill="#B85A72"/><ellipse cx="411" cy="306" rx="8" ry="12" fill="#B85A72"/>`
   + `<g class="pp-e pp-e-open"><ellipse cx="324" cy="268" rx="13" ry="17" fill="#4A2E0E"/><circle cx="328" cy="261" r="5" fill="#fff"/></g><g class="pp-e pp-e-closed"><path d="M306 266 q18 18 36 0" fill="none" stroke="#4A2E0E" stroke-width="9" stroke-linecap="round"/></g><g class="pp-e pp-e-happy"><path d="M306 274 q18 -24 36 0" fill="none" stroke="#4A2E0E" stroke-width="11" stroke-linecap="round"/></g>`
   + `<g class="pp-e pp-e-sad"><ellipse cx="322" cy="280" rx="13" ry="13" fill="#4A2E0E"/><circle cx="325" cy="285" r="4.5" fill="#fff"/><path d="M304 248 q18 -12 38 2" fill="none" stroke="#9C4A60" stroke-width="7" stroke-linecap="round"/></g><g class="pp-e pp-e-surprise"><circle cx="324" cy="266" r="16" fill="#4A2E0E"/><circle cx="329" cy="259" r="6" fill="#fff"/></g>`
   + `<ellipse cx="318" cy="322" rx="22" ry="12" fill="#F08A8A" opacity=".7"/><rect x="200" y="190" width="92" height="18" rx="9" fill="#C9687F"/>${pigAccSVG()}</g></g></svg>`;
@@ -6360,7 +6589,11 @@ document.addEventListener('click', ev => {
 /* ---------- 存錢 ---------- */
 function potPig(v){
   const box = v.querySelector('.potbox'); if (!box) return null;
-  let p = box.querySelector('.potpig'); if (!p) { p = document.createElement('div'); p.className = 'potpig'; p.setAttribute('role', 'button'); p.tabIndex = 0; p.setAttribute('aria-label', '撲滿小豬，點一下聽存錢目標進度'); p.innerHTML = potPigSVG(); p.dataset.eye = ppNight() ? 'closed' : 'open'; box.appendChild(p); }
+  let p = box.querySelector('.potpig');
+  const bal = potBalance(), gs = goalRows();
+  const belly = bal >= 50000 ? 3 : bal >= 20000 ? 2 : bal >= 5000 ? 1 : 0, pack = gs.some(g => g.got >= g.target) ? 2 : gs.some(g => g.got >= g.target / 2) ? 1 : 0;
+  if (!p) { p = document.createElement('div'); p.className = 'potpig'; p.setAttribute('role', 'button'); p.tabIndex = 0; p.setAttribute('aria-label', '撲滿小豬，點一下聽存錢目標進度'); p.innerHTML = potPigSVG(); p.dataset.eye = ppNight() ? 'closed' : 'open'; box.appendChild(p); }
+  p.dataset.belly = belly; p.dataset.pack = pack;   // 存錢筒越多肚子越圓（5 千、2 萬、5 萬）；目標存到一半背小背包，存到了背包上多一顆星
   return p;
 }
 const ppNight = () => { const h = new Date().getHours(); return h >= 23 || h < 7; };
@@ -6385,6 +6618,8 @@ function ppZ(p){ const z = document.createElement('span'); z.className = 'pp-z';
     else if (r < .5) ppTail(p);
     else if (r < .7) { ppFace(p, !p.classList.contains('r')); await wait(800); if (Math.random() < .6) ppFace(p, false); }
     else if (r < .84) { ppEye(p, 'happy'); ppHop(p); await wait(600); if (p.dataset.eye === 'happy') ppEye(p, 'open'); }
+    else if (r < .88 && potBalance() > 0) await ppCount(p).catch(() => {});
+    else if (r < .92) { try { ppJingle(p); } catch (e) {} }
     else await ppBlink(p);
   }
 })();
@@ -6437,6 +6672,14 @@ const squash = p => p && p.querySelector('.pp-body').animate([{transform:'none'}
 function bigNode(v){ const el = v.querySelector('.potbig'); if (!el) return null; return [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); }
 function saveAfter(v, b, tabChanged){
   const pig = potPig(v), node = bigNode(v), bal = potBalance();
+  const fx0 = S.wishFx; S.wishFx = null;
+  if (fx0 && fx0.add) setTimeout(() => WPFX.add(v, fx0.add), 60);
+  if (fx0 && fx0.skip) setTimeout(() => WPFX.skip(v, fx0), 60);
+  if (tabChanged && pig) {   // 背包第一次背上時說一句；想買清單有可以決定的，小豬跑去敲一敲（一天一次）
+    const pk = +pig.dataset.pack || 0, was = +localStorage.getItem('plinky.pack') || 0;
+    if (pk > was) { localStorage.setItem('plinky.pack', pk); setTimeout(() => { ppHold(2400); ppEye(pig, 'happy'); ppHop(pig, 12); spSay(pk === 2 ? '目標存到了，背包上多一顆星' : '存到一半了，背上小背包', 2400); ppBack(pig, 2500); }, 1500); }
+    else if (wishes().some(wishDue) && S.wishKnock !== todayStr()) { S.wishKnock = todayStr(); setTimeout(() => S.tab === 'save' && WPFX.due(v), 1500); }
+  }
   if (tabChanged && settleAnim) playSettle(v);
   else if (tabChanged) {   // 打開存錢頁：金額從 0 跑到現在，小豬撲滿晃一下；目標進度條長過去，過了 25／50／75％ 冒星星
     if (node) countText(node, 0, bal, 800);
@@ -6485,6 +6728,54 @@ SPFX = {
     if (!pig || !from || rm()) { if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); return spSay(`收到，每個月存 ${fmtN(v)}`); }
     [0, 1, 2].forEach(i => flyCoin(from, spMouth(pig), {ms:560, lift:80, size:20, delay:i * 140}).then(() => { squash(pig);
       if (i === 2) { if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); spSay(`收到，每個月存 ${fmtN(v)}`); ppTail(pig); } }));
+  }
+};
+/* 閒置的小事（2026-12-14）：從背上倒出三枚銅板疊起來數一數再收回去；自己晃一晃，冒出「叮」 */
+async function ppCount(p){
+  const c = center(p); if (c.r.left < 60) return;
+  ppHold(4200); ppFace(p, true); ppEye(p, 'open');
+  const slot = {x:c.x - 4, y:c.r.top + c.r.height * .3}, base = {x:c.r.left - 6, y:c.r.bottom - 12}, coins = [];
+  for (let i = 0; i < 3; i++) {
+    await flyCoin(slot, {x:base.x, y:base.y - i * 6}, {ms:420, lift:40, size:16});
+    if (!p.isConnected || S.tab !== 'save') { coins.forEach(k => k.remove()); return; }
+    const k = document.createElement('div'); k.innerHTML = COIN; k.style.cssText = `position:absolute;left:${base.x - 8}px;top:${base.y - i * 6 - 8}px;width:16px;height:16px`; fx.appendChild(k); coins.push(k); ppHop(p, 4);
+  }
+  ppEye(p, 'happy'); if (Math.random() < .4) spSay(spPick(['一、二、三…', '數一數～', '都還在']), 1400);
+  await wait(1000);
+  for (let i = coins.length - 1; i >= 0; i--) { const k = coins[i], q = k.getBoundingClientRect(); k.remove(); if (p.isConnected) flyCoin({x:q.left + 8, y:q.top + 8}, slot, {ms:380, lift:40, size:16}).then(() => squash(p)); await wait(160); }
+  ppBack(p, 900);
+}
+function ppJingle(p){
+  ppHold(1200); wobble(p);
+  [0, 1].forEach(i => { const z = document.createElement('span'); z.className = 'pp-z pp-ding'; z.textContent = '叮'; z.style.right = (i ? 70 : 6) + 'px'; p.parentElement.appendChild(z);
+    z.animate([{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:`translate(${i ? -6 : 6}px,-14px) scale(1.1)`, opacity:1, offset:.4}, {transform:`translate(${i ? -10 : 10}px,-26px)`, opacity:0}], {duration:1100, delay:i * 180, fill:'backwards'}).onfinish = () => z.remove(); });
+}
+/* 想買清單的小豬反應：放進來（盒子掉進清單、小豬點頭）、可以決定了（跑去敲一敲）、不要了（銅板咚進肚子、挺胸）、買了（搖搖尾巴，不難過也不說教） */
+WPFX = {
+  add(v, id){
+    const it = v.querySelector(`[data-wish="${id}"]`), w = it && it.closest('.witem'), p = spPigEl();
+    if (w && !rm()) { w.animate([{transform:'translateY(-16px) scale(.96)', opacity:0}, {transform:'translateY(3px)', opacity:1, offset:.6}, {transform:'none'}], {duration:520, easing:'ease-out'});
+      const ic = w.querySelector('.wic'); ic && ic.animate([{transform:'none'}, {transform:'rotate(-12deg)', offset:.6}, {transform:'rotate(8deg)', offset:.8}, {transform:'none'}], {duration:500, delay:420}); }
+    if (!p) return; ppHold(2600); ppFace(p, true); ppEye(p, 'surprise');
+    setTimeout(() => { ppEye(p, 'happy'); ppHop(p, 8); spSay('先放著，冷靜一下', 2000); }, 380); ppBack(p, 2700);
+  },
+  due(v){
+    const w = wishes().find(wishDue), p = spPigEl(); if (!w || !p) return;
+    ppHold(2800); ppFace(p, true); ppEye(p, 'open');
+    if (!rm()) { ppHop(p, 5); setTimeout(() => ppHop(p, 5), 260); }
+    const it = v.querySelector(`[data-wish="${w.id}"]`); if (it && !rm()) setTimeout(() => it.animate([{transform:'none'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:300, iterations:2}), 150);
+    spSay(`「${w.n.length > 6 ? w.n.slice(0, 6) + '…' : w.n}」可以決定了`, 2400); ppBack(p, 2900);
+  },
+  skip(v, f){
+    const p = spPigEl(); if (!p) return; ppHold(2800); ppFace(p, true); ppEye(p, 'happy');
+    const done = () => { squash(p); if (!rm()) p.querySelector('.pp-belly').animate([{transform:'none'}, {transform:'scale(1.07)'}, {transform:'scale(1.07)', offset:.7}, {transform:'none'}], {duration:900, easing:'ease-out', composite:'add'});
+      ppTail(p); if (typeof PIG !== 'undefined' && PIG.soundOn()) PIG.playDong(); const c = center(p); star(c.x + 20, c.r.top + 8); spSay(`忍住了，留下 ${fmtN(f.a)}`, 2200); };
+    if (f.pt && !rm()) flyCoin(f.pt, spMouth(p), {ms:560, lift:70, size:20}).then(done); else done();
+    ppBack(p, 3000);
+  },
+  bought(w){
+    if (S.tab !== 'save') return; const p = spPigEl(); if (!p) return;
+    ppHold(2200); ppFace(p, true); ppEye(p, 'open'); ppTail(p); spSay(spPick(['好，好好用它', '買了就好好用', '記好了～']), 2000); ppBack(p, 2300);
   }
 };
 const ppTap = {};
