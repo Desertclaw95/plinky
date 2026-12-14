@@ -159,10 +159,10 @@ button.strow{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointe
 .strow.later .t b,.strow.later .stmk.prg b{color:var(--muted)}
 .strow.later .rg{opacity:.6}
 button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;height:16px}
-.sttl{list-style:none;margin:10px 14px 4px;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative}
-.sttl::before{content:'';position:absolute;left:calc(14px + (100% - 28px) / 6);right:calc(14px + (100% - 28px) / 6);top:15px;height:1.5px;background:var(--line)}
+.sttl{list-style:none;margin:10px 14px 4px;padding:16px 14px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative}
+.sttl::before{content:'';position:absolute;left:calc(14px + (100% - 28px) / 6);right:calc(14px + (100% - 28px) / 6);top:21px;height:1.5px;background:color-mix(in oklab,var(--muted) 35%,transparent)}
 .sttl li{display:grid;gap:2px;justify-items:center;align-content:start;position:relative;text-align:center;font-size:12px;color:var(--muted);line-height:1.4}
-.sttl li i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);margin-bottom:2px}
+.sttl li i{width:11px;height:11px;margin-bottom:4px!important;border-radius:50%;border:1.5px solid color-mix(in oklab,var(--muted) 70%,transparent);background:var(--surface);margin-bottom:2px}
 .sttl li b{font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums}
 .sttl li.ok i{background:var(--primary);border-color:var(--primary)}
 .sttl .now{grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
@@ -177,6 +177,7 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .stdone .t{flex:1;display:grid;gap:1px}.stdone .t b{font-size:14px}.stdone .t span{font-size:12.5px;color:var(--muted)}
 .stdone.pre,.stdlbl.pre{display:none}
 .rpnote.stnote{margin:8px 22px 4px;font-size:12.5px}
+.rpnote.stln{display:grid;gap:2px;text-wrap:pretty}.rpnote.stln span{word-break:keep-all}
 .ringwrap .center{cursor:pointer;border-radius:50%}
 .ringwrap .center:active .ring{transform:rotate(-90deg) scale(.97)}
 .hintrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 18px 4px}
@@ -5469,7 +5470,7 @@ function reviewHTML(){
   if (seg === 'ch') {
     const on = chOn(), past = chs().filter(c => c.st === 'done' || c.st === 'miss').slice().reverse().slice(0, 20);
     const st = stD(), stOn = starterOn(), stFin = !!st.all && dayDiff(st.all, t) <= 7, stFirst = stFin && localStorage.getItem('plinky.stAll') !== st.all;
-    const stList = stOn || stFirst ? `<div class="stwrap"${stFirst ? ' data-stfin' : ''}><div class="rplbl">新手小任務 · ${ST_TASKS.filter(([id]) => st.done[id]).length}/6</div><div class="stlist inrv">${stRowsHTML(true)}</div><p class="rpnote stnote">做到了自動蓋章，6 個都完成送小豬的衣服「小花」。點還沒做的，我帶你去做。</p>${stTimeline()}</div>` : '';
+    const stList = stOn || stFirst ? `<div class="stwrap"${stFirst ? ' data-stfin' : ''}><div class="rplbl">新手小任務 · ${ST_TASKS.filter(([id]) => st.done[id]).length}/6</div><div class="stlist inrv">${stRowsHTML(true)}</div><p class="rpnote stnote stln"><span>做到了自動蓋章，6 個都完成送小豬「小花」。</span><span>還沒做的點一下，我帶你去做。</span></p>${stTimeline()}</div>` : '';
     const stCard = stFin ? `<div class="rplbl stdlbl${stFirst ? ' pre' : ''}">新手小任務</div><button type="button" class="stdone${stFirst ? ' pre' : ''}" data-act="wardrobe" data-k="flower"><span class="fl"><svg viewBox="0 0 28 28" aria-hidden="true">${WEAR.find(w => w[0] === 'flower')[3]}</svg></span><span class="t"><b>6 個都完成了</b><span>${md(st.all)} 做完 · 小花放進衣櫃了，去戴戴看</span></span>${ico('chev')}</button>` : '';
     return `${top}${chOfferHTML('inrv')}${stList}${stCard}<div class="rplbl">進行中 · ${on.length}/2</div>
       ${on.length ? `<div class="rplist">${on.map(c => `<button type="button" class="rprow" data-chid="${c.id}" data-act="ch-sheet"><span class="rpic gray">${ico(chIcon(c))}</span><span class="t"><b>${chTitle(c)}</b><span>${chSub(c)}</span>${chMeter(c)}</span>${ico('chev')}</button>`).join('')}</div>`
