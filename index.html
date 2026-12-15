@@ -1848,6 +1848,12 @@ function monthFixedOut(y, m){
   return D.fixed.filter(f => f.type === 'out' && (f.freq !== 'year' || f.month - 1 === m)).reduce((t, f) => t + f.a, 0);
 }
 const monthlyFixedOut = () => D.fixed.filter(f => f.type === 'out' && f.freq !== 'year').reduce((t, f) => t + f.a, 0);
+// 這個月裡「扣款日還沒到」的固定支出合計（已經先從今天還能花扣掉，但明細還沒有這一筆）
+function pendingFixed(y, m){
+  const t = todayStr(), dim = daysIn(y, m);
+  return D.fixed.filter(f => f.type === 'out' && (f.freq !== 'year' || f.month - 1 === m))
+    .reduce((s, f) => ymd(new Date(y, m, Math.min(f.day, dim))) > t ? s + f.a : s, 0);
+}
 
 /* ===== 今天還能花 =====
    這個月可以花 = 月預算 − 這個月的固定支出（月中才開始用的話，只算剩下的天數）
@@ -2359,6 +2365,7 @@ function todayHTML(){
     </div>`;
   }
   const R = ringData(TS ? TST.l : null), t = todayStr();
+  const pend = !TS && k ? pendingFixed(n.getFullYear(), n.getMonth()) : 0;
   const cats = D.home.map((id, i) => { const [cx, cy] = POS[i];
     if (!id) return `<button type="button" class="rcat empty" data-slot="${i}" style="grid-column:${cx};grid-row:${cy}" aria-label="空的格子，放一個分類"><span class="dot">${ico('plus')}</span>放分類</button>`;
     const c = catOf(id), a = fmt(R.tot[id] || 0), f = R.fx[id] || 0;
@@ -2376,6 +2383,7 @@ function todayHTML(){
     ? `<div class="center" data-act="trip-page" data-tid="${T.id}" role="button" tabindex="0" aria-label="${esc(T.n)}這趟支出 ${fmt(R.total)}，看這趟的每一筆">${R.svg}<div class="ringtxt"><span>這趟支出</span><b>${fmt(R.total)}</b><span>${TST.days} 天 · ${TST.n} 筆</span></div></div>`
     : `<div class="center" data-act="overview" role="button" tabindex="0" aria-label="這個月支出 ${fmt(R.total)}${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}，看這個月總覽">${R.svg}<div class="ringtxt"><span>這個月支出</span><b>${fmt(R.total)}</b><span>${R.fixed ? `其中固定 ${fmt(R.fixed)}` : R.rest ? '灰色＝其餘分類' : ''}</span></div></div>`}</div>
   <p class="ringkey">${TS ? '圓環的顏色對應這趟的分類' : '圓環的顏色對應上面的分類'}</p>
+  ${pend > 0 ? `<p class="ringkey">另有 NT$ ${fmt(pend)} 固定支出還沒到扣款日，已先從今天還能花扣掉</p>` : ''}
   ${slotHTML(k)}
   <div class="todaybox">
     <button type="button" class="today-toggle" data-act="list-toggle" aria-expanded="${S.listOpen}"><span>今天 ${todays.length} 筆 · 支出 NT$ ${fmt(todayOut)}</span>${ico(S.listOpen ? 'up' : 'down')}</button>
