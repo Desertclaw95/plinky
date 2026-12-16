@@ -370,12 +370,12 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .listtools .search,.triptools .search{flex:1 1 0;min-width:0}   /* 搜尋框在手機上會撐寬，把「＋」擠出螢幕；讓它縮 */
 /* 明細的更多篩選面板（在捲動區，不占固定的上方列） */
 .lfbtn[aria-expanded="true"]{background:var(--primary-soft);color:var(--primary-ink)}
-.lfpanel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:12px;margin:0 0 10px}
+.lfpanel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:12px;margin:0 0 10px;min-width:0}   /* min-width:0：不讓裡面的輸入框把面板撐得比畫面寬 */
 .lfrow{display:grid;gap:6px}
 .lfrow>span{font-size:12.5px;color:var(--muted);font-weight:600}
 .lfpanel .chips{flex-wrap:wrap;overflow:visible;padding-bottom:0}
 .lfnums{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
-.lfnums input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
+.lfnums input{flex:1;width:0;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--text);font-family:inherit}
 .lfend{display:flex;justify-content:flex-end}
 .listadd{flex:none;height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
 .setrow .setval{white-space:nowrap;flex:none;font-weight:600;color:var(--ink-soft)}
@@ -2632,6 +2632,14 @@ function lfAction(k, v){
   if (k === 'sort') S.listSort = v;
   if (k === 'reset') { const p = S.listPanel; resetListFilters(); S.listPanel = p; }
   render();
+  // 已經滑到清單中間時打開，面板在上面看不到，像按了沒反應：捲回面板（停在固定的上方列下面）
+  if (k === 'panel' && S.listPanel) {
+    const pn = document.querySelector('#v-list .lfpanel'), sc = pn && pn.closest('main'), hd = document.querySelector('#v-list .listhead');
+    if (sc && pn && hd) {
+      const gap = pn.getBoundingClientRect().top - hd.getBoundingClientRect().bottom - 8;
+      if (gap < 0) sc.scrollBy({top: gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+  }
 }
 function listHTML(){
   if (D.listMode === 'trip') return `<div class="listhead"><div class="topbar"><h2>明細</h2></div><div class="pad">${listSegHTML()}</div></div><div class="pad">${tripListHTML()}</div>`;
