@@ -2850,7 +2850,7 @@ function tripPage(id, animate = true){
       ${big && x.n > 1 ? `<button type="button" class="tsline tsbig1" data-entry="${big.id}">${ico('flag')}<span>最大的一筆：${esc(big.n)} <b>NT$ ${fmt(big.a)}</b>${big.date < t.from ? '（出發前）' : big.date <= last ? `（第 ${dayN(big.date)} 天）` : '（回來後）'}</span></button>` : ''}
     </div>
     ${x.n ? `<div class="tripsec"><h4>每天怎麼花</h4>
-      <div class="tglg">${gs.map(([k, n, a, c]) => `<span style="--cc:${c}">${n} <b>${fmt(a)}</b><small>${Math.round(a / x.total * 100)}%</small></span>`).join('')}</div>
+      <div class="tglg">${gs.map(([k, n, a, c]) => `<span style="--cc:${c}">${n} <b>${fmt(a)}</b><small>${pctTxt(a, x.total)}</small></span>`).join('')}</div>
       <div class="tdays2">${collapseEmpty(drows).map(dayRow).join('')}</div>
       ${perDay ? `<p class="tbnote"><span class="tblkey"></span>預算平均一天 ${fmt(perDay)}，超過虛線就是那天花得比較多</p>` : ''}
     </div>` : ''}
@@ -3064,6 +3064,8 @@ function heroGrow(h, H0, ms){   // 卡片高度從 H0 慢慢變到現在的高�
 /* ===== 這個月總覽（點首頁圓環中間）=====
    預算分成 固定／日常／還剩 一條長條，三格數字，日常花費的分類排行，固定支出收成一列。
    這個月的數字跟首頁同一套算法（calc）；以前的月份用當時的帳和現在的預算估。 */
+// 佔比文字：有花錢但四捨五入是 0% 時寫「<1%」，不然看起來像沒花
+const pctTxt = (a, total) => { const p = Math.round(a / total * 100); return p === 0 && a > 0 ? '&lt;1%' : p + '%'; };
 function overviewSheet(){
   const y = S.ovY, m = S.ovM, mk = monthKey(y, m), n = new Date(), isNow = y === n.getFullYear() && m === n.getMonth();
   const all = D.entries.filter(e => e.date.startsWith(mk)), outs = all.filter(e => e.type === 'out');
@@ -3085,7 +3087,7 @@ function overviewSheet(){
   // 日常花費的分類排行
   const by = {}; outs.filter(e => !e.fixedId).forEach(e => { const b = by[e.c] || (by[e.c] = {a:0, n:0}); b.a += e.a; b.n++; });
   const rows = Object.entries(by).sort((a, b) => b[1].a - a[1].a).map(([id, b]) => { const c = catOf(id), pc = Math.round(b.a / daily * 100);
-    return `<div class="ovli" style="--cc:${COL(id)}">${dotHTML(c)}<div class="ovmid"><div class="ovnm"><span>${esc(c.n)}</span><em>${b.n} 筆 · ${pc}%</em></div><div class="ovtrack"><i style="width:${Math.max(pc, 2)}%"></i></div></div><b class="num">${fmt(b.a)}</b></div>`; }).join('');
+    return `<div class="ovli" style="--cc:${COL(id)}">${dotHTML(c)}<div class="ovmid"><div class="ovnm"><span>${esc(c.n)}</span><em>${b.n} 筆 · ${pctTxt(b.a, daily)}</em></div><div class="ovtrack"><i style="width:${Math.max(pc, 2)}%"></i></div></div><b class="num">${fmt(b.a)}</b></div>`; }).join('');
   // 固定支出：同名的加在一起
   const fx = {}; outs.filter(e => e.fixedId).forEach(e => fx[e.n] = (fx[e.n] || 0) + e.a);
   const fxTxt = Object.entries(fx).sort((a, b) => b[1] - a[1]).map(([nm, a]) => `${esc(nm)} ${fmt(a)}`).join(' · ');
