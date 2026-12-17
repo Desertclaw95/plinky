@@ -496,8 +496,9 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .dstrip{padding:0 0 9px 42px;border-bottom:1px solid var(--line);overflow:hidden}
 .dstrip:last-child{border-bottom:0}
 .dstrip .in{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 11px;border-radius:12px;background:var(--surface-2);font-size:12.5px;color:var(--ink-soft)}
-.dstrip .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dstrip .tx b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+.dstrip .tx{flex:1;min-width:0;display:flex;align-items:baseline;gap:4px;white-space:nowrap}   /* 名字太長時只截名字，金額一定看得到 */
+.dstrip .tx .who{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dstrip .tx b{flex:none;color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
 .otk.pri{border-color:var(--primary);color:var(--primary-ink)}
 .otk.pri:active{background:var(--primary-soft)}
 .owebox.ed{margin:0 0 12px;gap:0}
@@ -547,7 +548,12 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .row .cic{width:32px;height:32px;border-radius:10px;display:grid;place-content:center;flex:none;color:var(--on-cat)}
 .row .cic .ico{width:17px;height:17px}
 .row .n{flex:1;min-width:0;display:grid;line-height:1.35}
-.row .n b{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n b{font-weight:500;font-size:14px;display:flex;align-items:center;min-width:0;white-space:nowrap}
+/* 名字和標籤在同一行：位置不夠時先縮長標籤（出遊名、欠款），「固定／分攤」不縮，名字至少留幾個字 */
+.row .n b>.nm{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:inherit;color:inherit}
+.row .n b>.nm:not(:last-child){max-width:calc(100% - 4.2em)}   /* 有標籤時至少留一個標籤的位置 */
+.row .n b>.tag{flex:0 100 auto;min-width:3.2em;overflow:hidden;text-overflow:ellipsis}
+.row .n b>.tag.k{flex:none;min-width:0}
 .row .n span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .a{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
 .row .a.in{font-weight:600}
@@ -731,7 +737,8 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .triprow .n,.tripnow .n{flex:1;min-width:0;display:grid;gap:1px;line-height:1.35}
 .triprow .n b,.tripnow .n b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .triprow .n b small{font-weight:400;font-size:12px;color:var(--muted)}
-.triprow .n>span,.tripnow .n>span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.triprow .n>span,.tripnow .n>span{font-size:12px;color:var(--muted)}
+.triprow .n>span .sg,.tripnow .n>span .sg{white-space:nowrap}   /* 窄手機放不下時換到第二行，但「第 8 天」這種不會被拆開 */
 .tbar{display:block;height:4px;border-radius:2px;background:var(--track);margin-top:5px;overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--trip);border-radius:2px;opacity:.7}
 .triprow .a,.tripnow .a{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14.5px}
@@ -1980,10 +1987,10 @@ const head = t => `<div class="sheet-head"><h2>${t}</h2><button type="button" cl
 /* ===== 共用：一筆紀錄 ===== */
 function rowHTML(e, button, noTrip){
   const c = catOf(e.c), tr = !noTrip && e.trip && tripById(e.trip);
-  const tag = (e.fixedId ? '<span class="tag">固定</span>' : e.spread ? '<span class="tag">分攤</span>' : '') + (tr ? `<span class="tag trip">${esc(tr.n)}</span>` : '') + oweTag(e);
+  const tag = (e.fixedId ? '<span class="tag k">固定</span>' : e.spread ? '<span class="tag k">分攤</span>' : '') + (tr ? `<span class="tag trip">${esc(tr.n)}</span>` : '') + oweTag(e);
   const sub = [c.n, e.note, e.time].filter(Boolean).map(esc).join(' · ');
   const inner = `<span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span>
-    <span class="n"><b>${esc(e.n)}${tag}</b><span>${sub}</span></span>
+    <span class="n"><b><span class="nm">${esc(e.n)}</span>${tag}</b><span>${sub}</span></span>
     <span class="a ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : ''}NT$ ${fmt(e.a)}${e.paid && e.paid !== e.a ? `<small>付了 ${fmt(e.paid)}</small>` : ''}</span>`;
   const strip = button ? oweStrip(e) : '';
   return button ? `<button type="button" class="row${strip ? ' hasowe' : ''}" data-entry="${e.id}">${inner}</button>${strip}` : `<div class="row">${inner}</div>`;
@@ -2094,7 +2101,7 @@ function oweStrip(e){
   const btn = open.length === 1
     ? `<button type="button" class="otk pri" data-act="owe-quick" data-oe="${e.id}" data-op="${open[0].i}" aria-label="${them ? `還${esc(open[0].p.n)}` : `${esc(open[0].p.n)}還了`} NT$ ${fmt(tot)}">${them ? '還了' : '收到了'}</button>`
     : `<button type="button" class="otk pri" data-act="owe-entry" data-oe="${e.id}">收錢</button>`;
-  return `<div class="dstrip"><div class="in"><span class="tx">${tx} <b>NT$ ${fmt(tot)}</b></span>${btn}</div></div>`;
+  return `<div class="dstrip"><div class="in"><span class="tx"><span class="who">${tx}</span><b>NT$ ${fmt(tot)}</b></span>${btn}</div></div>`;
 }
 /* 一次結清好幾筆（或只還一部分時從最舊的開始抵）；回傳復原用的函式 */
 function owePayItems(xs, amt){
@@ -2767,10 +2774,10 @@ function tripListHTML(){
   if (many && q) done = done.filter(t => t.n.includes(q));
   done.sort((a, b) => byMax ? st.get(b.id).total - st.get(a.id).total : b.from.localeCompare(a.from));
   const row = t => { const x = st.get(t.id);
-    return `<button type="button" class="triprow" data-trip="${t.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(t.n)}${tripNth(t)}</b><span>${tripRange(t)} · ${x.days} 天 · ${x.n} 筆</span><i class="tbar"><i style="width:${Math.max(3, x.total / max * 100).toFixed(1)}%"></i></i></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; };
+    return `<button type="button" class="triprow" data-trip="${t.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(t.n)}${tripNth(t)}</b><span><span class="sg">${tripRange(t)}</span> · <span class="sg">${x.days} 天</span> · <span class="sg">${x.n} 筆</span></span><i class="tbar"><i style="width:${Math.max(3, x.total / max * 100).toFixed(1)}%"></i></i></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; };
   let html = '';
   if (now) { const x = st.get(now.id);
-    html += `<button type="button" class="tripnow" data-trip="${now.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(now.n)}<span class="tag trip">出遊中</span></b><span>${md(now.from)} 出發 · 第 ${x.days} 天 · ${x.n} 筆</span></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; }
+    html += `<button type="button" class="tripnow" data-trip="${now.id}"><span class="cic tripic">${ico('bag')}</span><span class="n"><b>${esc(now.n)}<span class="tag trip">出遊中</span></b><span><span class="sg">${md(now.from)} 出發</span> · <span class="sg">第 ${x.days} 天</span> · <span class="sg">${x.n} 筆</span></span></span><span class="a">NT$ ${fmt(x.total)}</span>${ico('chev')}</button>`; }
   if (many) html += `<div class="triptools"><label class="search">${ico('search')}<input id="tripq" type="search" placeholder="搜尋出遊，例如 日本" value="${esc(S.tripQ || '')}" aria-label="搜尋出遊"></label>
     <div class="seg" role="group" aria-label="排序"><button type="button" data-tripsort="new" aria-pressed="${!byMax}">最新</button><button type="button" data-tripsort="max" aria-pressed="${byMax}">花最多</button></div></div>`;
   if (!done.length) return html + (q ? `<div class="empty">找不到「${esc(q)}」</div>` : '<p class="center-note">結束的出遊會排在這裡</p>');
