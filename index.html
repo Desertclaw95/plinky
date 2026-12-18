@@ -341,6 +341,23 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .chip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);font-weight:600}
 .chip.item{background:none;border:1px solid var(--line);font-size:13px}
 .chip.item[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent}
+.chip.meal{background:none;border:1px solid var(--line);font-size:13px}
+.chip.meal[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent;font-weight:600}
+.chips.quick{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.chips.quick.editing{flex-wrap:wrap;overflow:visible;row-gap:8px}
+.chips.quick .qdone{flex:none;align-self:center;min-height:40px;padding:0 10px;border:0;background:none;color:var(--primary-ink);font-size:13px;font-weight:600}
+.chip.qedit{gap:6px;padding:0 5px 0 12px;border:1px solid var(--line);background:none;font-size:13px;touch-action:none;cursor:grab}
+.chip.qedit.dragging{opacity:.55;transform:scale(1.06);border-color:var(--primary)}
+.chips.quick.editing .chip.qedit{animation:qwob .42s ease-in-out infinite}
+.chips.quick.editing .chip.qedit.dragging{animation:none}
+@keyframes qwob{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.chip.qedit .qh{width:7px;height:12px;background:radial-gradient(circle,var(--muted) 1.1px,transparent 1.5px) 0 0/3.5px 4px}
+.chip.qedit .qx{width:22px;height:22px;flex:none;border:0;border-radius:50%;background:var(--surface-2);display:grid;place-content:center;padding:0;color:var(--muted)}
+.chip.qedit .qx .ico{width:12px;height:12px}
+@media (prefers-reduced-motion: reduce){ .chips.quick.editing .chip.qedit{animation:none} }
+.chips.quick .chip{min-height:40px}   /* 快速餐別與常用項目：手指好點（至少 40 像素高） */
+.chips.quick .qlabel{flex:none;align-self:center;font-size:12px;color:var(--muted);padding-right:2px}
+.chips.quick .sep{flex:none;align-self:stretch;width:1px;margin:8px 2px;background:var(--line)}
 .chip.additem{background:none;border:1px dashed var(--muted);color:var(--text);padding:0 12px 0 9px}
 .chip.additem .ico{width:15px;height:15px}
 .chip.newitem{background:var(--surface);border:1.5px solid var(--primary);padding:0 3px 0 12px}
@@ -2399,17 +2416,87 @@ function todayHTML(){
 }
 
 /* ===== 記一筆 ===== */
+/* 餐飲、零食、飲料記帳時，上面一排快速按鈕：按一下把餐別寫進備註，之後再打字補內容（例如「午餐 雞腿便當」） */
+/* 每個類別記帳時上面那排快速按鈕：label 是前面的小字，words 是按鈕（按一下寫進備註，同名的常用項目會自動對應） */
+const QUICK = {
+  food:{label:'吃了什麼', words:['早餐','午餐','晚餐','點心','飲料']},
+  drink:{label:'吃了什麼', words:['早餐','午餐','晚餐','點心','飲料']},
+  snack:{label:'吃了什麼', words:['早餐','午餐','晚餐','點心','飲料']},
+  transit:{label:'搭什麼', words:['捷運','公車','高鐵','計程車','停車']},
+  shop:{label:'買什麼', words:['衣服','鞋子','網購','電器','日用品']},
+  fun:{label:'玩什麼', words:['電影','唱歌','遊戲','展覽','聚會']},
+  life:{label:'買什麼', words:['日用品','洗衣','理髮','電信']},
+  home:{label:'付什麼', words:['房租','水費','電費','瓦斯','網路']},
+  sport:{label:'做什麼', words:['健身房','運動課','球場','器材','運動服']},
+  med:{label:'看什麼', words:['看診','藥局','掛號','檢查','保健品']}
+};
+const QUICK_WORDS = [...new Set(Object.values(QUICK).flatMap(q => q.words))].sort((a, b) => b.length - a.length);   // 長的先比對，「健身房」不會被當成「健身」
+/* 快速按鈕：預設是 QUICK 的字；長按編輯後的排序、刪除、新增，存在 D.quick[類別]（跟著同步） */
+const quickWords = cat => (D.quick && Array.isArray(D.quick[cat])) ? D.quick[cat] : ((QUICK[cat] || {}).words || []);
+const quickLabel = cat => (QUICK[cat] || {}).label || '快速';
+const quickSet = (cat, list) => { D.quick = D.quick || {}; D.quick[cat] = list; };
+const allQuickWords = () => [...new Set([...QUICK_WORDS, ...Object.values(D.quick || {}).flat()])].sort((a, b) => b.length - a.length);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function quickRowHTML(E, items){
+  const cat = E.cat, words = quickWords(cat);
+  if (E.qedit) return `<div class="chips quick editing" role="group" aria-label="編輯快速按鈕">
+    <button type="button" class="qdone" data-qdone>完成</button>
+    ${words.map(w => `<span class="chip meal qedit${E.qdrag === w ? ' dragging' : ''}" data-qword="${esc(w)}"><span class="qh" aria-hidden="true"></span>${esc(w)}<button type="button" class="qx" data-qdel="${esc(w)}" aria-label="刪除${esc(w)}">${ico('x')}</button></span>`).join('')}
+    ${E.qadding ? `<span class="chip newitem"><input id="newq" type="text" maxlength="6" autocomplete="off" placeholder="幾個字" aria-label="新的快速字"><button type="button" data-act="q-add-ok" aria-label="加入">${ico('check')}</button></span>` : `<button type="button" class="chip additem" data-qadd>${ico('plus')}新增</button>`}
+  </div>`;
+  const head = words.length
+    ? `<span class="qlabel">${esc(quickLabel(cat))}</span>${words.map(w => `<button type="button" class="chip meal" data-meal="${esc(w)}" aria-pressed="${E.note.trim().startsWith(w)}">${esc(w)}</button>`).join('')}<span class="sep" aria-hidden="true"></span>`
+    : `<button type="button" class="chip additem" data-qadd>${ico('plus')}加快速字</button><span class="sep" aria-hidden="true"></span>`;
+  return `<div class="chips quick" role="group" aria-label="快速選擇與常用項目">${head}${E.adding
+    ? `<span class="chip newitem"><input id="newitem" type="text" maxlength="8" autocomplete="off" placeholder="項目名稱" aria-label="新的常用項目名稱"><button type="button" data-act="item-add-ok" aria-label="加入">${ico('check')}</button></span>`
+    : `<button type="button" class="chip additem" data-act="item-add">${ico('plus')}新增</button>`}${items.map(i => `<button type="button" class="chip item" data-item="${esc(i.n)}" aria-pressed="${E.item === i.n}">${esc(i.n)}</button>`).join('')}</div>`;
+}
+function addQuickWord(){
+  const E = S.entry, el = document.getElementById('newq'); if (!E || !el) return;
+  const w = el.value.trim().replace(/\s+/g, '').slice(0, 6);
+  E.qadding = false;
+  if (w) { const L = quickWords(E.cat).slice(); if (!L.includes(w)) L.push(w); quickSet(E.cat, L); save(); }
+  renderEntry();
+}
+/* 長按進入編輯（按住約半秒）；編輯時按住拖就排序。手指一動、還沒到半秒，就當成平常的滑動。 */
+let qPress = null, qSup = false;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('.chips.quick .chip.meal, .chips.quick .chip.qedit');
+  if (!b || !S.entry || S.entry.type !== 'out') return;
+  qSup = false;
+  qPress = {word: b.dataset.qword || b.dataset.meal, x: e.clientX, y: e.clientY, moved: false, edit: !!S.entry.qedit, t: null};
+  if (!qPress.edit) qPress.t = setTimeout(() => { if (!qPress) return; qPress.edit = true; qSup = true; S.entry.qedit = true; renderEntry(); }, 450);
+}, true);
+document.addEventListener('pointermove', e => {
+  if (!qPress) return;
+  const far = Math.hypot(e.clientX - qPress.x, e.clientY - qPress.y);
+  if (!qPress.edit) { if (far > 8) { clearTimeout(qPress.t); qPress = null; } return; }
+  if (!qPress.moved) { if (far < 6) return; qPress.moved = true; qSup = true; S.entry.qdrag = qPress.word; renderEntry(); }
+  const cat = S.entry.cat, list = quickWords(cat).slice(), from = list.indexOf(qPress.word);
+  let best = -1, bd = Infinity;
+  sheet.querySelectorAll('.chips.quick .chip.qedit').forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = i; } });
+  if (from >= 0 && best >= 0 && best !== from) { list.splice(from, 1); list.splice(best, 0, qPress.word); quickSet(cat, list); renderEntry(); }
+}, true);
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => {
+  if (!qPress) return;
+  clearTimeout(qPress.t);
+  const moved = qPress.moved; qPress = null;
+  if (moved && S.entry) { S.entry.qdrag = null; save(); renderEntry(); }
+  setTimeout(() => { qSup = false; }, 350);
+}, true));
+document.addEventListener('click', e => { if (qSup) { qSup = false; e.stopPropagation(); e.preventDefault(); } }, true);   // 長按或拖完之後的那一下點擊不算
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newq') { e.preventDefault(); addQuickWord(); } });
+
 function entrySheetHTML(){
   const E = S.entry, c = catOf(E.cat);
-  const items = E.type === 'out' ? sortedItems().filter(i => i.c === E.cat) : [];
+  const QW = quickWords(E.cat);
+  const items = E.type === 'out' ? sortedItems().filter(i => i.c === E.cat && !QW.includes(i.n)) : [];   // 快速按鈕已經有的字，同名的常用項目不再重複列
   const ok = +E.amount > 0, can = entryOk(E);
   return `<div class="entry-sheet">
     <div class="sheet-head"><span class="cathead">${dotHTML(c)}${E.type === 'in' ? '收入・' : ''}${esc(c.n)}</span>${entryDateHTML(E)}<button type="button" class="iconbtn" data-act="close-sheet" aria-label="關閉">${ico('x')}</button></div>
     ${E.type === 'in' ? `<div class="chips" role="group" aria-label="收入分類">${INCATS.map(x => `<button type="button" class="chip" data-incat="${x.id}" aria-pressed="${E.cat === x.id}">${x.n}</button>`).join('')}</div>` : ''}
     <div class="amt"><input class="note" id="note" type="text" autocomplete="off" placeholder="備註，例如 ${E.type === 'in' ? '獎金 3000' : '午餐 120'}" value="${esc(E.note)}" aria-label="備註"><span class="val ${ok ? '' : 'zero'}" aria-live="polite">NT$ ${ok ? fmt(+E.amount) : '0'}</span></div>
-    ${E.type === 'out' ? `<div class="chips" role="group" aria-label="常用項目">${E.adding
-      ? `<span class="chip newitem"><input id="newitem" type="text" maxlength="8" autocomplete="off" placeholder="項目名稱" aria-label="新的常用項目名稱"><button type="button" data-act="item-add-ok" aria-label="加入">${ico('check')}</button></span>`
-      : `<button type="button" class="chip additem" data-act="item-add">${ico('plus')}新增</button>`}${items.map(i => `<button type="button" class="chip item" data-item="${esc(i.n)}" aria-pressed="${E.item === i.n}">${esc(i.n)}</button>`).join('')}</div>` : ''}
+    ${E.type === 'out' ? quickRowHTML(E, items) : ''}
     ${E.type === 'out' ? oweHTML(E) : ''}
     ${E.type === 'out' ? tripOptHTML(E) : ''}
     ${E.type === 'out' ? spreadRowHTML(E.spread, entryMine(E), 'spread', E.date !== todayStr()) : ''}
@@ -3770,7 +3857,7 @@ const FB_CONFIG = {
 };
 const FB_SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SYNC_KEY = 'coinlet.sync';
-const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips','wish','chAuto','starter'];
+const META_KEYS = ['setupDone','startDate','budget','fixed','items','fixedDone','cats','home','sugNo','pot','carry','budgetLog','settled','startMonth','goals','savePlan','savePlanLog','saveAsked','salary','rv','rvHour','reports','challenges','pigGot','pigWear','trips','wish','chAuto','starter','quick'];
 let SY = {uid:null, base:{}, meta:null, metaAt:0};
 const SC = {auth:null, db:null, user:null, authKnown:false, loading:null, signing:false, ready:false, gotE:false, gotM:false, busy:0, err:false, fly:new Set(), unsub:[], timer:null, retry:null, fresh:false, pulled:0};
 
@@ -6042,6 +6129,17 @@ app.addEventListener('click', ev => {
   if (d.trpickall) { const v = tripPickVisible($('tr-from').value), ids = (S.trPickMore ? v.inR.concat(v.after) : v.inR).map(e => e.id); ids.forEach(id => d.trpickall === '1' ? S.trPick.add(id) : S.trPick.delete(id)); return tripPickRefresh(`[data-trpickall]`); }
   if (d.trpickmore) { S.trPickMore = d.trpickmore === '1'; return tripPickRefresh('[data-trpickmore]'); }
   if (d.incat) { S.entry.cat = d.incat; renderEntry(); if (S.entry.type === 'out') dimRing(S.entry.cat); return; }
+  if ('qdone' in d) { S.entry.qedit = false; S.entry.qadding = false; return renderEntry(); }   // 快速按鈕編輯：完成
+  if ('qadd' in d) { S.entry.qedit = true; S.entry.qadding = true; renderEntry(); const q = document.getElementById('newq'); if (q) q.focus(); return; }   // 新增一個快速字
+  if (d.qdel !== undefined) { const E = S.entry; quickSet(E.cat, quickWords(E.cat).filter(w => w !== d.qdel)); save(); return renderEntry(); }   // 刪掉一個快速字
+  if (d.meal) {   // 快速餐別：換掉備註最前面的餐別字，後面打的內容留著
+    const E = S.entry, rest = E.note.trim().replace(new RegExp('^(' + allQuickWords().map(reEsc).join('|') + ')\\s*'), '');
+    E.note = d.meal + ' ' + rest;
+    const mi = D.items.find(i => i.n === d.meal && i.c === E.cat);   // 有同名的常用項目就對應過去（名字用項目名、備註留內容），沒有就放掉，名字才跟著變
+    E.item = mi ? mi.n : null;
+    if (mi && mi.spread !== undefined) { E.spread = mi.spread; E.spreadManual = true; }
+    return renderEntry(true);
+  }
   if (d.item) {
     const E = S.entry; E.item = E.item === d.item ? null : d.item;
     const it = E.item && D.items.find(x => x.n === E.item);
@@ -6215,6 +6313,7 @@ app.addEventListener('click', ev => {
     }
     case 'item-add': S.entry.adding = true; return renderEntry();
     case 'item-add-ok': return addItemInline();
+    case 'q-add-ok': return addQuickWord();
     case 'add-income': return openEntry('in', 'salary');
     case 'list-toggle': S.listOpen = !S.listOpen; return render();
     case 'settings': return settings();
@@ -6441,7 +6540,7 @@ function onInput(e){
   if (e.target.id === 'note' && S.entry) {
     const E = S.entry; E.note = e.target.value;
     const m = E.note.match(/^(.*?)\s*(\d{1,7})$/);
-    if (m && m[1].trim()) { E.amount = m[2].replace(/^0+/, ''); const w = m[1].trim(); const it = D.items.find(i => w.includes(i.n) && i.c === E.cat); if (it) E.item = it.n; autoSpread(); }
+    if (m && m[1].trim()) { E.amount = m[2].replace(/^0+/, ''); const w = m[1].trim(); const it = D.items.find(i => w.includes(i.n) && i.c === E.cat); if (it) E.item = it.n; }
     E.adding = false; renderEntry(true);
   }
   if (e.target.id === 'ob-budget' && $('ob-spend')) $('ob-spend').textContent = fmt(Math.max((Math.round(+e.target.value) || 0) - monthlyFixedOut(), 0));
