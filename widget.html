@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>咚咚豬 · 今天還能花</title>
+<meta name="theme-color" content="#2F5FD0">
+<link rel="manifest" href="widget.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#DCE6FA;--card:#fff;--ink:#1d2a44;--sub:#5b6b86;--line:rgba(127,140,170,.25);--ok:#1f9d55;--tight:#b86e00;--over:#d64545;--brand:#2F5FD0}
+@media (prefers-color-scheme:dark){:root{--bg:#141b2b;--card:#1c2639;--ink:#eef3ff;--sub:#9fb0cc;--brand:#7fa6ff;--ok:#4cc27d;--tight:#f0b04a;--over:#ff7b7b}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:12px}
+.card{width:100%;max-width:340px;background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 6px 20px rgba(20,40,90,.12)}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);gap:8px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.big{font-size:44px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.big small{font-size:16px;font-weight:700;margin-right:4px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:6px}
+.row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px;width:100%;background:var(--brand);color:#fff;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line);width:auto;margin:0;padding:6px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{font-size:15px;line-height:1.6;color:var(--sub);margin:12px 0 0}
+a.link{display:block;text-align:center;margin-top:10px;color:var(--brand);font-size:13px;font-weight:700;text-decoration:none}
+.amt{width:100%;font:inherit;font-size:34px;font-weight:800;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);padding:6px 0;outline:none;font-variant-numeric:tabular-nums}
+.amt:focus{border-bottom-color:var(--brand)}
+.lbl2{font-size:13px;color:var(--sub);margin:14px 0 6px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cat{font:inherit;font-size:13px;font-weight:700;padding:9px 0;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.cat[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+input.note{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main class="card" id="app">
+  <!-- 登入前 -->
+  <section id="view-login" class="hidden">
+    <div class="top"><span>咚咚豬</span></div>
+    <p class="msg">用你平常登入咚咚豬的 Google 帳號登入，就能看到今天還能花多少，跟主 App 的資料是同一份。</p>
+    <button class="btn" id="signin">用 Google 登入</button>
+    <p class="msg hidden" id="loginErr"></p>
+  </section>
+
+  <!-- 讀取中 -->
+  <section id="view-loading">
+    <div class="top"><span>咚咚豬</span></div>
+    <p class="msg">讀取中…</p>
+  </section>
+
+  <!-- 畫面一：看今天還能花多少 -->
+  <section id="view-main" class="hidden">
+    <div class="top"><span>今天還能花</span><span class="pill" id="st"></span></div>
+    <div class="big" id="left">—</div>
+    <div class="row"><span>今天額度 <b id="daily">—</b></span><span>今天已花 <b id="today">—</b></span></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <div class="row"><span>這個月還可以花</span><b id="monthLeft">—</b></div>
+    <p class="msg hidden" id="nobudget">還沒設定月預算，先打開咚咚豬設定預算。</p>
+    <button class="btn" id="openAdd">＋記一筆</button>
+    <a class="link" href="./">開啟咚咚豬</a>
+  </section>
+
+  <!-- 畫面二：快速記一筆 -->
+  <section id="view-add" class="hidden">
+    <div class="top"><span>記一筆</span><button class="btn ghost" id="back">返回</button></div>
+    <input class="amt" id="amt" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="金額（新台幣）">
+    <div class="lbl2">分類</div>
+    <div class="cats" id="cats"></div>
+    <div class="lbl2">備註（選填）</div>
+    <input class="note" id="note" type="text" maxlength="40" placeholder="例如：午餐便當" aria-label="備註">
+    <button class="btn" id="save" disabled>儲存</button>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
+<script>
+/* 咚咚豬小工具：登入 Google 後直接讀寫雲端（跟主 App 同一個帳號、同一份資料）。
+   雲端格式：users/{uid}/meta/main 放預算等設定，users/{uid}/entries/{id} 放每一筆帳。
+   「今天還能花」的算法照 index.html 的 calc() 寫一份，主 App 改了要一起改。 */
+const FB_CONFIG = {
+  apiKey: 'AIzaSyADF7aBz0w-XsuxwmaHuQACkqJM_v9dMSQ',
+  authDomain: 'plinky-app.firebaseapp.com',
+  projectId: 'coinlet-608c6',
+  storageBucket: 'coinlet-608c6.firebasestorage.app',
+  messagingSenderId: '873622364965',
+  appId: '1:873622364965:web:1d7079864fdf4257c7f0cc'
+};
+const CAT_LIST = [
+  {id:'food', n:'餐飲'}, {id:'transit', n:'交通'}, {id:'shop', n:'購物'}, {id:'fun', n:'娛樂'},
+  {id:'life', n:'生活'}, {id:'sport', n:'運動'}, {id:'med', n:'醫療'}, {id:'other', n:'其他'}
+];
+const pad = n => String(n).padStart(2, '0');
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
+const monthKey = (y, m) => `${y}-${pad(m + 1)}`;
+const sum = list => list.reduce((t, e) => t + e.a, 0);
+const $ = id => document.getElementById(id);
+
+let auth = null, db = null, user = null, unsubs = [], meta = null, entries = [], listenedMonth = null;
+
+function show(name){
+  ['login', 'loading', 'main', 'add'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== name));
+}
+
+/* 同 index.html 的 calc()，但資料來自雲端 */
+function calc(D, list){
+  if (!D || D.budget == null) return null;
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth(), days = daysIn(y, m), t = ymd(n);
+  const start = D.startDate ? parseYmd(D.startDate) : n;
+  const firstDay = (start.getFullYear() === y && start.getMonth() === m) ? start.getDate() : 1;
+  const fixedOut = (D.fixed || []).filter(f => f.type === 'out' && (f.freq !== 'year' || f.month - 1 === m)).reduce((s, f) => s + f.a, 0);
+  const carryNow = D.carry && D.carry.m === monthKey(y, m) ? D.carry.a : 0;
+  const plan = Math.round((D.budget - fixedOut) * (days - firstDay + 1) / days) - carryNow;
+  const outs = list.filter(e => e.type === 'out' && !e.fixedId && e.date.startsWith(monthKey(y, m)));
+  const spreadToday = sum(outs.filter(e => e.date === t && e.spread));
+  const before = sum(outs.filter(e => e.date < t)) + spreadToday;
+  const today = sum(outs.filter(e => e.date === t && !e.spread));
+  const daysLeft = days - n.getDate() + 1;
+  const daily = Math.floor((plan - before) / daysLeft);
+  const left = daily - today, monthLeft = plan - before - today;
+  const st = left < 0 ? 'over' : (left < daily * 0.3 ? 'tight' : 'ok');
+  return {daily, today, left, monthLeft, st};
+}
+
+function render(){
+  if (!user) return;
+  if (meta === null) { show('loading'); return; }
+  const k = calc(meta, entries);
+  if (!k) {
+    show('main');
+    $('left').textContent = '—'; $('daily').textContent = '—'; $('today').textContent = '—'; $('monthLeft').textContent = '—';
+    $('st').textContent = ''; $('bar').parentElement.classList.add('hidden');
+    $('nobudget').classList.remove('hidden');
+    return;
+  }
+  show('main');
+  $('nobudget').classList.add('hidden');
+  $('bar').parentElement.classList.remove('hidden');
+  const label = {ok:'充裕', tight:'偏緊', over:'超支'}[k.st];
+  const color = {ok:'var(--ok)', tight:'var(--tight)', over:'var(--over)'}[k.st];
+  $('st').textContent = label; $('st').style.background = color;
+  $('left').innerHTML = k.left < 0 ? `<small>超支</small>${fmt(-k.left)}` : `<small>NT$</small>${fmt(k.left)}`;
+  $('left').style.color = color;
+  $('daily').textContent = `NT$ ${fmt(k.daily)}`;
+  $('today').textContent = `NT$ ${fmt(k.today)}`;
+  $('monthLeft').textContent = `NT$ ${fmt(k.monthLeft)}`;
+  const pct = k.daily > 0 ? Math.min(100, k.today / k.daily * 100) : 100;
+  $('bar').style.width = pct + '%';
+  $('bar').style.background = color;
+}
+
+/* ---- 雲端監聽：設定 + 這個月的帳 ---- */
+function listen(uid){
+  stopListen();
+  const ref = db.collection('users').doc(uid);
+  const now = new Date(), ym = monthKey(now.getFullYear(), now.getMonth());
+  listenedMonth = ym;
+  unsubs.push(ref.collection('meta').doc('main').onSnapshot(d => {
+    meta = d.exists ? d.data() : {};
+    render();
+  }, err => { console.warn('咚咚豬 小工具 設定', err); toast('讀不到雲端資料，請確認網路'); }));
+  unsubs.push(ref.collection('entries')
+    .where('date', '>=', ym + '-01').where('date', '<=', ym + '-31')
+    .onSnapshot(snap => {
+      const list = [];
+      snap.forEach(d => { const x = d.data(); if (!x.del) list.push({...x, id: d.id}); });
+      entries = list; render();
+    }, err => { console.warn('咚咚豬 小工具 帳', err); toast('讀不到雲端的帳，請確認網路'); }));
+}
+function stopListen(){ unsubs.forEach(f => f()); unsubs = []; meta = null; entries = []; }
+
+/* ---- 登入 ---- */
+function initFirebase(){
+  if (!window.firebase) { show('login'); $('loginErr').textContent = '讀不到 Firebase，請確認網路後重新打開。'; $('loginErr').classList.remove('hidden'); return; }
+  if (!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+  auth = firebase.auth(); db = firebase.firestore();
+  auth.onAuthStateChanged(u => {
+    user = u;
+    stopListen();
+    if (!u) { show('login'); return; }
+    show('loading');
+    listen(u.uid);
+  });
+}
+$('signin').addEventListener('click', () => {
+  if (!auth) return;
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({prompt: 'select_account'});
+  $('loginErr').classList.add('hidden');
+  auth.signInWithPopup(p).catch(err => {
+    if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') return auth.signInWithRedirect(p);
+    if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') return;
+    console.warn('咚咚豬 小工具 登入', err);
+    $('loginErr').textContent = 'Google 登入沒有成功，請再試一次。'; $('loginErr').classList.remove('hidden');
+  });
+});
+
+/* ---- 記一筆 ---- */
+let pickedCat = 'food';
+function buildCats(){
+  $('cats').innerHTML = CAT_LIST.map(c => `<button type="button" class="cat" data-c="${c.id}" aria-pressed="${c.id === pickedCat}">${c.n}</button>`).join('');
+}
+$('cats').addEventListener('click', e => {
+  const b = e.target.closest('.cat'); if (!b) return;
+  pickedCat = b.dataset.c; buildCats();
+});
+function amountVal(){ return Number(String($('amt').value).replace(/[^\d]/g, '')); }
+$('amt').addEventListener('input', () => {
+  const v = amountVal();
+  $('amt').value = v ? fmt(v) : '';
+  $('save').disabled = !(v > 0);
+});
+$('openAdd').addEventListener('click', () => {
+  if (!calc(meta, entries)) { toast('先到咚咚豬設定預算'); return; }
+  $('amt').value = ''; $('note').value = ''; $('save').disabled = true;
+  pickedCat = 'food'; buildCats(); show('add'); $('amt').focus();
+});
+$('back').addEventListener('click', () => { render(); });
+
+$('save').addEventListener('click', () => {
+  const amount = amountVal();
+  if (!(amount > 0) || !user || !db) return;
+  const cat = CAT_LIST.find(c => c.id === pickedCat) || CAT_LIST[0];
+  const note = $('note').value.trim();
+  const now = new Date();
+  const e = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    date: ymd(now), time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+    type: 'out', c: cat.id, n: note || cat.n, note: note, a: amount, createdAt: now.getTime()
+  };
+  // 寫進雲端，格式跟主 App 一樣；離線時 Firestore 會先排隊，連上網再傳
+  db.collection('users').doc(user.uid).collection('entries').doc(e.id).set({...e, u: Date.now()})
+    .catch(err => { console.warn('咚咚豬 小工具 寫入', err); toast('沒有存成功，請確認網路再試一次'); });
+  toast(`已記下 NT$ ${fmt(amount)}`);
+  render();
+});
+
+let tt = null;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+/* 每分鐘更新；跨到新的一個月時重新監聽這個月的帳 */
+setInterval(() => {
+  if (!user) return;
+  const now = new Date();
+  if (listenedMonth !== monthKey(now.getFullYear(), now.getMonth())) { listen(user.uid); return; }
+  if (!$('view-add').classList.contains('hidden')) return;
+  render();
+}, 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+buildCats();
+show('loading');
+initFirebase();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

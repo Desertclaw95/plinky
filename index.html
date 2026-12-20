@@ -3410,6 +3410,7 @@ function settings(){
     <div class="h3">資料與說明</div>
     <p class="note-p kbdnote">按 <kbd>N</kbd> 記一筆，按 <kbd>/</kbd> 到明細搜尋，按 <kbd>Esc</kbd> 關掉視窗。</p>
     <div class="cardp">
+      <button type="button" class="setrow" data-act="widget"><div>桌面小工具<br><span>小卡片看今天還能花多少，也能快速記一筆</span></div>${chev()}</button>
       <button type="button" class="setrow" data-act="help"><div>這個 App 怎麼算</div>${chev()}</button>
       <button type="button" class="setrow" data-act="export"><div>匯出 CSV</div>${chev()}</button>
       ${SY.uid ? '' : '<button type="button" class="setrow" data-act="wipe"><div style="color:var(--bad)">清除所有資料</div></button>'}
@@ -6488,6 +6489,7 @@ app.addEventListener('click', ev => {
         return DeviceMotionEvent.requestPermission().then(r => r === 'granted' ? yes() : toast('沒有拿到動作感應的權限，所以先不開')).catch(() => toast('沒有拿到動作感應的權限，所以先不開'));
       return yes();
     }
+    case 'widget': window.open('widget.html', '_blank', 'noopener'); return;
     case 'splashsnd': localStorage.setItem('plinky.splashSound', localStorage.getItem('plinky.splashSound') === '1' ? '0' : '1'); return refreshSettings();
     case 'theme': D.theme = {system:'light', light:'dark', dark:'system'}[D.theme]; save(); applyTheme(); return refreshSettings();
     case 'help': return helpPage();
