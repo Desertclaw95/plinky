@@ -356,7 +356,8 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .chip.qedit .qx{width:22px;height:22px;flex:none;border:0;border-radius:50%;background:var(--surface-2);display:grid;place-content:center;padding:0;color:var(--muted)}
 .chip.qedit .qx .ico{width:12px;height:12px}
 @media (prefers-reduced-motion: reduce){ .chips.quick.editing .chip.qedit{animation:none} }
-.chips.quick .chip{min-height:40px}   /* 快速餐別與常用項目：手指好點（至少 40 像素高） */
+.chips.quick .chip{min-height:40px}
+.chips.quick .chip.meal{touch-action:pan-y}   /* 手機：左右拖快速字要交給排序程式，不讓瀏覽器把整排當成左右滑動 */   /* 快速餐別與常用項目：手指好點（至少 40 像素高） */
 .chips.quick .qlabel{flex:none;align-self:center;font-size:12px;color:var(--muted);padding-right:2px}
 .chips.quick .sep{flex:none;align-self:stretch;width:1px;margin:8px 2px;background:var(--line)}
 .chip.additem{background:none;border:1px dashed var(--muted);color:var(--text);padding:0 12px 0 9px}
