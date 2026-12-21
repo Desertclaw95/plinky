@@ -345,6 +345,7 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .chip.meal[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent;font-weight:600}
 .chips.quick{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chips.quick.editing{flex-wrap:wrap;overflow:visible;row-gap:8px}
+.chips.quick .qhint{flex-basis:100%;font-size:12px;color:var(--muted);margin:0 2px 2px}
 .chips.quick .qdone{flex:none;align-self:center;min-height:40px;padding:0 10px;border:0;background:none;color:var(--primary-ink);font-size:13px;font-weight:600}
 .chip.qedit{gap:6px;padding:0 5px 0 12px;border:1px solid var(--line);background:none;font-size:13px;touch-action:none;cursor:grab}
 .chip.qedit.dragging{opacity:.55;transform:scale(1.06);border-color:var(--primary)}
@@ -2440,7 +2441,7 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function quickRowHTML(E, items){
   const cat = E.cat, words = quickWords(cat);
   if (E.qedit) return `<div class="chips quick editing" role="group" aria-label="編輯快速按鈕">
-    <button type="button" class="qdone" data-qdone>完成</button>
+    <span class="qhint">拖曳可以換順序</span><button type="button" class="qdone" data-qdone>完成</button>
     ${words.map(w => `<span class="chip meal qedit${E.qdrag === w ? ' dragging' : ''}" data-qword="${esc(w)}"><span class="qh" aria-hidden="true"></span>${esc(w)}<button type="button" class="qx" data-qdel="${esc(w)}" aria-label="刪除${esc(w)}">${ico('x')}</button></span>`).join('')}
     ${E.qadding ? `<span class="chip newitem"><input id="newq" type="text" maxlength="6" autocomplete="off" placeholder="幾個字" aria-label="新的快速字"><button type="button" data-act="q-add-ok" aria-label="加入">${ico('check')}</button></span>` : `<button type="button" class="chip additem" data-qadd>${ico('plus')}新增</button>`}
   </div>`;
@@ -2464,13 +2465,15 @@ document.addEventListener('pointerdown', e => {
   const b = e.target.closest && e.target.closest('.chips.quick .chip.meal, .chips.quick .chip.qedit');
   if (!b || !S.entry || S.entry.type !== 'out') return;
   qSup = false;
-  qPress = {word: b.dataset.qword || b.dataset.meal, x: e.clientX, y: e.clientY, moved: false, edit: !!S.entry.qedit, t: null};
+  qPress = {word: b.dataset.qword || b.dataset.meal, x: e.clientX, y: e.clientY, moved: false, edit: !!S.entry.qedit, mouse: e.pointerType === 'mouse', t: null};
   if (!qPress.edit) qPress.t = setTimeout(() => { if (!qPress) return; qPress.edit = true; qSup = true; S.entry.qedit = true; renderEntry(); }, 450);
 }, true);
 document.addEventListener('pointermove', e => {
   if (!qPress) return;
   const far = Math.hypot(e.clientX - qPress.x, e.clientY - qPress.y);
-  if (!qPress.edit) { if (far > 8) { clearTimeout(qPress.t); qPress = null; } return; }
+  if (!qPress.edit) {   // 電腦滑鼠：按住一拖就直接進入編輯（不用等半秒）；手機還是要長按
+    if (qPress.mouse && far > 6) { clearTimeout(qPress.t); qPress.edit = true; qSup = true; S.entry.qedit = true; renderEntry(); }
+    else { if (far > 8) { clearTimeout(qPress.t); qPress = null; } return; } }
   if (!qPress.moved) { if (far < 6) return; qPress.moved = true; qSup = true; S.entry.qdrag = qPress.word; renderEntry(); }
   const cat = S.entry.cat, list = quickWords(cat).slice(), from = list.indexOf(qPress.word);
   let best = -1, bd = Infinity;
