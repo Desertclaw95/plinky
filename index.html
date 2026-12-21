@@ -200,7 +200,7 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .rcat:active{background:var(--surface-2)}
 .rcat .dot{width:42px;height:42px;border-radius:50%;display:grid;place-content:center;color:var(--on-cat);transition:transform .2s var(--ease)}
 .rcat:active .dot{transform:scale(.92)}
-.rcat .amtsm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rcat .amtsm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .todaybox{margin:0 18px 18px;display:grid;border-top:1px solid var(--line)}
 .today-toggle{display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:2px 0;font-size:13px;color:var(--muted);min-height:44px}
 
@@ -1634,7 +1634,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1;font-style
   .pchip:hover,.ichip:hover,.otk:hover,.tripopt:hover{border-color:color-mix(in srgb,var(--primary) 40%,var(--line))}
   .ovmore:hover{background:color-mix(in srgb,var(--primary-soft) 80%,var(--primary))}
   .minipig:hover{transform:scale(1.05)}
-  .ringwrap .center:hover:not(:active) .ring{transform:scale(1.02)}
+  .ringwrap .center:hover:not(:active) .ring{transform:rotate(-90deg) scale(1.02)}
   .tile:hover{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
   .tile:hover .dot{transform:scale(1.05)}
   .tripmini:hover,.tripback:hover{text-decoration-thickness:2px;opacity:.85}
