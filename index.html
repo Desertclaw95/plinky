@@ -5142,6 +5142,11 @@ function chResText(c){
    使用者不想自己設定，所以這週第一次打開時 App 挑好最多 3 個候選，首頁卡片位置問一個：「好／換一個／這週不要」。
    只從想花才花的分類、要留意的項目、晚上回顧覺得不值得／衝動的錢裡找；必要的不碰。目標只少一點點（次數少 1、金額少一成五）。
    同一件事上次做到了就再緊一點，沒做到就鬆一點。一週只出一個；記帳不到 7 天不出，不到 14 天只出很明顯的。資料 D.chAuto（跟著設定同步）。 */
+// 基本需要的錢不拿來出挑戰：吃飯（三餐）、運動、醫療、居住、交通、汽機車；三餐與固定帳單用名字擋（2026-12-21）
+const CH_NEED_CAT = {food:1, sport:1, med:1, home:1, transit:1, car:1};
+const CH_NEED_NAME = /早餐|午餐|晚餐|三餐|早午餐|便當|吃飯|房租|水費|電費|瓦斯|停車|保費|保險|健保|掛號|看診/;
+function chNeed(n, cid){ return !!CH_NEED_CAT[cid] || CH_NEED_NAME.test(n || ''); }
+function itemWatch(n){ const it = D.items.find(x => x.n === n); return !!(it && it.watch); }
 function chCands(wk, strict){   // strict：記帳還不到 14 天，只出很明顯的（次數類、平常一週 3 次以上）
   const from = addDays(wk, -28), to = addDays(wk, -1), st = D.startDate && D.startDate > from ? D.startDate : from;
   const weeks = Math.max(1, (dayDiff(st, to) + 1) / 7), es = rvOuts().filter(e => e.date >= from && e.date <= to);
@@ -5157,10 +5162,11 @@ function chCands(wk, strict){   // strict：記帳還不到 14 天，只出很�
   es.filter(e => e.n !== catOf(e.c).n).forEach(e => { const o = items[e.n] || (items[e.n] = {n:e.n, c:e.c, cnt:0, s:0}); o.cnt++; o.s += e.a; });
   Object.values(items).forEach(o => { const per = o.cnt / weeks, it = D.items.find(x => x.n === o.n);
     if (per < 2 || !smallRepeat(o.n, o.c, per)) return;
+    if (chNeed(o.n, o.c) && !(it && it.watch)) return;
     const c = {k:'item', n:o.n, c:o.c}, base = Math.round(per), max = tune(c, base - 1, base); if (max == null || busy.has(chKey(c))) return;
     out.push({...c, max, base, save:Math.round((base - max) * o.s / o.cnt), why:bad['i:' + o.n] ? 'bad' : it && it.watch ? 'watch' : '', score:per * 5 + (it && it.watch ? 20 : 0) + (bad['i:' + o.n] || 0) * 15 + o.s / weeks / 50}); });
   const cats = {}; es.forEach(e => { const o = cats[e.c] || (cats[e.c] = {cnt:0, s:0}); o.cnt++; o.s += e.a; });
-  Object.entries(cats).forEach(([cid, o]) => { const cat = catOf(cid), b = bad['c:' + cid] || 0; if (!cat.w && b < 2) return;
+  Object.entries(cats).forEach(([cid, o]) => { const cat = catOf(cid), b = bad['c:' + cid] || 0; if (CH_NEED_CAT[cid] || (!cat.w && b < 2)) return;
     if (out.some(x => x.c === cid)) return;   // 同一個分類已經有項目的挑戰，就不再出分類的
     const per = o.cnt / weeks, avg = o.s / weeks;
     if (cat.w && per >= 2.5 && per < 5.5) { const c = {k:'catn', c:cid}, base = Math.round(per), max = tune(c, base - 1, base);
@@ -5179,6 +5185,7 @@ function chAutoGen(){
 }
 function chOffer(){   // 這週還沒回答、還有名額的候選
   const A = D.chAuto; if (!A || A.wk !== weekStart(todayStr()) || A.st !== 'offer' || chSlots() >= 2) return null;
+  if (A.list.some(x => chNeed(x.n, x.c) && !(x.k === 'item' && itemWatch(x.n)))) { A.list = A.list.filter(x => !chNeed(x.n, x.c) || (x.k === 'item' && itemWatch(x.n))); A.i = 0; if (!A.list.length) { A.st = 'none'; return null; } }
   return A.list[A.i] || null;
 }
 function chOfferHTML(cls = ''){
@@ -5501,7 +5508,7 @@ function rpMonthly(k){
     if (q != null && Math.round(byDay[ds] || 0) <= q) { streak++; best = Math.max(best, streak); } else streak = 0; }
   // 下個月可以試試：重複最多的項目、抽查不值得集中的分類
   const weeks = days / 7, sug = [];
-  rep.concat(Object.entries(cnt).filter(([n, es]) => es.length >= 6 && !rep.some(r => r[1] === es) && smallRepeat(n, es[0].c, es.length / (days / 7)))).slice(0, 2).forEach(([n, es]) => {
+  rep.concat(Object.entries(cnt).filter(([n, es]) => es.length >= 6 && !rep.some(r => r[1] === es) && smallRepeat(n, es[0].c, es.length / (days / 7)))).filter(([n, es]) => !chNeed(n, es[0].c)).slice(0, 2).forEach(([n, es]) => {
     const avg = es.length / weeks, target = Math.max(1, Math.round(avg * .6));
     if (target < avg && sug.length < 2) sug.push({t:`${esc(n)} 一週最多 ${target} 次`, sub:`${mo} 月平均一週 ${Math.round(avg * 10) / 10} 次，一共 NT$ ${fmt(sum(es))}`, ch:{k:'item', n, c:es[0].c, max:target, base:Math.round(avg)}});
   });
