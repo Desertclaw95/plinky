@@ -5145,7 +5145,9 @@ function chResText(c){
 // 基本需要的錢不拿來出挑戰：吃飯（三餐）、運動、醫療、居住、交通、汽機車；三餐與固定帳單用名字擋（2026-12-21）
 const CH_NEED_CAT = {food:1, sport:1, med:1, home:1, transit:1, car:1};
 const CH_NEED_NAME = /早餐|午餐|晚餐|三餐|早午餐|便當|吃飯|房租|水費|電費|瓦斯|停車|保費|保險|健保|掛號|看診/;
-function chNeed(n, cid){ return !!CH_NEED_CAT[cid] || CH_NEED_NAME.test(n || ''); }
+function chNeed(n, cid){   // 項目層級：餐飲裡的宵夜、消夜、聚餐、下午茶是想吃才吃的，可以出挑戰；分類層級的餐飲仍整類不出
+  if (cid === 'food' && /宵夜|消夜|聚餐|下午茶/.test(n || '')) return false;
+  return !!CH_NEED_CAT[cid] || CH_NEED_NAME.test(n || ''); }
 function itemWatch(n){ const it = D.items.find(x => x.n === n); return !!(it && it.watch); }
 function chCands(wk, strict){   // strict：記帳還不到 14 天，只出很明顯的（次數類、平常一週 3 次以上）
   const from = addDays(wk, -28), to = addDays(wk, -1), st = D.startDate && D.startDate > from ? D.startDate : from;
