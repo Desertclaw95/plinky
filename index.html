@@ -557,6 +557,12 @@ button.strow > .ico{margin-left:auto;flex:none;color:var(--muted);width:16px;hei
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .keys button{min-height:46px;border:0;border-radius:12px;background:var(--surface-2);font-size:19px;font-variant-numeric:tabular-nums;display:grid;place-content:center}
 .keys button:active{background:var(--primary-soft)}
+/* 面板裡的金額欄（修改紀錄、還款、想買清單）：點金額才從下面出現同一組數字鍵 */
+.numpad{position:sticky;bottom:0;z-index:3;display:grid;gap:6px;padding-top:8px;background:var(--surface);box-shadow:0 24px 0 0 var(--surface);border-top:1px solid var(--line)}
+.numpad-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.numpad-top button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--primary);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.numpad{animation:numpad-in .2s var(--ease)}}
+@keyframes numpad-in{from{transform:translateY(24px);opacity:0}}
 .save{min-height:50px;border:0;border-radius:14px;background:var(--primary);color:var(--on-primary);font-size:16px;font-weight:600}
 .save:active{background:var(--primary-press)}
 .save:disabled{background:var(--surface-2);color:var(--muted);cursor:default}
@@ -2204,7 +2210,7 @@ function paySheet(eid, i, rv, from){   // rv：從晚上回顧「只收到一部
   const them = x.d === 'them', left = oweLeft(x.p); S.owePay = {eid, i, rv:!!rv, from};
   oweShow(`${head(them ? `還${esc(x.p.n)}錢` : `${esc(x.p.n)}還你錢`)}
     <p class="note-p">${esc(x.e.n)} · ${md(x.e.date)}，${them ? '還欠' : '還差'} NT$ ${fmt(left)}</p>
-    <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" type="number" inputmode="numeric" min="1" max="${left}" value="${left}"></label>
+    <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" ${PAD_ATTR} value="${left}"></label>
     <p class="note-p">只${them ? '還' : '收到'}一部分的話，改成實際的金額，剩下的會留在欠款裡。</p>
     <div class="acts">${oweBackBtn(from)}<button type="button" class="btn" data-act="owe-pay-ok">記下來</button></div>`);
 }
@@ -2214,7 +2220,7 @@ function payPersonSheet(k){
   const x0 = xs[0], them = x0.d === 'them', left = xs.reduce((s, x) => s + oweLeft(x.p), 0); S.owePay = {k, from:'list'};
   oweShow(`${head(them ? `還${esc(x0.p.n)}錢` : `${esc(x0.p.n)}還你錢`)}
     <p class="note-p">${xs.length} 筆，${them ? '一共還欠' : '一共還差'} NT$ ${fmt(left)}</p>
-    <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" type="number" inputmode="numeric" min="1" max="${left}" value="${left}"></label>
+    <label class="field">${them ? '這次還了多少' : '這次收到多少'}<input id="op-a" ${PAD_ATTR} value="${left}"></label>
     <p class="note-p">會從最舊的那筆開始抵（${md(x0.e.date)} ${esc(x0.e.n)}），剩下的留在欠款裡。</p>
     <div class="acts">${oweBackBtn('list')}<button type="button" class="btn" data-act="owe-pay-ok">記下來</button></div>`);
 }
@@ -2491,6 +2497,40 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('click', e => { if (qSup) { qSup = false; e.stopPropagation(); e.preventDefault(); } }, true);   // 長按或拖完之後的那一下點擊不算
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newq') { e.preventDefault(); addQuickWord(); } });
 
+/* 數字鍵：記一筆（data-key）和面板裡的金額欄（data-nkey）共用同一組 */
+const keysHTML = attr => `<div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','del'].map(x => `<button type="button" data-${attr}="${x}" aria-label="${x === 'del' ? '刪除一位' : x}">${x === 'del' ? ico('del') : x}</button>`).join('')}</div>`;
+/* ===== 面板裡的金額欄：點了才從下面出現數字鍵，不叫出手機鍵盤 =====
+   輸入框加 PAD_ATTR 就會用（inputmode=none 讓手機鍵盤不跳出來；電腦的實體鍵盤照樣能打）。
+   游標留在輸入框裡，所以可以點到數字中間改。 */
+const PAD_ATTR = 'type="text" inputmode="none" autocomplete="off" data-pad';
+const padClean = v => v.normalize('NFKC').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
+let padFor = null, ptrDown = false;
+['pointerdown', 'pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { ptrDown = n === 'pointerdown'; }, true));
+/* 手指／滑鼠還按著時先不動版面，不然按鈕會從手指下移走、點不到 */
+function padSync(){
+  if (ptrDown) return setTimeout(padSync, 40);
+  const a = document.activeElement, old = sheet.querySelector('.numpad');
+  if (old && old.contains(a)) return;
+  const inp = a && a.matches('[data-pad]') && sheet.contains(a) && sheet.classList.contains('on') ? a : null;
+  padFor = inp;
+  if (!inp) { if (old) old.remove(); return; }
+  if (!old) sheet.insertAdjacentHTML('beforeend', `<div class="numpad" role="group" aria-label="數字鍵"><div class="numpad-top"><span>輸入金額</span><button type="button" data-nkey="ok">好了</button></div>${keysHTML('nkey')}</div>`);
+  const pad = sheet.querySelector('.numpad'), over = inp.getBoundingClientRect().bottom + 12 - (sheet.getBoundingClientRect().bottom - parseFloat(getComputedStyle(sheet).paddingBottom) - pad.offsetHeight);
+  if (over > 0) sheet.scrollTop += over;   // 金額欄不要被數字鍵蓋住
+}
+sheet.addEventListener('focusin', e => { if (e.target.matches('[data-pad]')) padSync(); });
+sheet.addEventListener('focusout', e => { if (e.target.closest('[data-pad],.numpad')) setTimeout(padSync, 180); });
+sheet.addEventListener('mousedown', e => { if (e.target.closest('.numpad')) e.preventDefault(); });   // 按數字鍵時焦點留在金額欄
+function padKey(x){
+  const i = padFor; if (!i || !sheet.contains(i)) return;
+  if (x === 'ok') { i.blur(); padFor = null; const p = sheet.querySelector('.numpad'); if (p) p.remove(); return; }
+  let a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a;
+  if (x === 'del') { if (a === b) a = Math.max(0, a - 1); x = ''; }
+  const v = i.value.slice(0, a) + x + i.value.slice(b), c = v.replace(/^0+/, '');
+  if (x && c.length > 7) return;
+  i.value = c; const pos = Math.max(0, a + x.length - (v.length - c.length)); i.setSelectionRange(pos, pos);
+  i.dispatchEvent(new Event('input', {bubbles:true}));
+}
 function entrySheetHTML(){
   const E = S.entry, c = catOf(E.cat);
   const QW = quickWords(E.cat);
@@ -2504,7 +2544,7 @@ function entrySheetHTML(){
     ${E.type === 'out' ? oweHTML(E) : ''}
     ${E.type === 'out' ? tripOptHTML(E) : ''}
     ${E.type === 'out' ? spreadRowHTML(E.spread, entryMine(E), 'spread', E.date !== todayStr()) : ''}
-    <div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','del'].map(x => `<button type="button" data-key="${x}" aria-label="${x === 'del' ? '刪除一位' : x}">${x === 'del' ? ico('del') : x}</button>`).join('')}</div>
+    ${keysHTML('key')}
     <button type="button" class="save" data-act="save" ${can ? '' : 'disabled'}>${saveLabel(E)}</button>
   </div>`;
 }
@@ -2842,7 +2882,7 @@ function editSheet(id){
   const list = e.type === 'in' ? INCATS : activeCats().concat(catOf(e.c).off ? [catOf(e.c)] : []);
   openSheet(`${head('修改紀錄')}
     ${e.owe ? oweEditNote(e) : ''}
-    <div class="field2"><label class="field">日期<input id="ed-d" type="date" value="${e.date}" max="${todayStr()}"></label><label class="field">${e.owe ? '你花的' : '金額'}<input id="ed-a" type="number" inputmode="numeric" min="1" value="${e.a}"${e.owe ? ' readonly' : ''}></label></div>
+    <div class="field2"><label class="field">日期<input id="ed-d" type="date" value="${e.date}" max="${todayStr()}"></label><label class="field">${e.owe ? '你花的' : '金額'}<input id="ed-a" ${e.owe ? 'type="text" readonly' : PAD_ATTR} value="${e.a}"></label></div>
     ${e.owe ? '' : e.type === 'out' && !e.fixedId ? `<button type="button" class="oweline" data-act="owe-later">${OWE_ICO}<span>其實是朋友先付的／我幫別人付</span>${ico('chev')}</button>` : ''}
     <label class="field">分類<select id="ed-c">${list.map(c => `<option value="${c.id}" ${c.id === e.c ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
     <label class="field">項目<input id="ed-n" type="text" value="${esc(e.n)}"></label>
@@ -5234,7 +5274,7 @@ function wishSheet(){
   openSheet(`${head('想買的東西')}
     <p class="note-p">先放進來，冷靜一下再決定。時間到了，存錢頁和晚上回顧會問你一次。</p>
     <label class="field">是什麼<input id="wi-n" type="text" maxlength="20" autocomplete="off" placeholder="例如 藍牙耳機"></label>
-    <label class="field">大約多少錢<input id="wi-a" type="number" inputmode="numeric" min="1" placeholder="0"></label>
+    <label class="field">大約多少錢<input id="wi-a" ${PAD_ATTR} placeholder="0"></label>
     <div class="field"><span>冷靜幾天</span><div class="seg wiseg" role="group" aria-label="冷靜幾天">${[1, 3, 7].map(d => `<button type="button" data-wdays="${d}" aria-pressed="${d === 1}">${d === 1 ? '隔天' : d + ' 天'}</button>`).join('')}</div></div>
     <p class="note-p wimp" id="wi-imp" aria-live="polite"></p>
     <div class="acts"><button type="button" class="btn ghost" data-act="close-sheet">取消</button><button type="button" class="btn" data-act="wish-add">放進清單</button></div>`);
@@ -6134,6 +6174,7 @@ app.addEventListener('click', ev => {
   if (d.tripname) { const i = $('tr-n'); if (i) { i.value = d.tripname; i.focus(); } return; }
   if (d.calday) { S.calDay = d.calday; return render(); }
   if (d.key) return pressKey(d.key);
+  if (d.nkey) return padKey(d.nkey);
   if (d.pick) return openEntry('out', d.pick);
   if (d.adddate) { allCatsSheet(false); S.addDate = d.adddate; if (d.adddate !== todayStr()) toast(`點分類記一筆，會記在 ${md(d.adddate)}`, null, '', 2400); return; }
   if (d.tjump) { const g = $('tg-' + d.tjump); if (g) g.scrollIntoView({behavior:rvRM() ? 'auto' : 'smooth', block:'start'}); return; }
@@ -6541,6 +6582,7 @@ $('toast-act').addEventListener('click', () => { if (toastAct) { const f = toast
 // 備註打「午餐 120」：自動帶出金額，備註裡有常用項目的字就選起來
 function onInput(e){
   if (e.isComposing) return;
+  if (e.target.matches && e.target.matches('[data-pad]')) { const v = padClean(e.target.value); if (v !== e.target.value) e.target.value = v; }   // 貼上或實體鍵盤打的：只留整數
   if (e.target.id === 'wi-a') return wishSheetSync();   // 想買清單：打金額時換冷靜天數、算給你看
   if (e.target.matches && e.target.matches('[data-owc]') && S.entry) {   // 自己填每個人那份：只換算式和按鈕，輸入框的焦點不跑掉
     S.entry.cust[e.target.dataset.owc] = e.target.value;
