@@ -2579,7 +2579,7 @@ function spreadRowHTML(on, amount, attr, past){
   const k = calc(), days = k ? k.daysLeft : 0;
   const big = attr === 'spread' && !past && k && k.daily > 0 && amount > k.daily;
   const mine0 = attr === 'spread' && S.entry && +S.entry.amount > 0 && amount <= 0;   // 我不用出：你那份是 0
-  const hint = mine0 ? '你這份是 0，不扣額度' : !on ? (past ? '算在那一天' : big ? '比今天的額度多，可以選分攤' : '從今天的額度扣')
+  const hint = mine0 ? '你這份是 0，不扣額度' : !on ? (past ? '從這個月剩下的錢扣掉，平攤到之後每一天' : big ? '比今天的額度多，可以選分攤' : '從今天的額度扣')
     : amount > 0 && days > 1 ? `分到剩下 ${days} 天，每天少 ${fmt(Math.ceil(amount / days))}`
     : '平均分到這個月剩下的天數';
   return `<div class="spreadrow"><div class="seg" role="group" aria-label="這筆怎麼算"><button type="button" data-${attr}="0" aria-pressed="${!on}">${past ? "算那天" : "算今天"}</button><button type="button" data-${attr}="1" aria-pressed="${!!on}">分攤到這個月</button></div><span class="spreadhint">${hint}</span></div>`;
@@ -2675,7 +2675,7 @@ function saveEntry(){
   closeSheet(); render({from: from ? from.left : null}); if (e.type === 'out' && !wsh) PIG.dong();
   if (wsh && typeof WPFX !== 'undefined' && WPFX) WPFX.bought(wsh);
   toast(`已記下「${e.n}」NT$ ${fmt(e.paid || e.a)}${e.owe ? (e.owe.d === 'me' ? `，算你花 ${fmt(e.a)}` : `，要還${e.owe.p[0].n}`) : ''}${past ? `，記在 ${md(day)}` : ''}${e.trip ? `，算進「${tripById(e.trip).n}」` : ''}`, () => { const f = calc(); D.entries = D.entries.filter(x => x.id !== e.id); save(); render({from: f ? f.left : null}); });
-  if (S.rvBack) { S.rvBack = false; setTimeout(rvOpen, 1300); }
+  if (S.rvBack) { S.rvBack = false; const back = S.rvFor; setTimeout(() => rvOpen(back), 1300); }
   if (e.type === 'out') chOnEntry(e);   // 從晚上回顧按「還有一筆沒記」來的：記完回到回顧
 }
 let shownBig = null;
@@ -3553,7 +3553,7 @@ function helpPage(){
     <section><h3>新手小任務</h3><p>開始用的前 3 週，首頁會出現 6 個新手小任務，例如「連續記帳 3 天」「有 3 天沒超過額度」。不用按開始，做到了自動蓋章，小豬會慶祝；6 個都完成，解鎖小豬的衣服「小花」。點首頁那張卡片可以看全部。</p></section>
     <section><h3>每週的小挑戰</h3><p>記帳滿 7 天後，每週第一次打開時，我會從你的帳裡挑一個小挑戰放在首頁（前兩週只挑很明顯的），例如「手搖這週最多 3 次」。只挑想花才花的分類、你設成要留意的項目，或晚上回顧覺得不值得的錢；目標只比平常少一點。按「好，試試看」就開始，「換一個」看別的，「這週不要」就這週不出現。做到了下次會再緊一點，沒做到就放鬆一點。週報告裡的建議也一樣可以接。</p></section>
     <section><h3>存錢筒</h3><p>每個月第一次打開時結算上個月：先放進「每月想存」的錢，再加上預算沒花完的錢；超支就扣掉，存錢筒不夠扣的，從下個月預算扣。開始使用的那個月也會結算，預算照用了幾天按比例算。存錢筒是帳面上的數字，記得把錢真的轉到存款帳戶。</p></section>
-    <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
+    <section><h3>晚上回顧</h3><p>每天晚上 9 點後（設定裡可以改時間），首頁卡片右上角出現「晚上回顧」，30 秒做完：確認今天都記了 → 看一件今天的事 → 有抽到就回答一筆「值得嗎、為什麼花」→ 看明天起每天可以花多少。一天只有一次，不會跳通知，不點也沒關係。忘了的話，隔天白天首頁會出現「補昨天的回顧」，只補昨天一天，點「算了」就不補。沒有要問的事時，最後一頁就直接是晚安。抽查大約每 2～4 天一次，只抽「想花才花」的分類和「要留意」的常用項目，答案存在那一筆，明細點開看得到。前 14 天是新手期，只講不需要比較的事。</p></section>
     <section><h3>跟小豬玩</h3><ul>
       <li>點一下摸摸牠；連點 3 下會轉圈、5 下會害羞、8 下會暈頭轉向。存錢頁的撲滿小豬也一樣。</li>
       <li>按住小豬可以把牠拎起來，放手會掉下來。</li>
@@ -4716,19 +4716,61 @@ const r100 = n => Math.round(n / 100) * 100;
 const CN = ['零','一','二','三','四','五','六','七','八','九','十'];
 function rvData(){ if (!D.rv || typeof D.rv !== 'object') D.rv = {}; const r = D.rv; r.log = r.log || {}; r.last = r.last || {}; r.n = r.n || {}; return r; }
 function rvToday(){ const r = rvData(), t = todayStr(); return r.log[t] || (r.log[t] = {}); }
+function rvLogOf(d){ const r = rvData(); return r.log[d] || (r.log[d] = {}); }   // 指定哪一天的回顧紀錄（今天或補做的昨天）
+function rvDay(){ return S.rvFor || todayStr(); }   // 這一次回顧是哪一天：平常是今天，補做時是昨天
+function rvCatchDay(){   // 昨天有記帳、還沒回顧也沒跳過 → 回傳昨天的日期，否則 null（只補昨天一天）
+  if (!D.setupDone || D.budget == null) return null;
+  const y = addDays(todayStr(), -1), L = (D.rv && D.rv.log && D.rv.log[y]) || {};
+  if (L.done || L.skip || (D.startDate && y < D.startDate)) return null;
+  return rvOuts().some(e => e.date === y) || L.zero ? y : null;
+}
+function rvCatchAsk(dk){   // 補做時從那天的花費挑一筆來問：想花才花或要留意的，金額大的優先；答過或跳過的不算
+  const e = rvOuts().filter(x => x.date === dk && !x.worth && !x.why && !x.rvSkip && (catOf(x.c).w || (D.items.find(i => i.n === x.n) || {}).watch))
+    .sort((a, b) => b.a - a.a)[0];
+  return e ? e.id : null;
+}
+function rvCatchState(dk){   // 補做昨天：只問「都記了嗎」和一筆，不講今天的額度、不做代墊和想買清單
+  const L = rvLogOf(dk);
+  if (L.ask === undefined) { L.ask = rvCatchAsk(dk); save(); }
+  const e = L.ask && D.entries.find(x => x.id === L.ask && x.type === 'out');
+  return {step:1, catch:true, ask:e ? e.id : null, w:e ? e.worth || null : null, y:e ? e.why || null : null, owe:null, wish:null};
+}
+function rvStreakNow(){   // 連續回顧幾天（算上今天；今天還沒做完也先算進去）
+  const s = rvData().streak || {}, t = todayStr();
+  return s.d === t ? (s.n || 1) : s.d === addDays(t, -1) ? (s.n || 0) + 1 : 1;
+}
+function rvWeekDone(){   // 這週（週一到今天）回顧過幾天；今天算進去（按晚安就會做完）
+  const t = todayStr(), log = rvData().log; let c = 0;
+  for (let d = weekStart(t); d <= t; d = addDays(d, 1)) if (d === t || (log[d] && log[d].done)) c++;
+  return c;
+}
+function rvRowsHTML(k){   // 收尾的幾行數字：今天花了、明天起每天、連續回顧、這週回顧
+  const t = todayStr(), spent = sum(rvOuts().filter(e => e.date === t)), tm = rvTomorrow(k);
+  const row2 = tm != null ? `<div><span>明天起每天可以花</span><b class="${tm >= k.daily ? 'ok' : 'tight'}" data-rvtm="${tm}" data-rvfrom="${Math.max(k.daily, 0)}">NT$ ${fmt(tm)}</b>${tm < k.daily ? `<small>原本 ${fmt(Math.max(k.daily, 0))}</small>` : ''}</div>`
+    : k.daysLeft > 1 ? `<div><span>這個月已經超過</span><b class="over">NT$ ${fmt(-k.monthLeft)}</b></div><div><span>接下來幾天</span><b>盡量不花</b></div>` : '';
+  return `<div class="rvrows"><div><span>今天花了</span><b>NT$ ${fmt(spent)}</b></div>${row2}<div><span>連續回顧</span><b data-rvsk>${rvStreakNow()} 天</b></div><div><span>這週回顧</span><b>${rvWeekDone()} / 7 天</b></div></div>`;
+}
+function endCatch(){   // 補做昨天的收尾：只說已經補好
+  const spent = sum(rvOuts().filter(e => e.date === rvDay()));
+  return `<div class="rvend"><div class="rvpig" data-st="ok">${rvPigSVG('happy')}<span class="rvcoin">${RV_COIN}</span></div><p class="rvq">昨天的回顧補好了</p><p class="rvmuted">紀錄已經存下來了。</p></div>
+      <div class="rvrows"><div><span>昨天花了</span><b>NT$ ${fmt(spent)}</b></div></div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-done">好</button></div>`;
+}
 
 /* ---- 首頁卡片右上角的入口 ---- */
-function rvState(){   // 'go' 還沒做（晚上才出現）、'done' 做完了、null 不放
+function rvState(){   // 'go' 還沒做（晚上才出現）、'catch' 昨天還沒補做（白天也會出現）、'done' 做完了、null 不放
   if (!D.setupDone || D.budget == null) return null;
   const L = D.rv && D.rv.log && D.rv.log[todayStr()];
   if (L && L.done) return 'done';
-  return new Date().getHours() >= rvHour() ? 'go' : null;
+  if (new Date().getHours() >= rvHour()) return 'go';
+  return rvCatchDay() ? 'catch' : null;
 }
 let rvShown = null, rvJustDone = false;   // 這次打開 App 已經出現過哪一種入口（動畫只播一次）
 function rvChipHTML(){
-  const s = rvState(), fx = s && s !== rvShown ? (s === 'go' ? ' pop' : rvJustDone ? ' draw' : '') : '';
+  const s = rvState(), fx = s && s !== rvShown ? (s === 'go' || s === 'catch' ? ' pop' : rvJustDone ? ' draw' : '') : '';
   rvShown = s; if (!s) return '';
   return s === 'go' ? `<button type="button" class="rvchip go${fx}" data-act="rv-open" aria-label="晚上回顧，今天還沒做">${RV_MOON}晚上回顧</button>`
+    : s === 'catch' ? `<button type="button" class="rvchip go${fx}" data-act="rv-catch" aria-label="昨天的晚上回顧還沒做，點一下補做">${RV_MOON}補昨天的回顧</button>`
     : `<button type="button" class="rvchip done${fx}" data-act="rv-flip" aria-label="今天回顧好了，點一下翻面看總結">${RV_MOONCHK}<span class="rvlbl">回顧好了</span></button>`;
 }
 function rvRefreshChip(){   // 只換入口，不重畫整個首頁（到了晚上、做完、過了半夜）
@@ -4948,20 +4990,24 @@ const RV_STEP = {
       <div class="rvowelinks"><button type="button" class="linkbtn" data-act="rv-owe-part">${them ? '只還了一部分' : '只收到一部分'}</button><button type="button" class="linkbtn" data-act="rv-owe-void">${them ? `${n}說不用還` : '算了，不用還'}</button></div>`}`;
   },
   check(k){
-    const t = todayStr(), list = D.entries.filter(e => e.date === t && !e.fixedId).sort((a, b) => a.time.localeCompare(b.time) || a.createdAt - b.createdAt), outs = list.filter(e => e.type === 'out');
-    if (!outs.length && !rvToday().zero) return `<p class="rvq">今天還沒記任何一筆</p><p class="rvmuted">確定真的沒花，才算零支出；忘了記的話現在補也可以。</p>
-      <div class="rvbtns"><button type="button" class="btn" data-act="rv-zero">今天真的沒花</button><button type="button" class="btn ghost" data-act="rv-more">去記一筆</button></div>`;
-    return `<p class="rvq">今天都記了嗎？</p>
-      <div class="rvlist">${list.length ? list.map(e => `<div class="rvit"><span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span><span class="n">${esc(e.n)}<span class="t">${e.time}</span></span><span class="a ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : ''}${fmt(e.a)}</span><span class="tick">${RV_CHECK}</span></div>`).join('') : '<div class="rvit"><span class="n">今天零支出</span></div>'}</div>
-      <div class="rvsum"><span>今天花了 <b>NT$ ${fmt(sum(outs))}</b></span><span>${k.left >= 0 ? `額度還剩 <b>${fmt(k.left)}</b>` : `超過額度 <b class="over">${fmt(-k.left)}</b>`}</span></div>
-      <div class="rvbtns"><button type="button" class="btn" data-act="rv-yes">都記了</button><button type="button" class="btn ghost" data-act="rv-more">還有一筆沒記</button></div>`;
+    const catchUp = !!S.rvFor, who = catchUp ? '昨天' : '今天', L = rvLogOf(rvDay()), t = rvDay();
+    const list = D.entries.filter(e => e.date === t && !e.fixedId).sort((a, b) => a.time.localeCompare(b.time) || a.createdAt - b.createdAt), outs = list.filter(e => e.type === 'out');
+    // 忘了昨天：今天的畫面下方有一條連結可以先補昨天；補昨天時可以選「算了」
+    const link = !catchUp && rvCatchDay() ? `<div class="rvowelinks"><button type="button" class="linkbtn" data-act="rv-catch">昨天還沒回顧？先補昨天</button></div>` : '';
+    const skip = catchUp ? `<div class="rvowelinks"><button type="button" class="linkbtn" data-act="rv-catch-skip">算了，昨天不補</button></div>` : '';
+    if (!outs.length && !L.zero) return `<p class="rvq">${who}還沒記任何一筆</p><p class="rvmuted">確定真的沒花，才算零支出；忘了記的話現在補也可以。</p>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-zero">${who}真的沒花</button><button type="button" class="btn ghost" data-act="rv-more">去記一筆</button></div>${skip}${link}`;
+    return `<p class="rvq">${who}都記了嗎？</p>
+      <div class="rvlist">${list.length ? list.map(e => `<div class="rvit"><span class="cic" style="--cc:${COL(e.c)}">${ico(catIco(e.c))}</span><span class="n">${esc(e.n)}<span class="t">${e.time}</span></span><span class="a ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : ''}${fmt(e.a)}</span><span class="tick">${RV_CHECK}</span></div>`).join('') : `<div class="rvit"><span class="n">${who}零支出</span></div>`}</div>
+      <div class="rvsum"><span>${who}花了 <b>NT$ ${fmt(sum(outs))}</b></span>${catchUp ? '' : `<span>${k.left >= 0 ? `額度還剩 <b>${fmt(k.left)}</b>` : `超過額度 <b class="over">${fmt(-k.left)}</b>`}</span>`}</div>
+      <div class="rvbtns"><button type="button" class="btn" data-act="rv-yes">都記了</button><button type="button" class="btn ghost" data-act="rv-more">還有一筆沒記</button></div>${skip}${link}`;
   },
   fact(k){
     const f = rvFact(k), rd = Math.min(rvRecDays(), 13);
     return `<p class="rvq">今天的一件事</p>
       <div class="rvfact"><div class="k">發現</div><div class="v">${f.find}</div>${f.impact ? `<hr><div class="k">${f.k2 || '如果一直這樣'}</div><div class="v">${f.impact}</div>` : ''}</div>
       ${f.rookie ? `<div class="rvrookie"><div class="rvsum"><span><span class="rvtag">新手期</span>記了 ${rd} 天</span><span>再記 <b>${14 - rd} 天</b>就能跟上週比</span></div><div class="rvprog" role="img" aria-label="新手期 ${rd}/14 天"><i style="width:${rd / 14 * 100}%"></i><span class="star">${STAR_RV}</span></div></div>` : ''}
-      <div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`;
+      ${rvMerged() ? `${rvRowsHTML(k)}<div class="rvbtns"><button type="button" class="btn" data-act="rv-night">晚安</button></div>` : `<div class="rvbtns"><button type="button" class="btn" data-act="rv-next">下一步</button></div>`}`;
   },
   ask(){
     const e = D.entries.find(x => x.id === S.rv.ask), q = rvQ(e.c), t = todayStr(), when = e.date === t ? '今天' : e.date === addDays(t, -1) ? '昨天' : '前天';
@@ -4972,23 +5018,27 @@ const RV_STEP = {
       <div class="rvbtns"><button type="button" class="btn" data-act="rv-ask-ok" ${S.rv.w || S.rv.y ? '' : 'disabled'}>好了</button><button type="button" class="btn quiet" data-act="rv-skip">這筆跳過</button></div>`;
   },
   end(k){
-    const t = todayStr(), spent = sum(rvOuts().filter(e => e.date === t)), tm = rvTomorrow(k), sk = (rvData().streak || {}).n || 1;
+    if (S.rv.catch) return endCatch();
     const line = k.daysLeft === 1 ? (k.monthLeft >= 0 ? `這個月最後一天，剩下的 ${fmt(k.monthLeft)} 會放進存錢筒` : `這個月超過 ${fmt(-k.monthLeft)}，下個月重新開始`)
       : k.left > 0 ? `省下的 ${fmt(k.left)} 會分到之後每一天` : k.left === 0 ? '今天剛好用完額度' : `今天超過 ${fmt(-k.left)}，沒關係，接下來每天少一點就好`;
-    const row2 = tm != null ? `<div><span>明天起每天可以花</span><b class="${tm >= k.daily ? 'ok' : 'tight'}" data-rvtm="${tm}" data-rvfrom="${Math.max(k.daily, 0)}">NT$ ${fmt(tm)}</b>${tm < k.daily ? `<small>原本 ${fmt(Math.max(k.daily, 0))}</small>` : ''}</div>`
-      : k.daysLeft > 1 ? `<div><span>這個月已經超過</span><b class="over">NT$ ${fmt(-k.monthLeft)}</b></div><div><span>接下來幾天</span><b>盡量不花</b></div>` : '';
     return `<div class="rvend"><div class="rvpig" data-st="${k.st}">${rvPigSVG(k.st === 'ok' ? 'happy' : k.st === 'tight' ? 'open' : 'sad')}<span class="rvcoin">${RV_COIN}</span></div><p class="rvq">今天回顧好了</p><p class="rvmuted">${line}</p></div>
-      <div class="rvrows"><div><span>今天花了</span><b>NT$ ${fmt(spent)}</b></div>${row2}<div><span>連續回顧</span><b data-rvsk>${sk} 天</b></div></div>
+      ${rvRowsHTML(k)}
       <div class="rvbtns"><button type="button" class="btn" data-act="rv-done">晚安</button></div>`;
   }
 };
 const STAR_RV = '<svg viewBox="-10 -10 20 20" fill="#F2B544" aria-hidden="true"><path d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10Z"/></svg>';
-function rvOpen(){
+function rvOpen(day){   // day：補做哪一天（只能是昨天）；不給就是今天
   if (S.flipBusy) return;
   S.rvBack = false;
   if (!calc()) return budgetSheet();
-  const L = rvToday();
-  if (L.done) S.rv = {step:3, ask:null, w:null, y:null, again:true};   // 「回顧好了」：只看今天的總結，不再從頭問一遍
+  const t = todayStr(), dk = day && day !== t ? day : t;
+  S.rvFor = dk === t ? null : dk;
+  const L = rvLogOf(dk);
+  if (S.rvFor) {   // 補做昨天
+    if (L.done) { S.rvFor = null; return; }
+    S.rv = rvCatchState(dk);
+  }
+  else if (L.done) S.rv = {step:3, ask:null, w:null, y:null, again:true};   // 「回顧好了」：只看今天的總結，不再從頭問一遍
   else {
     if (L.ask === undefined) { L.ask = rvPickAsk(); if (L.ask) rvData().lastAsk = todayStr(); save(); }
     if (L.owe === undefined) { L.owe = owePickRemind(); save(); }   // 超過 7 天的代墊：今天問哪一筆（兩台手機問同一筆）
@@ -5015,12 +5065,21 @@ function rvOpen(){
   rvStep(S.rv.step, false);
 }
 function rvClose(){   // 叉叉、晚安：卡片上的回顧翻回平常那面；面板就關掉
-  if (!S.rvCard) return closeSheet();
+  if (!S.rvCard) { S.rvFor = null; return closeSheet(); }
   if (S.flipBusy) return;
-  heroFlip(() => { S.rv = null; S.rvCard = false; S.rvSide = false; }, 'close');
+  heroFlip(() => { S.rv = null; S.rvCard = false; S.rvSide = false; S.rvFor = null; }, 'close');
+}
+function rvCatchSwitch(){   // 正在做今天的回顧時，切去補做昨天（今天的進度先放著，之後還能再開）
+  const y = rvCatchDay(); if (!y) return;
+  S.rvFor = y; S.rv = rvCatchState(y); rvStep(1);
 }
 function rvTw(){ return `-${((performance.now() % 7200) / 1000).toFixed(2)}s`; }   // 夜晚卡片重畫時星星接著閃，不從頭開始
-function rvSeq(){ return ['check', ...(S.rv.owe ? ['owe'] : []), ...(S.rv.wish ? ['wish'] : []), 'fact', ...(S.rv.ask ? ['ask'] : []), 'end']; }   // 有超過 7 天的代墊才多一步
+function rvMerged(){ return !S.rv.catch && !S.rv.ask && !S.rv.owe && !S.rv.wish; }   // 沒有要問的事：「今天的一件事」和收尾併成一頁
+function rvSeq(){   // 每一步的順序：有的才出現（代墊超過 7 天、想買到期、要抽問）；補做昨天只有 check、ask、end
+  if (S.rv.catch) return ['check', ...(S.rv.ask ? ['ask'] : []), 'end'];
+  if (rvMerged()) return ['check', 'fact'];
+  return ['check', ...(S.rv.owe ? ['owe'] : []), ...(S.rv.wish ? ['wish'] : []), 'fact', ...(S.rv.ask ? ['ask'] : []), 'end'];
+}
 function rvSteps(){ return rvSeq().length; }
 function rvKind(n){ return rvSeq()[n - 1] || 'end'; }
 function rvFocus(){ setTimeout(() => { const b = $('rv') && $('rv').querySelector('.rvbody .btn:not(:disabled), .rvbody .chip'); b && b.focus({preventScroll:true}); }, 60); }
@@ -5039,11 +5098,13 @@ function rvStep(n, anim = true, fx = true){
   try { rvFx(kind, anim); } catch (err) { console.warn('晚上回顧 動態', err); }
   rvFocus();
 }
-function rvFinish(){   // 走到收尾就算做完（按晚安或叉叉都一樣）
-  const L = rvToday(); if (L.done) return;
-  const r = rvData(), t = todayStr(), s = r.streak || {};
-  r.streak = {n:s.d === addDays(t, -1) ? s.n + 1 : s.d === t ? s.n : 1, d:t};
-  L.done = true; rvJustDone = true;
+function rvFinish(){   // 走到收尾就算做完（按晚安或叉叉都一樣）；補做昨天只存紀錄，不動今天的連續天數
+  const day = rvDay(), L = rvLogOf(day); if (L.done) return;
+  const r = rvData(), t = todayStr();
+  L.done = true;
+  if (day !== t) { L.sp = Math.round(sum(rvOuts().filter(e => e.date === day))); save(); return; }
+  r.streak = {n:rvStreakNow(), d:t};
+  rvJustDone = true;
   const k = calc(); if (k) { L.sp = Math.round(sum(rvOuts().filter(e => e.date === t))); L.dq = Math.max(k.daily, 0); L.left = k.left; L.tm = rvTomorrow(k); }
   Object.keys(r.log).forEach(d => { if (dayDiff(d, t) > 14) delete r.log[d]; });   // 回顧內容只留 14 天
   Object.keys(r.last).forEach(x => { if (dayDiff(r.last[x], t) > 14) { delete r.last[x]; } });
@@ -6258,8 +6319,11 @@ app.addEventListener('click', ev => {
     case 'ch-sheet': return chSheet(d.chid);
     case 'ch-quit': { const c = chs().find(x => x.id === S.chId); if (!c) return closeSheet(); c.st = 'quit'; save(); closeSheet(); render(); return toast('放棄這個挑戰了，不算失敗', () => { c.st = 'on'; save(); render(); }); }
     case 'rv-yes': return rvConfirm();
-    case 'rv-zero': rvToday().zero = true; save(); return rvStep(2);
-    case 'rv-more': if (S.rvCard) { S.rv = null; S.rvCard = false; render(); } else closeSheet(); S.rvBack = true; return toast('點分類記一筆，記完會回到晚上回顧', null, '', 3500);
+    case 'rv-zero': rvLogOf(rvDay()).zero = true; save(); return rvStep(2);
+    case 'rv-more': if (S.rvCard) { S.rv = null; S.rvCard = false; render(); } else closeSheet(); S.rvBack = true; return toast(S.rvFor ? '點分類記一筆，日期選昨天，記完會回到補做的回顧' : '點分類記一筆，記完會回到晚上回顧', null, '', 3500);
+    case 'rv-catch': return S.rv ? rvCatchSwitch() : rvOpen(rvCatchDay());
+    case 'rv-catch-skip': rvLogOf(rvDay()).skip = true; save(); return rvClose();
+    case 'rv-night': rvFinish(); return rvClose();
     case 'rv-next': return rvStep(S.rv.step + 1);
     case 'rv-ask-ok': return rvAskSave(false);
     case 'rv-skip': return rvAskSave(true);
